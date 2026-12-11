@@ -130,7 +130,7 @@ nav a:hover { color: var(--magenta); }
 }
 .splash-art {
   position: absolute; inset: -6% 0;
-  background: var(--ink) url("/assets/art/cybersecurity-hero-collage.webp") center / cover no-repeat;
+  background: var(--ink) url("/assets/art/cybersecurity-hero-collage.webp") 58% center / cover no-repeat;
   will-change: transform;
 }
 .panel-splash > *:not(.splash-art):not(.sfx) { position: relative; }
