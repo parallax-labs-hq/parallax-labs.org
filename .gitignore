@@ -1,0 +1,29 @@
+# Environment files and secrets (Spacefast tokens, API keys)
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+secrets/
+
+# Spacefast local link/config (may contain tokens; keep local)
+.spacefast/
+
+# Build output and dependencies
+node_modules/
+dist/
+build/
+.cache/
+.astro/
+.next/
+
+# Logs
+*.log
+
+# Editor and OS junk
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
