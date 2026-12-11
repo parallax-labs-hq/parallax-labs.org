@@ -3,14 +3,10 @@
 Instructions for Claude (and any contributor) working in
 `parallax-labs-vela/parallax-labs.org`, the Parallax Labs website.
 
-## Collaboration
-
-- milo decides content, policy and naming. Claude drafts and keeps things
-  consistent. Never improvise names; propose them.
-- Explain every git command (same guidance as `vela/CLAUDE.md` section 5).
-- Small, reviewable changes. Use they/them for milo.
-- **Personal accounts only.** Nothing here uses school accounts, school
-  devices or the Omega Blue CS GitHub (`k0b41t`).
+> **Read the lab-wide rules first:**
+> [parallax-labs-vela/.github/lab-rules.md](https://github.com/parallax-labs-vela/.github/blob/main/lab-rules.md)
+> (accounts, naming, data, git, commits, attribution). This file adds the
+> website-specific rules.
 
 ## Publishing setup (Spacefast)
 
@@ -49,8 +45,8 @@ Do not attach the domain before step 1 is confirmed.
 
 ## Commit rules
 
-- Commit straight to `main` for now (it deploys, so preview first).
-- Message format (proposed): `<area>: <imperative summary>`, e.g.
-  `site: add home page`.
-- Commits made with Claude end with
-  `Co-Authored-By: Claude <noreply@anthropic.com>`.
+Follow lab-rules.md section 7. Website-specific:
+
+- **Every push to `main` deploys the site** once Spacefast is connected, so
+  preview locally before pushing.
+- Commit area for page changes: `site`, e.g. `site: add home page`.
