@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Parallax Labs · an independent project</title>
+  <meta name="description" content="Parallax Labs is an independent project building open-source tools for students. Home of Vela, a SOC teaching platform.">
+  <meta name="theme-color" content="#0f1020">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="/" aria-label="Parallax Labs home">
+        <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+          <defs>
+            <linearGradient id="mark-grad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#22d3ee"/>
+              <stop offset="0.5" stop-color="#a78bfa"/>
+              <stop offset="1" stop-color="#f472d0"/>
+            </linearGradient>
+          </defs>
+          <path d="M4 26 L16 6 L28 26" fill="none" stroke="url(#mark-grad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="4" cy="26" r="3" fill="#22d3ee"/>
+          <circle cx="28" cy="26" r="3" fill="#f472d0"/>
+          <circle cx="16" cy="6" r="3" fill="#a78bfa"/>
+        </svg>
+        <span>Parallax Labs</span>
+      </a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="#vela">Vela</a></li>
+          <li><a href="#principles">Principles</a></li>
+          <li><a href="https://github.com/parallax-labs-vela">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <div class="hero-text">
+          <p class="eyebrow">An independent project</p>
+          <h1><span class="gradient-text">Parallax Labs</span></h1>
+          <p class="lead">We build open-source tools for students. Parallax means seeing
+            one thing from two vantage points, and that is the goal: tools that let
+            students see systems from both sides.</p>
+          <p class="hero-actions">
+            <a class="button" href="#vela">Meet Vela</a>
+            <a class="button button-ghost" href="https://github.com/parallax-labs-vela">Browse the code</a>
+          </p>
+        </div>
+        <figure class="hero-figure" aria-hidden="true">
+          <svg viewBox="0 0 320 240" class="parallax-diagram">
+            <defs>
+              <linearGradient id="beam" gradientUnits="userSpaceOnUse" x1="40" y1="200" x2="280" y2="200">
+                <stop offset="0" stop-color="#22d3ee"/>
+                <stop offset="0.5" stop-color="#a78bfa"/>
+                <stop offset="1" stop-color="#f472d0"/>
+              </linearGradient>
+              <radialGradient id="glow">
+                <stop offset="0" stop-color="#a78bfa" stop-opacity="0.55"/>
+                <stop offset="1" stop-color="#a78bfa" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <g class="stars" fill="#c9cbe0">
+              <circle cx="30" cy="30" r="1"/><circle cx="90" cy="70" r="0.8"/>
+              <circle cx="250" cy="24" r="1.2"/><circle cx="290" cy="90" r="0.8"/>
+              <circle cx="200" cy="110" r="0.7"/><circle cx="60" cy="140" r="0.9"/>
+              <circle cx="130" cy="18" r="0.7"/><circle cx="300" cy="160" r="1"/>
+            </g>
+            <circle cx="160" cy="56" r="34" fill="url(#glow)"/>
+            <line x1="40" y1="200" x2="160" y2="56" stroke="#22d3ee" stroke-width="1.5" stroke-dasharray="4 5"/>
+            <line x1="280" y1="200" x2="160" y2="56" stroke="#f472d0" stroke-width="1.5" stroke-dasharray="4 5"/>
+            <line x1="40" y1="200" x2="280" y2="200" stroke="url(#beam)" stroke-width="2"/>
+            <circle cx="160" cy="56" r="6" fill="#a78bfa"/>
+            <circle cx="40" cy="200" r="7" fill="#22d3ee"/>
+            <circle cx="280" cy="200" r="7" fill="#f472d0"/>
+            <text x="40" y="226" text-anchor="middle" class="diagram-label">view A</text>
+            <text x="280" y="226" text-anchor="middle" class="diagram-label">view B</text>
+          </svg>
+        </figure>
+      </div>
+    </section>
+
+    <section id="vela" class="section">
+      <div class="wrap">
+        <p class="eyebrow">Flagship project</p>
+        <h2>Vela</h2>
+        <p class="lead">A security operations center (SOC) teaching platform where
+          students monitor and defend real and sandboxed networks, using the same
+          dashboard and case workflow in both.</p>
+
+        <div class="grid two">
+          <article class="card">
+            <h3>Teams</h3>
+            <ul class="teams">
+              <li class="team team-blue">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+                <span class="team-label">BLUE</span>
+                <span class="team-desc">Detect and defend</span>
+              </li>
+              <li class="team team-purple">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6M20 12a8 8 0 0 1-13.7 5.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M18 2.5v4h-4M6 21.5v-4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span class="team-label">PURPLE</span>
+                <span class="team-desc">Blend both and close the loop</span>
+              </li>
+              <li class="team team-red">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>
+                <span class="team-label">RED</span>
+                <span class="team-desc">Run authorized attack scenarios</span>
+              </li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>Two modes</h3>
+            <div class="modes">
+              <div class="mode mode-test">
+                <p class="mode-banner">TEST · SANDBOX</p>
+                <p>A sandboxed network for practice. Break things safely.</p>
+              </div>
+              <div class="mode mode-live">
+                <p class="mode-banner"><span class="live-dot" aria-hidden="true"></span>LIVE</p>
+                <p>The lab network, monitored with permission, for authorized classes.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <article class="card story">
+          <h3>Why “Vela”</h3>
+          <p>The Vela satellites of the 1960s were built to detect nuclear tests.
+            While watching for threats, they discovered gamma-ray bursts: detection
+            that finds the unexpected.</p>
+        </article>
+
+        <aside class="notice" role="note" aria-labelledby="notice-title">
+          <h3 id="notice-title">Authorized educational use only</h3>
+          <p>Vela is for <strong>authorized educational networks only</strong>.
+            Only monitor a network you have permission to monitor. Classroom use
+            that involves monitoring needs sign-off from the network's administrators.</p>
+        </aside>
+
+        <p class="status"><span class="status-chip">Status</span> Phase 0: foundations. No runnable release yet.
+          <a href="https://github.com/parallax-labs-vela/vela">Follow along on GitHub</a>.</p>
+      </div>
+    </section>
+
+    <section id="principles" class="section">
+      <div class="wrap">
+        <p class="eyebrow">How we work</p>
+        <h2>Principles</h2>
+        <ul class="grid four principles">
+          <li class="card">
+            <h3>Open source</h3>
+            <p>Every project is MIT licensed. Clone it, fork it, teach with it.</p>
+          </li>
+          <li class="card">
+            <h3>Proven tools</h3>
+            <p>We assemble proven open-source tools and build the teaching experience around them.</p>
+          </li>
+          <li class="card">
+            <h3>Authorized networks</h3>
+            <p>Tools that monitor or attack networks are for authorized educational networks, with permission.</p>
+          </li>
+          <li class="card">
+            <h3>No real data</h3>
+            <p>No student data and no real network data in any repository. Examples use documentation-only values.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p><strong>Parallax Labs · an independent project.</strong>
+        Open source under the <a href="https://github.com/parallax-labs-vela/parallax-labs.org/blob/main/LICENSE">MIT License</a>.
+        © 2026 Parallax Labs.</p>
+      <p>Not affiliated with Parallax Inc., Sanctum Security, or any other company using a similar name.</p>
+      <p>Code on <a href="https://github.com/parallax-labs-vela">GitHub</a>.
+        Site drafted with Claude (Anthropic) as an AI assistant.</p>
+    </div>
+  </footer>
+</body>
+</html>
