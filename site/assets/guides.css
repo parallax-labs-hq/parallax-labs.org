@@ -157,3 +157,5 @@
 .guide .code-block pre { line-height: 1.55; font-size: 0.86rem; }
 .guide .guide-list + h2, .guide .lede + h2 { margin-top: 2em; }
 .site-header a[aria-current="page"] { color: var(--text); }
+.guide a.official { color: inherit; text-decoration: underline dotted var(--cyan); text-underline-offset: 4px; }
+.guide a.official:hover { color: var(--cyan); }

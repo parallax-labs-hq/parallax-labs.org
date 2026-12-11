@@ -7,12 +7,52 @@
   var RAW = "https://raw.githubusercontent.com/";
   var BLOB = "https://github.com/";
 
+  // First mention of these in a guide links to the official page, so nobody
+  // has to search for downloads. Keep in step with guides/official-links.md.
+  var OFFICIAL = [
+    ["Raspberry Pi Imager", "https://www.raspberrypi.com/software/"],
+    ["Raspberry Pi OS", "https://www.raspberrypi.com/software/operating-systems/"],
+    ["Raspberry Pi 5", "https://www.raspberrypi.com/products/raspberry-pi-5/"],
+    ["Active Cooler", "https://www.raspberrypi.com/products/active-cooler/"],
+    ["M.2 HAT+", "https://www.raspberrypi.com/products/m2-hat-plus/"],
+    ["Docker Desktop", "https://docs.docker.com/desktop/setup/install/windows-install/"],
+    ["Git for Windows", "https://git-scm.com/downloads/win"],
+    ["Debian 13", "https://www.debian.org/distrib/netinst"],
+    ["Suricata", "https://suricata.io/download/"],
+    ["ET Open", "https://rules.emergingthreats.net/open/"],
+    ["Zeek", "https://zeek.org/get-zeek/"],
+    ["Wazuh", "https://documentation.wazuh.com/current/installation-guide/index.html"],
+    ["osquery", "https://osquery.io/downloads"],
+    ["Sysmon", "https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon"],
+    ["OpenSearch", "https://opensearch.org/downloads/"],
+    ["Arkime", "https://arkime.com/downloads"],
+    ["Wireshark", "https://www.wireshark.org/download.html"],
+    ["tcpreplay", "https://tcpreplay.appneta.com/"],
+    ["CTFd", "https://docs.ctfd.io/"],
+    ["Cowrie", "https://docs.cowrie.org/"],
+    ["Juice Shop", "https://owasp.org/www-project-juice-shop/"],
+    ["DVWA", "https://github.com/digininja/DVWA"],
+    ["Metasploitable", "https://docs.rapid7.com/metasploit/metasploitable-2/"],
+    ["MITRE ATT&CK", "https://attack.mitre.org/"],
+    ["WinBox", "https://mikrotik.com/download/winbox"],
+    ["RouterOS", "https://help.mikrotik.com/docs/"],
+    ["RB5009UG+S+IN", "https://mikrotik.com/product/rb5009ug_s_in"],
+    ["hEX S", "https://mikrotik.com/product/hex_s"],
+    ["CRS326-24G-2S+IN", "https://mikrotik.com/product/crs326_24g_2s_in"],
+    ["CSS610-8G-2S+IN", "https://mikrotik.com/product/css610_8g_2s_in"],
+    ["cAP ax", "https://mikrotik.com/product/cap_ax"],
+    ["Rufus", "https://rufus.ie/"]
+  ];
+
   // The guides, in reading order. repo "" means a file served by this site.
   var GROUPS = [
     { label: "Start here", guides: [
       { slug: "git-on-windows", nav: "Git on Windows", repo: "", path: "guides/git-on-windows.md",
         sourceRepo: "parallax-labs-hq/parallax-labs.org", sourcePath: "site/guides/git-on-windows.md",
-        blurb: "Get the latest files before you follow any guide." }
+        blurb: "Get the latest files before you follow any guide." },
+      { slug: "official-links", nav: "Official links", repo: "", path: "guides/official-links.md",
+        sourceRepo: "parallax-labs-hq/parallax-labs.org", sourcePath: "site/guides/official-links.md",
+        blurb: "Every download, manual and update page, straight from the vendor." }
     ] },
     { label: "Vela runbooks", guides: [
       { slug: "phase-1-bring-up", nav: "Bring up vigil-01 and arx", repo: "parallax-labs-hq/vela", path: "docs/runbooks/phase-1-bring-up.md",
@@ -88,6 +128,25 @@
     var usedIds = {};
     var headings = [];
     var taskCount = 0;
+    var linked = {};
+    var autoLink = guide.slug !== "official-links";
+
+    function officialLinks(html) {
+      if (!autoLink) return html;
+      return html.split(/(<a[\s\S]*?<\/a>|<[^>]+>|\u0000\d+\u0000)/).map(function (part, k) {
+        if (k % 2) return part;
+        OFFICIAL.forEach(function (t) {
+          if (linked[t[0]]) return;
+          var term = esc(t[0]);
+          var re = new RegExp("(^|[^\\w-])(" + term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")(?![\\w-])");
+          if (re.test(part)) {
+            linked[t[0]] = true;
+            part = part.replace(re, '$1<a class="official" href="' + t[1] + '" target="_blank" rel="noopener" title="Official site">$2</a>');
+          }
+        });
+        return part;
+      }).join("");
+    }
 
     function href(url) {
       url = url.replace(/&amp;/g, "&");
@@ -104,7 +163,7 @@
       return { url: BLOB + repo + "/blob/main/" + target + (hash ? "#" + hash : ""), external: true };
     }
 
-    function inline(text) {
+    function inline(text, noAuto) {
       var codes = [];
       text = text.replace(/(`+)([\s\S]*?[^`])\1(?!`)/g, function (m, ticks, code) {
         codes.push("<code>" + esc(code.trim()) + "</code>");
@@ -124,7 +183,7 @@
       text = text.replace(/\[([^\]]+)\]\(([^)\s]+)(?:\s+&quot;[^&]*&quot;)?\)/g, function (m, label, u) {
         var r = href(u);
         var attrs = r.external ? ' target="_blank" rel="noopener"' : "";
-        var mark = r.external ? '<span class="ext" aria-label="(opens in a new tab)"> ↗</span>' : "";
+        var mark = r.external ? '<span class="ext" aria-label="(opens in a new tab)">&nbsp;↗</span>' : "";
         return '<a href="' + esc(r.url) + '"' + attrs + ">" + label + mark + "</a>";
       });
       text = text.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
@@ -133,6 +192,7 @@
         .replace(/(^|[^_\w])_([^_\s][^_]*?)_(?!\w)/g, "$1<em>$2</em>")
         .replace(/~~([^~]+)~~/g, "<del>$1</del>")
         .replace(/ {2,}\n/g, "<br>\n");
+      if (!noAuto) text = officialLinks(text);
       return text.replace(/\u0000(\d+)\u0000/g, function (m, n) { return codes[+n]; });
     }
 
@@ -186,7 +246,7 @@
         }
 
         if ((m = line.match(RE_HEAD))) {
-          var level = m[1].length, html = inline(m[2]);
+          var level = m[1].length, html = inline(m[2], true);
           var id = slugify(html) || "section", base = id, n = 1;
           while (usedIds[id]) id = base + "-" + (n++);
           usedIds[id] = true;
@@ -376,7 +436,8 @@
       article.innerHTML = '<p class="eyebrow">' + esc(g.group) + "</p>" +
         "<h1>" + (g.title || esc(g.nav)) + "</h1>" +
         '<p class="source">From <code>' + esc(srcRepo(g).split("/")[1] + "/" + srcPath(g)) + '</code> · <a href="' + blobUrl(g) +
-        '" target="_blank" rel="noopener">View or edit on GitHub ↗</a></p>' +
+        '" target="_blank" rel="noopener">View or edit on GitHub ↗</a>' +
+        (g.slug !== "official-links" ? ' · <a href="#official-links">Official download links</a>' : "") + "</p>" +
         out.html + neighbours(g);
       buildNav(g, out.headings);
       restoreTasks(g);

@@ -1,0 +1,111 @@
+# Official links: downloads, docs and updates
+
+Every download, manual and update page the guides mention, from the vendor or
+project itself. If a guide tells you to get something, the link is here.
+Bookmark this page and skip search results.
+
+> **Safe-download habits:** check the address bar matches the domain listed
+> here before you click Download. Ignore "sponsored" search results and
+> "download mirror" sites. Where a page offers a SHA-256 checksum, it is the
+> project's own way to prove the file was not changed.
+
+---
+
+## Your Windows PC
+
+| What | Download | Docs and updates |
+|---|---|---|
+| Git for Windows (includes Git Bash) | [git-scm.com/downloads/win](https://git-scm.com/downloads/win) | [Git docs](https://git-scm.com/doc) · update: run `git update-git-for-windows` |
+| Docker Desktop for Windows | [Install guide and download](https://docs.docker.com/desktop/setup/install/windows-install/) | [Release notes](https://docs.docker.com/desktop/release-notes/) · update: Docker Desktop → Settings → Software updates |
+| Raspberry Pi Imager | [raspberrypi.com/software](https://www.raspberrypi.com/software/) | [Getting started](https://www.raspberrypi.com/documentation/computers/getting-started.html) |
+| PowerShell 7 (optional; Windows PowerShell 5 works) | [Install PowerShell on Windows](https://learn.microsoft.com/en-us/powershell/scripting/install/installing-powershell-on-windows) | |
+| OpenSSH client (`ssh` to the Pi; built into Windows 10/11) | [Install or turn on OpenSSH](https://learn.microsoft.com/en-us/windows-server/administration/openssh/openssh_install_firstuse) | |
+| Rufus (writes the Debian USB for `arx`) | [rufus.ie](https://rufus.ie/) | |
+| Visual Studio Code (optional editor) | [code.visualstudio.com](https://code.visualstudio.com/) | |
+| Wireshark (open pcaps) | [wireshark.org/download](https://www.wireshark.org/download.html) | [User guide](https://www.wireshark.org/docs/) |
+
+## Operating systems
+
+| What | Download | Docs and updates |
+|---|---|---|
+| Raspberry Pi OS Lite (64-bit), for each `vigil-NN` | Pick it inside Raspberry Pi Imager, or [all images](https://www.raspberrypi.com/software/operating-systems/) | [Raspberry Pi OS docs, incl. updating](https://www.raspberrypi.com/documentation/computers/os.html) |
+| Debian 13 netinst, for `arx` | [Debian netinst](https://www.debian.org/distrib/netinst) · [all downloads](https://www.debian.org/download) | [Installation guide](https://www.debian.org/releases/stable/installmanual) · [security updates](https://www.debian.org/security/) |
+| Kali Linux (RED team machine, later phases) | [kali.org/get-kali](https://www.kali.org/get-kali/) | [Kali docs](https://www.kali.org/docs/) |
+
+## Raspberry Pi hardware (station parts)
+
+| Part | Product page | Docs |
+|---|---|---|
+| Raspberry Pi 5 | [Raspberry Pi 5](https://www.raspberrypi.com/products/raspberry-pi-5/) | [Pi 5 docs, incl. bootloader updates](https://www.raspberrypi.com/documentation/computers/raspberry-pi.html) |
+| Active Cooler | [Active Cooler](https://www.raspberrypi.com/products/active-cooler/) | |
+| 27 W USB-C power supply | [27W power supply](https://www.raspberrypi.com/products/27w-power-supply/) | |
+| M.2 HAT+ (NVMe SSD) | [M.2 HAT+](https://www.raspberrypi.com/products/m2-hat-plus/) | [M.2 HAT+ docs](https://www.raspberrypi.com/documentation/accessories/m2-hat-plus.html) |
+| Where to buy | [Approved resellers](https://www.raspberrypi.com/resellers/) | |
+
+## MikroTik class network
+
+| Part | Product page | Manual |
+|---|---|---|
+| Router, reference: RB5009UG+S+IN | [RB5009UG+S+IN](https://mikrotik.com/product/rb5009ug_s_in) | [User manual](https://help.mikrotik.com/docs/spaces/UM/pages/78086262/RB5009UG+S+IN) |
+| Router, budget: hEX S | [hEX S](https://mikrotik.com/product/hex_s) | [User manual](https://help.mikrotik.com/docs/spaces/UM/pages/18350173/hEX+S) |
+| Switch, reference: CRS326-24G-2S+IN | [CRS326-24G-2S+IN](https://mikrotik.com/product/crs326_24g_2s_in) | [Manual](https://manual.mikrotik.com/hardware/crs326-24g-2s-plus-in/) |
+| Switch, budget: CSS610-8G-2S+IN | [CSS610-8G-2S+IN](https://mikrotik.com/product/css610_8g_2s_in) | [Manual](https://manual.mikrotik.com/hardware/css610-8g-2s-plus-in/) |
+| Lab Wi-Fi (optional): cAP ax | [cAP ax](https://mikrotik.com/product/cap_ax) | [User manual](https://help.mikrotik.com/docs/spaces/UM/pages/183369729/cAP+ax) |
+| WinBox (Windows app to configure MikroTik) | [Download WinBox](https://mikrotik.com/download/winbox) | [How to install WinBox](https://help.mikrotik.com/docs/spaces/RKB/pages/6488069/How+to+install+WinBox) |
+| RouterOS updates and all downloads | [mikrotik.com/download](https://mikrotik.com/download) | [RouterOS docs](https://help.mikrotik.com/docs/) |
+| Where to buy | [Distributors](https://mikrotik.com/buy) | |
+
+## What Vela installs for you (reference)
+
+The Vela installer and USB bundle fetch these. You do not need to download
+them by hand; the links are for reading the docs and checking for updates.
+
+| Tool | Where it comes from | Docs and updates |
+|---|---|---|
+| Docker Engine (on the Pi and `arx`) | [Docker on Debian](https://docs.docker.com/engine/install/debian/) · [static ARM builds](https://download.docker.com/linux/static/stable/aarch64/) | [Engine release notes](https://docs.docker.com/engine/release-notes/) |
+| Suricata (IDS) | [suricata.io/download](https://suricata.io/download/) | [Suricata docs](https://docs.suricata.io/) |
+| ET Open rules | [rules.emergingthreats.net/open](https://rules.emergingthreats.net/open/) | [suricata-update docs](https://docs.suricata.io/en/latest/rule-management/suricata-update.html) |
+| Vector (log pipeline) | [Install Vector](https://vector.dev/docs/setup/installation/) | [Releases](https://vector.dev/releases/) |
+| SQLite (vela-store) | [sqlite.org/download](https://www.sqlite.org/download.html) | [SQLite docs](https://www.sqlite.org/docs.html) |
+| tcpreplay (TEST traffic) | [tcpreplay](https://tcpreplay.appneta.com/) | |
+
+## Later phases (planned tools)
+
+| Tool | Download | Docs |
+|---|---|---|
+| Zeek | [Get Zeek](https://zeek.org/get-zeek/) | [Zeek docs](https://docs.zeek.org/) |
+| Wazuh | [Installation guide](https://documentation.wazuh.com/current/installation-guide/index.html) | [Wazuh docs](https://documentation.wazuh.com/current/index.html) |
+| osquery (Animus) | [osquery.io/downloads](https://osquery.io/downloads) | [osquery docs](https://osquery.readthedocs.io/) |
+| Sysmon (Animus, Windows) | [Sysmon on Microsoft Learn](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon) | |
+| OpenSearch | [opensearch.org/downloads](https://opensearch.org/downloads/) | [OpenSearch docs](https://docs.opensearch.org/) |
+| Arkime | [arkime.com/downloads](https://arkime.com/downloads) | [Arkime docs](https://arkime.com/learn) |
+| Nmap | [nmap.org/download](https://nmap.org/download) | [Nmap docs](https://nmap.org/docs.html) |
+| Metasploit | [Metasploit docs and install](https://docs.metasploit.com/) | |
+| CTFd (CTF board) | [CTFd on GitHub](https://github.com/CTFd/CTFd) | [CTFd docs](https://docs.ctfd.io/) |
+| Cowrie (honeypot) | [Cowrie on GitHub](https://github.com/cowrie/cowrie) | [Cowrie docs](https://docs.cowrie.org/) |
+| OWASP Juice Shop (vulnerable target) | [Juice Shop project](https://owasp.org/www-project-juice-shop/) | |
+| DVWA (vulnerable target) | [DVWA on GitHub](https://github.com/digininja/DVWA) | |
+| Metasploitable 2 (vulnerable target) | [Rapid7 docs and download](https://docs.rapid7.com/metasploit/metasploitable-2/) | |
+
+Vulnerable targets run **only inside the TEST sandbox**, never on a network
+anyone else uses.
+
+## CVE and threat lookups
+
+| What | Link |
+|---|---|
+| CVE records | [cve.org](https://www.cve.org/) |
+| NIST National Vulnerability Database | [nvd.nist.gov](https://nvd.nist.gov/) |
+| Vulnerability-Lookup (CIRCL) | [vulnerability.circl.lu](https://vulnerability.circl.lu/) · [source](https://github.com/vulnerability-lookup/vulnerability-lookup) |
+| MITRE ATT&CK | [attack.mitre.org](https://attack.mitre.org/) |
+
+## Lab accounts and code
+
+| What | Link |
+|---|---|
+| Parallax Labs on GitHub | [github.com/parallax-labs-hq](https://github.com/parallax-labs-hq) |
+| Vela repo | [parallax-labs-hq/vela](https://github.com/parallax-labs-hq/vela) |
+| Website repo | [parallax-labs-hq/parallax-labs.org](https://github.com/parallax-labs-hq/parallax-labs.org) |
+| Lab rules | [parallax-labs-hq/.github](https://github.com/parallax-labs-hq/.github) |
+| Website preview (sign in) | [parallax-labs-org.space.fast](https://parallax-labs-org.space.fast/) |
+| GitHub sign-in help for Git | [Caching GitHub credentials](https://docs.github.com/en/get-started/git-basics/caching-your-github-credentials-in-git) |

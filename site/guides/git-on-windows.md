@@ -33,7 +33,12 @@ mean you are ready.
 
 ## First time on a new machine: clone the repos
 
-Do this once per machine. It downloads each repo into `dev`.
+Do this once per machine. If Git is not installed yet, get **Git for
+Windows** from [git-scm.com/downloads/win](https://git-scm.com/downloads/win)
+(the official site; it includes Git Bash). Every other download is on
+[Official links](../guides/official-links.md).
+
+Then download each repo into `dev`:
 
 ```powershell
 mkdir C:\Users\<you>\dev
