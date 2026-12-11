@@ -21,9 +21,17 @@
     revealed.forEach(function (el) { io.observe(el); });
   }
 
+  // Operator clock in the header (visitor's local time).
+  var clock = document.querySelector("[data-clock]");
+  function tick() {
+    if (clock) clock.textContent = new Date().toLocaleTimeString([], { hour12: false });
+  }
+  tick();
+  setInterval(tick, 1000);
+
   if (reduceMotion) return;
 
-  // Splash art drifts slower than the page as it scrolls: parallax.
+  // Hero art drifts slower than the page as it scrolls: parallax.
   var layers = Array.prototype.slice.call(document.querySelectorAll("[data-depth]"));
   var ticking = false;
   function updateSky() {
