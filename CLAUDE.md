@@ -19,6 +19,9 @@ Instructions for Claude (and any contributor) working in
   (approved 2026-12-11). Preview address:
   <https://parallax-labs-org.space.fast/>. Private (team-only sign-in) and
   hidden from search engines until the domain is attached.
+- **Web files live in `site/`** (approved 2026-12-11). Spacefast publishes
+  only that folder (build setting: output directory `site`), so repo docs
+  like this file stay off the website.
 - **Workflow:** push to `main` → Spacefast auto-deploys. **Every push to
   `main` is a publish.** Check the page locally before pushing.
 

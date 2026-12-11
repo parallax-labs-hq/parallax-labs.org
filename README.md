@@ -14,6 +14,9 @@ for `parallax-labs.org` is verified (see [CLAUDE.md](CLAUDE.md)).
 
 ## How publishing works
 
+The website's files are in [`site/`](site/). Spacefast publishes only that
+folder.
+
 Push to `main` → Spacefast builds and deploys the site. **Every push to `main`
 goes live** once the Space is connected.
 
