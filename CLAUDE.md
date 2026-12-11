@@ -1,10 +1,10 @@
 # CLAUDE.md
 
 Instructions for Claude (and any contributor) working in
-`parallax-labs-vela/parallax-labs.org`, the Parallax Labs website.
+`parallax-labs-hq/parallax-labs.org`, the Parallax Labs website.
 
 > **Read the lab-wide rules first:**
-> [parallax-labs-vela/.github/lab-rules.md](https://github.com/parallax-labs-vela/.github/blob/main/lab-rules.md)
+> [parallax-labs-hq/.github/lab-rules.md](https://github.com/parallax-labs-hq/.github/blob/main/lab-rules.md)
 > (accounts, naming, data, git, commits, attribution). This file adds the
 > website-specific rules.
 

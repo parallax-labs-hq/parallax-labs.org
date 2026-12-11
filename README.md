@@ -4,7 +4,7 @@ Source for **[parallax-labs.org](https://parallax-labs.org)**, the website of
 Parallax Labs · an independent project.
 
 Parallax Labs builds open-source tools for students. The flagship project is
-**[Vela](https://github.com/parallax-labs-vela/vela)**, a SOC teaching platform
+**[Vela](https://github.com/parallax-labs-hq/vela)**, a SOC teaching platform
 where students monitor and defend real and sandboxed networks.
 
 ## Status
