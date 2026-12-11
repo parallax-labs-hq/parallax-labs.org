@@ -1,0 +1,159 @@
+/* Parallax Labs guides: a quiet reading room next to the SOC wall.
+   Night canvas, fixed left nav, one comfortable reading column. No glows. */
+
+.guides-page { background: var(--room); }
+.guides-layout {
+  display: grid;
+  grid-template-columns: 17rem minmax(0, 1fr);
+  min-height: calc(100vh - 61px);
+}
+
+/* Left nav: fixed under the header, scrolls on its own */
+.guides-nav {
+  position: sticky; top: 61px;
+  height: calc(100vh - 61px);
+  overflow-y: auto;
+  border-right: 1px solid var(--line);
+  background: var(--screen);
+  padding: 1.5rem 1.1rem 3rem 1.4rem;
+  font-family: var(--font-heading);
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+.guides-nav ul { list-style: none; margin: 0 0 1.2rem; padding: 0; }
+.guides-nav a {
+  display: block; padding: 0.32rem 0.6rem; margin-left: -0.6rem;
+  border-left: 2px solid transparent;
+  color: var(--muted); text-decoration: none; font-size: 0.93rem; line-height: 1.35;
+}
+.guides-nav a:hover { color: var(--text); }
+.guides-nav a.is-active { color: var(--text); border-left-color: var(--magenta); background: var(--screen-2); }
+.nav-home { margin-bottom: 1rem; }
+.nav-group {
+  margin: 0 0 0.4rem;
+  font: 600 0.72rem/1.2 var(--font-mono); text-transform: uppercase; letter-spacing: 0.14em;
+  color: var(--purple);
+}
+.nav-toc { margin: 0.2rem 0 0.4rem 0.6rem !important; border-left: 1px solid var(--line); }
+.nav-toc a { font: 400 0.84rem/1.35 var(--font-body); padding: 0.22rem 0.7rem; margin-left: -1px; }
+.nav-toc a.is-reading { color: var(--cyan); border-left-color: var(--cyan); }
+.nav-toc code { color: inherit; font-size: 0.85em; }
+
+.guides-menu { display: none; }
+
+/* Reading column */
+.guides-main { padding: 3rem clamp(1.25rem, 5vw, 4rem) 5rem; }
+.guide {
+  max-width: 44rem; margin: 0 auto;
+  font: 400 1.14rem/1.75 var(--font-body);
+  color: #dcd7ea;
+}
+.guide h1 { font-size: clamp(2rem, 4vw, 2.7rem); color: var(--text); margin-bottom: 0.6rem; }
+.guide h2 { font-size: 1.6rem; color: var(--text); margin: 2.6em 0 0.7em; padding-top: 1.2rem; border-top: 1px solid var(--line); }
+.guide h3 { font-size: 1.22rem; color: var(--text); margin: 2em 0 0.5em; }
+.guide h4, .guide h5, .guide h6 { font: 700 1rem var(--font-heading); color: var(--text); margin: 1.6em 0 0.4em; }
+.guide [id] { scroll-margin-top: 80px; }
+.guide p, .guide ul, .guide ol, .guide blockquote, .guide .table-wrap, .guide .code-block { margin: 0 0 1.3em; }
+.guide ul, .guide ol { padding-left: 1.4em; }
+.guide li { margin: 0.3em 0; }
+.guide li > ul, .guide li > ol { margin: 0.3em 0 0.5em; }
+.guide li::marker { color: var(--purple); }
+.guide strong { color: var(--text); }
+.guide a { text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.guide .ext { font-size: 0.8em; }
+.guide hr { border: 0; border-top: 1px solid var(--line); margin: 2.4em 0; }
+.guide img { border-radius: var(--radius); border: 1px solid var(--line); }
+.guide code { background: var(--screen-2); padding: 0.1em 0.35em; border-radius: 4px; font-size: 0.84em; overflow-wrap: anywhere; }
+
+.anchor { float: left; margin-left: -1.2em; width: 1.2em; color: var(--line-strong); text-decoration: none; opacity: 0; font-weight: 400; }
+.guide h2:hover .anchor, .guide h3:hover .anchor, .anchor:focus { opacity: 1; }
+
+.source { font: 400 0.85rem/1.5 var(--font-mono); color: var(--muted); margin-bottom: 2.2em !important; }
+.source code { background: none; padding: 0; color: var(--muted); }
+.lede { font-size: 1.25rem; color: var(--muted); }
+.loading { color: var(--muted); font-family: var(--font-mono); font-size: 0.95rem; }
+.notice, .guide blockquote {
+  border-left: 3px solid var(--purple);
+  background: var(--screen);
+  padding: 0.9rem 1.2rem; border-radius: 0 var(--radius) var(--radius) 0;
+  color: var(--text);
+}
+.guide blockquote > :last-child { margin-bottom: 0; }
+
+/* Code: a small monitor with a copy button */
+.code-block { border: 1px solid var(--line); border-radius: var(--radius); background: var(--screen); overflow: hidden; }
+.code-bar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 0.35rem 0.5rem 0.35rem 0.9rem;
+  background: var(--screen-2); border-bottom: 1px solid var(--line);
+  font: 500 0.72rem var(--font-mono); text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted);
+}
+.copy {
+  font: 500 0.75rem var(--font-mono); color: var(--text); cursor: pointer;
+  background: transparent; border: 1px solid var(--line-strong); border-radius: 4px; padding: 0.2rem 0.6rem;
+}
+.copy:hover { border-color: var(--cyan); color: var(--cyan); }
+.code-block pre { margin: 0; padding: 0.9rem 1rem; overflow-x: auto; }
+.code-block code { background: none; padding: 0; color: #d7f6fb; font-size: 0.86rem; line-height: 1.6; overflow-wrap: normal; }
+
+/* Tables scroll sideways on small screens */
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); }
+.guide table { width: 100%; border-collapse: collapse; font-size: 0.95rem; line-height: 1.5; }
+.guide th, .guide td { text-align: left; vertical-align: top; padding: 0.55rem 0.8rem; border-bottom: 1px solid var(--line); }
+.guide th { font: 600 0.85rem var(--font-heading); color: var(--text); background: var(--screen-2); }
+.guide tbody tr:last-child td { border-bottom: 0; }
+
+/* Checklists: ticks are saved on this device */
+.guide li.task { list-style: none; margin-left: -1.4em; }
+.guide li.task label { display: flex; gap: 0.6rem; align-items: baseline; cursor: pointer; }
+.guide li.task input { accent-color: var(--magenta); width: 1.05rem; height: 1.05rem; flex: none; transform: translateY(2px); }
+.guide li.task input:checked + span { color: var(--muted); text-decoration: line-through; }
+
+/* All-guides list */
+.guide-list { list-style: none; padding: 0 !important; display: grid; gap: 0.6rem; }
+.guide-list a {
+  display: block; padding: 0.9rem 1.1rem; text-decoration: none;
+  background: var(--screen); border: 1px solid var(--line); border-radius: var(--radius);
+}
+.guide-list a:hover { border-color: var(--magenta); }
+.gl-title { display: block; font: 600 1.05rem var(--font-heading); color: var(--text); }
+.gl-blurb { display: block; font-size: 0.95rem; color: var(--muted); line-height: 1.5; }
+
+/* Previous / next */
+.pager { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+.pager a {
+  padding: 0.8rem 1rem; border: 1px solid var(--line); border-radius: var(--radius);
+  text-decoration: none; color: var(--text); font: 600 1rem var(--font-heading);
+}
+.pager a:hover { border-color: var(--magenta); }
+.pager span { display: block; font: 500 0.72rem var(--font-mono); text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); }
+.pager .next { grid-column: 2; text-align: right; }
+
+.guides-page .site-footer { border-top: 1px solid var(--line); }
+
+@media (max-width: 900px) {
+  .guides-layout { display: block; }
+  .guides-menu {
+    display: block; position: sticky; top: 61px; z-index: 4; width: 100%;
+    padding: 0.7rem 1.25rem; text-align: left; cursor: pointer;
+    background: var(--screen-2); color: var(--text); border: 0; border-bottom: 1px solid var(--line);
+    font: 600 0.95rem var(--font-heading);
+  }
+  .guides-menu::after { content: " ▾"; color: var(--muted); }
+  .guides-nav { display: none; position: fixed; top: 106px; left: 0; right: 0; bottom: 0; height: auto; z-index: 4; border-right: 0; }
+  .nav-open .guides-nav { display: block; }
+  .guides-main { padding-top: 2rem; }
+  .guide { font-size: 1.06rem; }
+  .anchor { display: none; }
+}
+@media print {
+  .site-header, .guides-nav, .guides-menu, .site-footer, .pager, .copy { display: none !important; }
+  .guides-layout { display: block; }
+  .guide { color: #000; max-width: none; }
+}
+
+/* Small fixes */
+.guide hr + h2 { border-top: 0; padding-top: 0; margin-top: 0; }
+.guide .code-block pre { line-height: 1.55; font-size: 0.86rem; }
+.guide .guide-list + h2, .guide .lede + h2 { margin-top: 2em; }
+.site-header a[aria-current="page"] { color: var(--text); }

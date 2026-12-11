@@ -308,7 +308,7 @@ figure.screen figcaption { padding: 0.5rem 1.2rem 0.8rem; font: 0.75rem var(--fo
 }
 @media (max-width: 600px) {
   .site-header ul { gap: 0.9rem; }
-  .site-header li:nth-child(2) { display: none; }
+  .site-header li:nth-child(2), .site-header li:nth-child(3) { display: none; }
   .wordmark span { display: none; }
   .hero { padding-top: 3.5rem; }
   .hero-shade { background: linear-gradient(180deg, rgba(8, 8, 15, 0.55) 0%, rgba(8, 8, 15, 0.85) 45%, var(--room) 100%); }

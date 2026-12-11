@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guides · Parallax Labs</title>
+  <meta name="description" content="Runbooks, decisions and handoffs from the Parallax Labs repos, in one place.">
+  <meta name="theme-color" content="#0f1020">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/guides.css">
+  <script src="/assets/site.js" defer></script>
+  <script src="/assets/guides.js" defer></script>
+</head>
+<body class="guides-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="/" aria-label="Parallax Labs home">
+        <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+          <defs>
+            <linearGradient id="mark-g" x1="4" y1="0" x2="28" y2="0" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#22d3ee"/><stop offset=".5" stop-color="#a78bfa"/><stop offset="1" stop-color="#f472d0"/>
+            </linearGradient>
+          </defs>
+          <path d="M4 26 L16 6 L28 26" fill="none" stroke="url(#mark-g)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="4" cy="26" r="3" fill="#22d3ee"/>
+          <circle cx="16" cy="6" r="3" fill="#a78bfa"/>
+          <circle cx="28" cy="26" r="3" fill="#f472d0"/>
+        </svg>
+        <span>Parallax Labs</span>
+      </a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="/#vela">Vela</a></li>
+          <li><a href="/#how">How it works</a></li>
+          <li><a href="/#roadmap">Roadmap</a></li>
+          <li><a href="/guides/" aria-current="page">Guides</a></li>
+          <li><a class="nav-cta" href="https://github.com/parallax-labs-hq">GitHub</a></li>
+        </ul>
+      </nav>
+      <p class="header-status" aria-hidden="true"><span class="status-dot"></span><span data-clock>--:--:--</span></p>
+    </div>
+  </header>
+
+  <div class="guides-layout">
+    <button class="guides-menu" type="button" data-menu aria-expanded="false" aria-controls="guides-nav">Guides menu</button>
+    <aside class="guides-nav" id="guides-nav" aria-label="Guides">
+      <nav data-guides-nav>
+        <a class="nav-home" href="#">All guides</a>
+      </nav>
+    </aside>
+
+    <main id="main" class="guides-main">
+      <article class="guide" data-guide>
+        <p class="eyebrow">Guides</p>
+        <h1>Guides</h1>
+        <p>This page needs JavaScript to load the guides. You can read them on
+          <a href="https://github.com/parallax-labs-hq/vela/tree/main/docs">GitHub</a> instead.</p>
+      </article>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p><strong>Parallax Labs · an independent project.</strong>
+        Open source under the <a href="https://github.com/parallax-labs-hq/parallax-labs.org/blob/main/LICENSE">MIT License</a>.
+        © 2026 Parallax Labs.</p>
+      <p>Not affiliated with Parallax Inc., Sanctum Security, or any other company using a similar name.</p>
+      <p>Code on <a href="https://github.com/parallax-labs-hq">GitHub</a>.
+        Site drafted with Claude (Anthropic) as an AI assistant.</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,456 @@
+// Parallax Labs guides reader.
+// Pulls each guide's Markdown from GitHub (or from /guides/ on this site) when it
+// opens, so the site never holds a stale copy. No build step, no dependencies.
+(function () {
+  "use strict";
+
+  var RAW = "https://raw.githubusercontent.com/";
+  var BLOB = "https://github.com/";
+
+  // The guides, in reading order. repo "" means a file served by this site.
+  var GROUPS = [
+    { label: "Start here", guides: [
+      { slug: "git-on-windows", nav: "Git on Windows", repo: "", path: "guides/git-on-windows.md",
+        sourceRepo: "parallax-labs-hq/parallax-labs.org", sourcePath: "site/guides/git-on-windows.md",
+        blurb: "Get the latest files before you follow any guide." }
+    ] },
+    { label: "Vela runbooks", guides: [
+      { slug: "phase-1-bring-up", nav: "Bring up vigil-01 and arx", repo: "parallax-labs-hq/vela", path: "docs/runbooks/phase-1-bring-up.md",
+        blurb: "From a blank Pi and a spare PC to Vela in TEST mode, then the benchmarks." },
+      { slug: "reference-lab", nav: "Reference lab", repo: "parallax-labs-hq/vela", path: "docs/reference-lab.md",
+        blurb: "The parts list another teacher can buy to rebuild the lab." },
+      { slug: "classroom-use", nav: "Classroom use", repo: "parallax-labs-hq/vela", path: "docs/classroom-use.md",
+        blurb: "Authorization and acceptable use, with the sign-off checklist." },
+      { slug: "names-to-confirm", nav: "Names to confirm", repo: "parallax-labs-hq/vela", path: "docs/names-to-confirm.md",
+        blurb: "Names picked on build night that still need your yes." }
+    ] },
+    { label: "Decisions", guides: [
+      { slug: "0001-hardware-topology", nav: "0001 Hardware and topology", repo: "parallax-labs-hq/vela", path: "docs/decisions/0001-hardware-topology.md",
+        blurb: "Station hardware and network topology." },
+      { slug: "0002-detego-pipeline", nav: "0002 Detego pipeline", repo: "parallax-labs-hq/vela", path: "docs/decisions/0002-detego-pipeline.md",
+        blurb: "Suricata, Vector and a small SQLite store." }
+    ] },
+    { label: "Handoffs", guides: [
+      { slug: "handoff-phase-1", nav: "Phase 1", repo: "parallax-labs-hq/vela", path: "handoffs/phase-1.md",
+        blurb: "Where Phase 1 stands and what comes next." },
+      { slug: "handoff-phase-0b", nav: "Phase 0B", repo: "parallax-labs-hq/vela", path: "handoffs/phase-0b.md",
+        blurb: "Hardware and topology decisions handed to Phase 1." }
+    ] },
+    { label: "Lab", guides: [
+      { slug: "lab-rules", nav: "Lab rules", repo: "parallax-labs-hq/.github", path: "lab-rules.md",
+        blurb: "Accounts, naming, data, git and commits for every repo." },
+      { slug: "website-publishing", nav: "Website publishing", repo: "", path: "guides/website-publishing.md",
+        sourceRepo: "parallax-labs-hq/parallax-labs.org", sourcePath: "site/guides/website-publishing.md",
+        blurb: "How a push becomes the live site, and where the domain stands." }
+    ] }
+  ];
+
+  var ALL = [];
+  GROUPS.forEach(function (g) { g.guides.forEach(function (x) { x.group = g.label; ALL.push(x); }); });
+  function bySlug(slug) { for (var i = 0; i < ALL.length; i++) if (ALL[i].slug === slug) return ALL[i]; return null; }
+  function byRepoPath(repo, path) {
+    for (var i = 0; i < ALL.length; i++) {
+      var g = ALL[i];
+      if ((g.repo === repo && g.path === path) || (g.sourceRepo === repo && g.sourcePath === path)) return g;
+    }
+    return null;
+  }
+  function srcRepo(g) { return g.sourceRepo || g.repo; }
+  function srcPath(g) { return g.sourcePath || g.path; }
+  function rawUrl(g) { return g.repo ? RAW + g.repo + "/main/" + g.path : "/" + g.path; }
+  function blobUrl(g) { return BLOB + srcRepo(g) + "/blob/main/" + srcPath(g); }
+
+  // ---------- Markdown (the subset our docs use) ----------
+
+  function esc(s) {
+    return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function slugify(text) {
+    return text.toLowerCase().replace(/<[^>]+>/g, "").replace(/&[a-z]+;/g, "")
+      .replace(/[^a-z0-9\s-]/g, "").trim().replace(/\s+/g, "-");
+  }
+
+  function resolvePath(dir, rel) {
+    var parts = (dir ? dir.split("/") : []).concat(rel.split("/"));
+    var out = [];
+    parts.forEach(function (p) {
+      if (p === "..") out.pop();
+      else if (p !== "." && p !== "") out.push(p);
+    });
+    return out.join("/");
+  }
+
+  function makeRenderer(guide) {
+    var repo = srcRepo(guide);
+    var path = srcPath(guide);
+    var dir = path.indexOf("/") >= 0 ? path.slice(0, path.lastIndexOf("/")) : "";
+    var usedIds = {};
+    var headings = [];
+    var taskCount = 0;
+
+    function href(url) {
+      url = url.replace(/&amp;/g, "&");
+      if (/^[a-z][a-z0-9+.-]*:/i.test(url) || url.indexOf("//") === 0) {
+        return { url: url, external: true };
+      }
+      if (url.charAt(0) === "#") return { url: "#" + guide.slug + "/" + url.slice(1) };
+      var hash = "";
+      var h = url.indexOf("#");
+      if (h >= 0) { hash = url.slice(h + 1); url = url.slice(0, h); }
+      var target = resolvePath(dir, url);
+      var g = byRepoPath(repo, target);
+      if (g) return { url: "#" + g.slug + (hash ? "/" + hash : "") };
+      return { url: BLOB + repo + "/blob/main/" + target + (hash ? "#" + hash : ""), external: true };
+    }
+
+    function inline(text) {
+      var codes = [];
+      text = text.replace(/(`+)([\s\S]*?[^`])\1(?!`)/g, function (m, ticks, code) {
+        codes.push("<code>" + esc(code.trim()) + "</code>");
+        return "\u0000" + (codes.length - 1) + "\u0000";
+      });
+      text = esc(text);
+      // <https://...> autolinks (escaped by now)
+      text = text.replace(/&lt;(https?:\/\/[^\s&]+)&gt;/g, function (m, u) {
+        return '<a href="' + u + '" target="_blank" rel="noopener">' + u + "</a>";
+      });
+      text = text.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, function (m, alt, u) {
+        var r = href(u);
+        if (!r.external) return alt;
+        if (/github\.com\/.+\/blob\//.test(r.url)) r.url = r.url.replace(BLOB, RAW).replace("/blob/", "/");
+        return '<img src="' + r.url + '" alt="' + alt + '" loading="lazy">';
+      });
+      text = text.replace(/\[([^\]]+)\]\(([^)\s]+)(?:\s+&quot;[^&]*&quot;)?\)/g, function (m, label, u) {
+        var r = href(u);
+        var attrs = r.external ? ' target="_blank" rel="noopener"' : "";
+        var mark = r.external ? '<span class="ext" aria-label="(opens in a new tab)"> ↗</span>' : "";
+        return '<a href="' + esc(r.url) + '"' + attrs + ">" + label + mark + "</a>";
+      });
+      text = text.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+        .replace(/__([^_]+)__/g, "<strong>$1</strong>")
+        .replace(/(^|[^*\w])\*([^*\s][^*]*?)\*(?!\w)/g, "$1<em>$2</em>")
+        .replace(/(^|[^_\w])_([^_\s][^_]*?)_(?!\w)/g, "$1<em>$2</em>")
+        .replace(/~~([^~]+)~~/g, "<del>$1</del>")
+        .replace(/ {2,}\n/g, "<br>\n");
+      return text.replace(/\u0000(\d+)\u0000/g, function (m, n) { return codes[+n]; });
+    }
+
+    var RE_FENCE = /^(\s*)(`{3,}|~{3,})\s*([\w+-]*)/;
+    var RE_HEAD = /^\s{0,3}(#{1,6})\s+(.*?)\s*#*\s*$/;
+    var RE_HR = /^\s{0,3}([-*_])(\s*\1){2,}\s*$/;
+    var RE_QUOTE = /^\s{0,3}>/;
+    var RE_LIST = /^(\s*)([-*+]|\d+[.)])\s+/;
+    var RE_TSEP = /^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$/;
+
+    function indentOf(line) { return line.match(/^\s*/)[0].replace(/\t/g, "    ").length; }
+    function isBlank(line) { return /^\s*$/.test(line); }
+    function startsBlock(lines, i) {
+      var l = lines[i];
+      return RE_FENCE.test(l) || RE_HEAD.test(l) || RE_HR.test(l) || RE_QUOTE.test(l) || RE_LIST.test(l) ||
+        (l.indexOf("|") >= 0 && i + 1 < lines.length && RE_TSEP.test(lines[i + 1]));
+    }
+    function cells(row) {
+      row = row.trim().replace(/^\|/, "").replace(/\|$/, "");
+      var out = [], cur = "", inCode = false;
+      for (var i = 0; i < row.length; i++) {
+        var c = row.charAt(i);
+        if (c === "`") inCode = !inCode;
+        if (c === "\\" && row.charAt(i + 1) === "|") { cur += "|"; i++; continue; }
+        if (c === "|" && !inCode) { out.push(cur.trim()); cur = ""; } else cur += c;
+      }
+      out.push(cur.trim());
+      return out;
+    }
+
+    function blocks(lines) {
+      var out = [];
+      var i = 0;
+      while (i < lines.length) {
+        var line = lines[i];
+        var m;
+        if (isBlank(line)) { i++; continue; }
+
+        if ((m = line.match(RE_FENCE))) {
+          var fence = m[2], lang = m[3], ind = m[1].length, code = [];
+          i++;
+          while (i < lines.length && !(lines[i].trim().indexOf(fence) === 0 && lines[i].trim().replace(/[`~]/g, "") === "")) {
+            code.push(lines[i].slice(Math.min(ind, indentOf(lines[i]))));
+            i++;
+          }
+          i++;
+          out.push('<div class="code-block"><div class="code-bar"><span>' + esc(lang || "text") +
+            '</span><button type="button" class="copy" data-copy>Copy</button></div><pre><code>' +
+            esc(code.join("\n")) + "</code></pre></div>");
+          continue;
+        }
+
+        if ((m = line.match(RE_HEAD))) {
+          var level = m[1].length, html = inline(m[2]);
+          var id = slugify(html) || "section", base = id, n = 1;
+          while (usedIds[id]) id = base + "-" + (n++);
+          usedIds[id] = true;
+          if (level === 1 && headings.length === 0 && !guide.title) { guide.title = html; i++; continue; }
+          if (level === 2) headings.push({ id: id, html: html });
+          out.push("<h" + level + ' id="' + id + '"><a class="anchor" href="#' + guide.slug + "/" + id +
+            '" aria-hidden="true" tabindex="-1">#</a>' + html + "</h" + level + ">");
+          i++;
+          continue;
+        }
+
+        if (RE_HR.test(line)) { out.push("<hr>"); i++; continue; }
+
+        if (RE_QUOTE.test(line)) {
+          var q = [];
+          while (i < lines.length && !isBlank(lines[i]) && (RE_QUOTE.test(lines[i]) || !startsBlock(lines, i))) {
+            q.push(lines[i].replace(/^\s{0,3}>\s?/, ""));
+            i++;
+          }
+          out.push("<blockquote>" + blocks(q) + "</blockquote>");
+          continue;
+        }
+
+        if (line.indexOf("|") >= 0 && i + 1 < lines.length && RE_TSEP.test(lines[i + 1])) {
+          var head = cells(line), rows = [];
+          i += 2;
+          while (i < lines.length && !isBlank(lines[i]) && lines[i].indexOf("|") >= 0) { rows.push(cells(lines[i])); i++; }
+          var t = '<div class="table-wrap"><table><thead><tr>' +
+            head.map(function (c) { return "<th>" + inline(c) + "</th>"; }).join("") + "</tr></thead><tbody>";
+          rows.forEach(function (r) {
+            t += "<tr>" + head.map(function (_, k) { return "<td>" + inline(r[k] || "") + "</td>"; }).join("") + "</tr>";
+          });
+          out.push(t + "</tbody></table></div>");
+          continue;
+        }
+
+        if (RE_LIST.test(line)) { i = list(lines, i, out); continue; }
+
+        var para = [];
+        while (i < lines.length && !isBlank(lines[i]) && (para.length === 0 || !startsBlock(lines, i))) {
+          para.push(lines[i].replace(/^\s+/, ""));
+          i++;
+        }
+        out.push("<p>" + inline(para.join("\n")) + "</p>");
+      }
+      return out.join("\n");
+    }
+
+    function list(lines, i, out) {
+      var first = lines[i].match(RE_LIST);
+      var base = indentOf(first[1]);
+      var ordered = /\d/.test(first[2]);
+      var start = ordered ? parseInt(first[2], 10) : 1;
+      var items = [], loose = false;
+      while (i < lines.length) {
+        var m = lines[i].match(RE_LIST);
+        if (!m || indentOf(m[1]) !== base || /\d/.test(m[2]) !== ordered) break;
+        var contentCol = m[0].length;
+        var body = [lines[i].slice(m[0].length)];
+        i++;
+        while (i < lines.length) {
+          var l = lines[i];
+          if (isBlank(l)) {
+            var j = i + 1;
+            while (j < lines.length && isBlank(lines[j])) j++;
+            if (j < lines.length && indentOf(lines[j]) > base) {
+              loose = loose || !RE_LIST.test(lines[j]) || indentOf(lines[j]) < contentCol;
+              for (; i < j; i++) body.push("");
+              continue;
+            }
+            break;
+          }
+          var ind = indentOf(l);
+          if (ind > base) { body.push(l.replace(/^\s+/, function (s) { return s.length > contentCol ? s.slice(contentCol) : ""; })); i++; continue; }
+          if (RE_LIST.test(l) || startsBlock(lines, i)) break;
+          body.push(l.trim());
+          i++;
+        }
+        items.push(body);
+        if (i < lines.length && isBlank(lines[i])) {
+          var k = i;
+          while (k < lines.length && isBlank(lines[k])) k++;
+          var nm = k < lines.length && lines[k].match(RE_LIST);
+          if (nm && indentOf(nm[1]) === base && /\d/.test(nm[2]) === ordered) { loose = true; i = k; } else break;
+        }
+      }
+      var tag = ordered ? "ol" : "ul";
+      var html = "<" + tag + (ordered && start !== 1 ? ' start="' + start + '"' : "") + ">";
+      items.forEach(function (body) {
+        var task = body[0].match(/^\[( |x|X)\]\s+/);
+        if (task) body[0] = body[0].slice(task[0].length);
+        var inner = blocks(body);
+        if (!loose) inner = inner.replace(/^<p>([\s\S]*?)<\/p>/, "$1");
+        if (task) {
+          var key = taskCount++;
+          html += '<li class="task"><label><input type="checkbox" data-task="' + key + '"' +
+            (task[1] !== " " ? " checked" : "") + "> <span>" + inner + "</span></label></li>";
+        } else {
+          html += "<li>" + inner + "</li>";
+        }
+      });
+      out.push(html + "</" + tag + ">");
+      return i;
+    }
+
+    return {
+      render: function (src) {
+        var html = blocks(src.replace(/\r\n?/g, "\n").replace(/<!--[\s\S]*?-->/g, "").split("\n"));
+        return { html: html, headings: headings };
+      }
+    };
+  }
+
+  // ---------- Page ----------
+
+  var nav = document.querySelector("[data-guides-nav]");
+  var article = document.querySelector("[data-guide]");
+  var menuButton = document.querySelector("[data-menu]");
+  var current = null;
+  var cache = {};
+
+  function buildNav(active, headings) {
+    var html = '<a class="nav-home' + (active ? "" : " is-active") + '" href="#">All guides</a>';
+    GROUPS.forEach(function (g) {
+      html += '<p class="nav-group">' + esc(g.label) + "</p><ul>";
+      g.guides.forEach(function (x) {
+        var on = active && active.slug === x.slug;
+        html += '<li><a href="#' + x.slug + '"' + (on ? ' class="is-active" aria-current="page"' : "") + ">" + esc(x.nav) + "</a>";
+        if (on && headings && headings.length) {
+          html += '<ul class="nav-toc">' + headings.map(function (h) {
+            return '<li><a href="#' + x.slug + "/" + h.id + '" data-toc="' + h.id + '">' + h.html.replace(/<a[^>]*>|<\/a>|<span class="ext"[^>]*>.*?<\/span>/g, "") + "</a></li>";
+          }).join("") + "</ul>";
+        }
+        html += "</li>";
+      });
+      html += "</ul>";
+    });
+    nav.innerHTML = html;
+  }
+
+  function landing() {
+    current = null;
+    document.title = "Guides · Parallax Labs";
+    buildNav(null);
+    var html = '<p class="eyebrow">Guides</p><h1>Everything you need to follow along</h1>' +
+      '<p class="lede">Runbooks, decisions and handoffs from the Parallax Labs repos, in one place. ' +
+      "Each guide loads straight from GitHub, so it is always the latest version.</p>";
+    GROUPS.forEach(function (g) {
+      html += "<h2>" + esc(g.label) + '</h2><ul class="guide-list">';
+      g.guides.forEach(function (x) {
+        html += '<li><a href="#' + x.slug + '"><span class="gl-title">' + esc(x.nav) + '</span><span class="gl-blurb">' + esc(x.blurb) + "</span></a></li>";
+      });
+      html += "</ul>";
+    });
+    article.innerHTML = html;
+    window.scrollTo(0, 0);
+  }
+
+  function neighbours(g) {
+    var i = ALL.indexOf(g);
+    var html = '<nav class="pager" aria-label="More guides">';
+    if (i > 0) html += '<a class="prev" href="#' + ALL[i - 1].slug + '"><span>Previous</span>' + esc(ALL[i - 1].nav) + "</a>";
+    if (i < ALL.length - 1) html += '<a class="next" href="#' + ALL[i + 1].slug + '"><span>Next</span>' + esc(ALL[i + 1].nav) + "</a>";
+    return html + "</nav>";
+  }
+
+  function scrollToAnchor(anchor) {
+    var el = anchor && document.getElementById(anchor);
+    if (el) el.scrollIntoView(); else window.scrollTo(0, 0);
+  }
+
+  function show(g, anchor) {
+    current = g;
+    buildNav(g);
+    article.innerHTML = '<p class="loading">Loading ' + esc(g.nav) + "…</p>";
+    var p = cache[g.slug] ? Promise.resolve(cache[g.slug]) :
+      fetch(rawUrl(g), { cache: "no-cache" }).then(function (r) {
+        if (!r.ok) throw new Error(r.status + " " + r.statusText);
+        return r.text();
+      });
+    p.then(function (text) {
+      if (current !== g) return;
+      cache[g.slug] = text;
+      g.title = null;
+      var out = makeRenderer(g).render(text);
+      document.title = (g.title ? g.title.replace(/<[^>]+>/g, "") : g.nav) + " · Parallax Labs guides";
+      article.innerHTML = '<p class="eyebrow">' + esc(g.group) + "</p>" +
+        "<h1>" + (g.title || esc(g.nav)) + "</h1>" +
+        '<p class="source">From <code>' + esc(srcRepo(g).split("/")[1] + "/" + srcPath(g)) + '</code> · <a href="' + blobUrl(g) +
+        '" target="_blank" rel="noopener">View or edit on GitHub ↗</a></p>' +
+        out.html + neighbours(g);
+      buildNav(g, out.headings);
+      restoreTasks(g);
+      scrollToAnchor(anchor);
+      watchHeadings();
+    }).catch(function (err) {
+      if (current !== g) return;
+      article.innerHTML = '<p class="eyebrow">' + esc(g.group) + "</p><h1>" + esc(g.nav) + "</h1>" +
+        '<p class="notice">This guide did not load (' + esc(String(err.message || err)) + "). " +
+        'Read it on GitHub instead: <a href="' + blobUrl(g) + '">' + esc(srcPath(g)) + "</a>.</p>";
+    });
+  }
+
+  function route() {
+    var h = decodeURIComponent(location.hash.replace(/^#/, ""));
+    var slash = h.indexOf("/");
+    var slug = slash >= 0 ? h.slice(0, slash) : h;
+    var anchor = slash >= 0 ? h.slice(slash + 1) : "";
+    document.body.classList.remove("nav-open");
+    if (menuButton) menuButton.setAttribute("aria-expanded", "false");
+    var g = bySlug(slug);
+    if (!g) return landing();
+    if (current === g && cache[g.slug]) return scrollToAnchor(anchor);
+    show(g, anchor);
+  }
+
+  // Checklists remember their ticks on this device.
+  function taskKey(g, n) { return "parallax-guides:" + g.slug + ":" + n; }
+  function restoreTasks(g) {
+    article.querySelectorAll("[data-task]").forEach(function (box) {
+      try {
+        var v = localStorage.getItem(taskKey(g, box.getAttribute("data-task")));
+        if (v !== null) box.checked = v === "1";
+      } catch (e) { /* storage blocked */ }
+    });
+  }
+
+  // Highlight the section you are reading in the left nav.
+  var observer = null;
+  function watchHeadings() {
+    if (observer) observer.disconnect();
+    if (!("IntersectionObserver" in window)) return;
+    observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        nav.querySelectorAll("[data-toc]").forEach(function (a) {
+          a.classList.toggle("is-reading", a.getAttribute("data-toc") === e.target.id);
+        });
+      });
+    }, { rootMargin: "-80px 0px -70% 0px" });
+    article.querySelectorAll("h2[id]").forEach(function (h) { observer.observe(h); });
+  }
+
+  article.addEventListener("change", function (e) {
+    var box = e.target;
+    if (!current || !box.hasAttribute("data-task")) return;
+    try { localStorage.setItem(taskKey(current, box.getAttribute("data-task")), box.checked ? "1" : "0"); } catch (err) { /* storage blocked */ }
+  });
+
+  article.addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-copy]");
+    if (!btn) return;
+    var code = btn.closest(".code-block").querySelector("code").textContent;
+    var done = function () { btn.textContent = "Copied"; setTimeout(function () { btn.textContent = "Copy"; }, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(code).then(done, function () { btn.textContent = "Select and copy"; });
+  });
+
+  if (menuButton) {
+    menuButton.addEventListener("click", function () {
+      var open = document.body.classList.toggle("nav-open");
+      menuButton.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  }
+
+  window.addEventListener("hashchange", route);
+  route();
+})();
