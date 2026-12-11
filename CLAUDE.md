@@ -15,18 +15,24 @@ Instructions for Claude (and any contributor) working in
   `ns2.spacefast.com` on 2026-12-10.
 - **Spacefast team:** milo's personal team. The domain has been added to the
   team.
+- **Space:** "Parallax Labs website", slug `parallax-labs-org`
+  (approved 2026-12-11). Preview address:
+  <https://parallax-labs-org.space.fast/>. Private (team-only sign-in) and
+  hidden from search engines until the domain is attached.
 - **Workflow:** push to `main` → Spacefast auto-deploys. **Every push to
   `main` is a publish.** Check the page locally before pushing.
 
-### Setup steps (in order, not done yet)
+### Setup steps (in order)
 
 1. Verify the nameservers took effect (Spacefast shows the domain as
    verified/active, or `nslookup -type=NS parallax-labs.org` returns the
-   Spacefast nameservers).
-2. Create the Space (name to be proposed and approved).
-3. Connect this GitHub repo to the Space, deploying from `main`.
+   Spacefast nameservers). *Not done yet: still waiting on delegation.*
+2. ✅ Create the Space (done 2026-12-11, before DNS, so we had a preview).
+3. ✅ Connect this GitHub repo to the Space, deploying from `main` (done
+   2026-12-11; first build deployed commit `1085edd`).
 4. Attach `parallax-labs.org` (and later `vela.parallax-labs.org`) to the Space.
-5. Confirm HTTPS works, then record the setup here.
+5. Confirm HTTPS works, make the Space public, turn off "hide from search
+   engines", then record the setup here.
 
 Do not attach the domain before step 1 is confirmed.
 
