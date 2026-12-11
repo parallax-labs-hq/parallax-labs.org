@@ -9,37 +9,22 @@
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/art/cybersecurity-hero-collage.webp" as="image">
   <link rel="stylesheet" href="/assets/site.css">
   <script src="/assets/site.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- Fixed sky: star layers drift at different speeds on scroll (parallax) -->
-  <div class="sky" aria-hidden="true">
-    <div class="sky-layer stars-far" data-depth="0.06"></div>
-    <div class="sky-layer stars-mid" data-depth="0.14"></div>
-    <div class="sky-layer stars-near" data-depth="0.26"></div>
-    <div class="nebula nebula-a"></div>
-    <div class="nebula nebula-b"></div>
-    <div class="nebula nebula-c"></div>
-  </div>
-
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="wordmark" href="/" aria-label="Parallax Labs home">
         <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
-          <defs>
-            <linearGradient id="mark-grad" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0" stop-color="#22d3ee"/>
-              <stop offset="0.5" stop-color="#a78bfa"/>
-              <stop offset="1" stop-color="#f472d0"/>
-            </linearGradient>
-          </defs>
-          <path d="M4 26 L16 6 L28 26" fill="none" stroke="url(#mark-grad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="4" cy="26" r="3" fill="#22d3ee"/>
-          <circle cx="28" cy="26" r="3" fill="#f472d0"/>
-          <circle cx="16" cy="6" r="3" fill="#a78bfa"/>
+          <path d="M4 26 L16 6 L28 26" fill="none" stroke="#0a0812" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M4 26 L16 6 L28 26" fill="none" stroke="#faf0f8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="4" cy="26" r="3.5" fill="#22d3ee" stroke="#0a0812" stroke-width="1.5"/>
+          <circle cx="28" cy="26" r="3.5" fill="#f472d0" stroke="#0a0812" stroke-width="1.5"/>
+          <circle cx="16" cy="6" r="3.5" fill="#a78bfa" stroke="#0a0812" stroke-width="1.5"/>
         </svg>
         <span>Parallax Labs</span>
       </a>
@@ -55,84 +40,62 @@
   </header>
 
   <main id="main">
-    <section class="hero">
-      <div class="hero-art" aria-hidden="true"></div>
-      <div class="wrap hero-inner">
-        <div class="hero-text reveal">
-          <p class="pill"><span class="pill-dot" aria-hidden="true"></span>An independent project · open source</p>
-          <h1>See systems from <span class="gradient-text">both sides.</span></h1>
-          <p class="lead">Parallax Labs builds open-source tools for students. Parallax
-            means seeing one thing from two vantage points. Our tools let students
-            watch a network as defenders and as attackers, safely.</p>
-          <p class="hero-actions">
-            <a class="button button-neon" href="#vela">Meet Vela</a>
-            <a class="button button-glass" href="https://github.com/parallax-labs-vela">Browse the code</a>
-          </p>
+    <!-- Splash page -->
+    <section class="splash wrap">
+      <div class="panel panel-splash">
+        <div class="splash-art" data-depth="0.12" aria-hidden="true"></div>
+        <span class="sfx sfx-ping" aria-hidden="true">PING!</span>
+        <p class="caption caption-issue">Issue #00 · Foundations</p>
+        <div class="splash-title">
+          <p class="caption caption-dark">An independent project · open source</p>
+          <h1><span class="letter-line">See systems</span> <span class="letter-line">from <em>both sides.</em></span></h1>
         </div>
-
-        <figure class="hero-figure reveal" aria-hidden="true">
-          <svg viewBox="0 0 360 300" class="parallax-diagram">
-            <defs>
-              <linearGradient id="beam" gradientUnits="userSpaceOnUse" x1="50" y1="250" x2="310" y2="250">
-                <stop offset="0" stop-color="#22d3ee"/>
-                <stop offset="0.5" stop-color="#a78bfa"/>
-                <stop offset="1" stop-color="#f472d0"/>
-              </linearGradient>
-              <radialGradient id="glow">
-                <stop offset="0" stop-color="#f472d0" stop-opacity="0.7"/>
-                <stop offset="1" stop-color="#a78bfa" stop-opacity="0"/>
-              </radialGradient>
-              <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
-                <feGaussianBlur stdDeviation="3"/>
-              </filter>
-            </defs>
-            <circle cx="180" cy="70" r="60" fill="url(#glow)"/>
-            <line class="sight" x1="50" y1="250" x2="180" y2="70" stroke="#22d3ee" stroke-width="1.5" stroke-dasharray="5 6"/>
-            <line class="sight" x1="310" y1="250" x2="180" y2="70" stroke="#f472d0" stroke-width="1.5" stroke-dasharray="5 6"/>
-            <path d="M93 190 A 70 70 0 0 1 267 190" fill="none" stroke="#a78bfa" stroke-opacity="0.45" stroke-width="1"/>
-            <text x="180" y="182" text-anchor="middle" class="diagram-label">parallax angle</text>
-            <line x1="50" y1="250" x2="310" y2="250" stroke="url(#beam)" stroke-width="6" filter="url(#soft)" opacity="0.6"/>
-            <line x1="50" y1="250" x2="310" y2="250" stroke="url(#beam)" stroke-width="2.5"/>
-            <circle class="target-star" cx="180" cy="70" r="7" fill="#ffe4f6"/>
-            <circle cx="50" cy="250" r="9" fill="#22d3ee"/>
-            <circle cx="310" cy="250" r="9" fill="#f472d0"/>
-            <text x="50" y="282" text-anchor="middle" class="diagram-label">defender view</text>
-            <text x="310" y="282" text-anchor="middle" class="diagram-label">attacker view</text>
-          </svg>
-        </figure>
       </div>
 
-      <ul class="wrap stat-strip reveal" aria-label="At a glance">
-        <li><span class="stat-value">MIT</span><span class="stat-label">open-source license</span></li>
-        <li><span class="stat-value">3 teams</span><span class="stat-label">BLUE · PURPLE · RED</span></li>
-        <li><span class="stat-value">2 modes</span><span class="stat-label">TEST sandbox · LIVE lab</span></li>
-        <li><span class="stat-value">0</span><span class="stat-label">real student or network data</span></li>
-      </ul>
+      <div class="splash-row">
+        <div class="caption-block reveal">
+          <p>Parallax Labs builds open-source tools for students. <strong>Parallax</strong>
+            means seeing one thing from two vantage points. Our tools let students
+            watch a network as defenders <em>and</em> as attackers, safely.</p>
+          <p class="actions">
+            <a class="button button-ink" href="#vela">Meet Vela</a>
+            <a class="button button-paper" href="https://github.com/parallax-labs-vela">Browse the code</a>
+          </p>
+        </div>
+        <ul class="stat-strip reveal" aria-label="At a glance">
+          <li><span class="stat-value">MIT</span><span class="stat-label">open-source license</span></li>
+          <li><span class="stat-value">3</span><span class="stat-label">teams: BLUE · PURPLE · RED</span></li>
+          <li><span class="stat-value">2</span><span class="stat-label">modes: TEST · LIVE</span></li>
+          <li><span class="stat-value">0</span><span class="stat-label">real student or network data</span></li>
+        </ul>
+      </div>
     </section>
 
-    <section id="vela" class="section vela-section">
-      <div class="vela-art" aria-hidden="true"></div>
-      <div class="wrap vela-grid">
-        <div class="reveal">
-          <p class="eyebrow">Flagship project</p>
-          <h2>Vela</h2>
-          <p class="lead">A security operations center (SOC) teaching platform.
+    <!-- Vela -->
+    <section id="vela" class="section wrap">
+      <h2 class="chapter"><span class="chapter-num">Chapter 1</span> Vela</h2>
+
+      <div class="page-grid vela-grid">
+        <div class="panel panel-art art-monitors reveal" aria-hidden="true"></div>
+
+        <div class="panel panel-paper reveal">
+          <p class="caption caption-dark">Flagship project</p>
+          <p class="panel-lead">A security operations center (SOC) teaching platform.
             Students monitor and defend real and sandboxed networks, using the same
             dashboard and case workflow in both.</p>
-
           <ul class="teams">
             <li class="team team-blue">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z" fill="currentColor" stroke="#0a0812" stroke-width="2" stroke-linejoin="round"/></svg>
               <span class="team-label">BLUE</span>
               <span class="team-desc">Detect, triage and defend</span>
             </li>
             <li class="team team-purple">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6M20 12a8 8 0 0 1-13.7 5.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M18 2.5v4h-4M6 21.5v-4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6M20 12a8 8 0 0 1-13.7 5.6" fill="none" stroke="#0a0812" stroke-width="3" stroke-linecap="round"/><path d="M18 2.5v4h-4M6 21.5v-4h4" fill="none" stroke="#0a0812" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
               <span class="team-label">PURPLE</span>
               <span class="team-desc">Blend both and close detection gaps</span>
             </li>
             <li class="team team-red">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="currentColor" stroke="#0a0812" stroke-width="2"/><circle cx="12" cy="12" r="4.5" fill="#faf0f8" stroke="#0a0812" stroke-width="2"/><circle cx="12" cy="12" r="1.5" fill="#0a0812"/></svg>
               <span class="team-label">RED</span>
               <span class="team-desc">Run attack scenarios inside the sandbox</span>
             </li>
@@ -140,9 +103,8 @@
         </div>
 
         <!-- Mock dashboard. Addresses are documentation-only (RFC 5737). -->
-        <figure class="console reveal">
+        <figure class="panel console reveal">
           <div class="console-bar">
-            <span class="console-dots" aria-hidden="true"><i></i><i></i><i></i></span>
             <span class="console-title">vela · station-01</span>
             <span class="console-mode">TEST · SANDBOX</span>
           </div>
@@ -173,176 +135,145 @@
                 <span class="alert-team team-red">RED</span>
               </li>
             </ol>
-            <div class="console-foot">
-              <span>Case #0007 · investigating</span>
-              <svg class="sparkline" viewBox="0 0 120 28" aria-hidden="true"><defs><linearGradient id="spark" x1="0" x2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="0.5" stop-color="#a78bfa"/><stop offset="1" stop-color="#f472d0"/></linearGradient></defs><polyline points="0,22 12,20 24,23 36,14 48,17 60,8 72,12 84,6 96,15 108,10 120,13" fill="none" stroke="url(#spark)" stroke-width="2" stroke-linejoin="round"/></svg>
-            </div>
+            <div class="console-foot">Case #0007 · investigating</div>
           </div>
           <figcaption>Illustration of the Vela dashboard. Sample data only.</figcaption>
         </figure>
+
+        <article class="panel panel-paper mode-card mode-test reveal">
+          <p class="mode-banner">TEST · SANDBOX</p>
+          <h3>Break things safely</h3>
+          <p>An isolated network with recorded traffic and scenario files. RED tools
+            can't reach anything outside it.</p>
+        </article>
+        <article class="panel panel-paper mode-card mode-live reveal">
+          <p class="mode-banner"><span class="live-dot" aria-hidden="true"></span>LIVE</p>
+          <h3>The real lab network</h3>
+          <p>Only the lab network Parallax Labs controls, monitored with permission
+            for authorized classes. Never a school or district network.</p>
+        </article>
       </div>
 
-      <div class="wrap">
-        <div class="grid two">
-          <article class="card glass mode-card mode-test reveal">
-            <p class="mode-banner">TEST · SANDBOX</p>
-            <h3>Break things safely</h3>
-            <p>An isolated network with recorded traffic and scenario files. RED
-              tools can't reach anything outside it.</p>
-          </article>
-          <article class="card glass mode-card mode-live reveal">
-            <p class="mode-banner"><span class="live-dot" aria-hidden="true"></span>LIVE</p>
-            <h3>The real lab network</h3>
-            <p>Only the lab network Parallax Labs controls, monitored with permission
-              for authorized classes. Never a school or district network.</p>
-          </article>
+      <aside class="notice reveal" role="note" aria-labelledby="notice-title">
+        <div class="notice-tape" aria-hidden="true"></div>
+        <div class="notice-body">
+          <h3 id="notice-title">Authorized educational use only</h3>
+          <p>Vela is for <strong>authorized educational networks only</strong>.
+            Only monitor a network you have permission to monitor. Classroom use that
+            involves monitoring needs sign-off from the network's administrators.</p>
         </div>
-
-        <aside class="notice glass reveal" role="note" aria-labelledby="notice-title">
-          <svg viewBox="0 0 24 24" aria-hidden="true" class="notice-icon"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <div>
-            <h3 id="notice-title">Authorized educational use only</h3>
-            <p>Vela is for <strong>authorized educational networks only</strong>.
-              Only monitor a network you have permission to monitor. Classroom use
-              that involves monitoring needs sign-off from the network's administrators.</p>
-          </div>
-        </aside>
-      </div>
+      </aside>
     </section>
 
-    <section id="how" class="section">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <p class="eyebrow">How it works</p>
-          <h2>From first alert to closed case</h2>
-        </div>
-        <ol class="grid three steps">
-          <li class="card glass step reveal">
-            <span class="step-num">01</span>
-            <h3>Watch</h3>
-            <p>Proven open-source sensors watch the network and raise alerts on a
-              dashboard built for students.</p>
-          </li>
-          <li class="card glass step reveal">
-            <span class="step-num">02</span>
-            <h3>Investigate</h3>
-            <p>Students triage alerts, open cases, and get plain-language
-              explanations of what each alert means.</p>
-          </li>
-          <li class="card glass step reveal">
-            <span class="step-num">03</span>
-            <h3>Defend and improve</h3>
-            <p>Teams respond, compare what RED did with what BLUE saw, and tune
-              detections to close the gaps.</p>
-          </li>
-        </ol>
-      </div>
+    <!-- How it works: three-panel strip -->
+    <section id="how" class="section wrap">
+      <h2 class="chapter"><span class="chapter-num">Chapter 2</span> From first alert to closed case</h2>
+      <ol class="strip">
+        <li class="panel strip-panel reveal">
+          <div class="strip-art art-tunnel" aria-hidden="true"></div>
+          <p class="caption"><b>01</b> Watch</p>
+          <p class="strip-text">Proven open-source sensors watch the network and raise
+            alerts on a dashboard built for students.</p>
+        </li>
+        <li class="panel strip-panel reveal">
+          <div class="strip-art art-monitors-close" aria-hidden="true"></div>
+          <p class="caption"><b>02</b> Investigate</p>
+          <p class="strip-text">Students triage alerts, open cases, and get
+            plain-language explanations of what each alert means.</p>
+        </li>
+        <li class="panel strip-panel reveal">
+          <div class="strip-art art-servers" aria-hidden="true"></div>
+          <p class="caption"><b>03</b> Defend and improve</p>
+          <p class="strip-text">Teams respond, compare what RED did with what BLUE saw,
+            and tune detections to close the gaps.</p>
+        </li>
+      </ol>
     </section>
 
-    <section class="section">
-      <div class="wrap story glass reveal">
-        <svg class="story-art" viewBox="0 0 200 120" aria-hidden="true">
-          <defs>
-            <radialGradient id="burst">
-              <stop offset="0" stop-color="#ffffff" stop-opacity="0.95"/>
-              <stop offset="0.25" stop-color="#f472d0" stop-opacity="0.6"/>
-              <stop offset="1" stop-color="#a78bfa" stop-opacity="0"/>
-            </radialGradient>
-          </defs>
-          <circle class="burst" cx="150" cy="40" r="34" fill="url(#burst)"/>
-          <line x1="52" y1="66" x2="132" y2="46" stroke="#a78bfa" stroke-width="1" stroke-dasharray="3 4"/>
-          <g transform="translate(40 70) rotate(-12)">
-            <rect x="-6" y="-6" width="12" height="12" rx="2" fill="#c9cbe0"/>
-            <rect x="-30" y="-3" width="20" height="6" fill="#22d3ee" opacity="0.85"/>
-            <rect x="10" y="-3" width="20" height="6" fill="#22d3ee" opacity="0.85"/>
+    <!-- Origin story -->
+    <section class="section wrap">
+      <div class="panel panel-story reveal">
+        <svg class="story-art" viewBox="0 0 240 150" aria-hidden="true">
+          <g class="halftone-burst">
+            <circle cx="178" cy="48" r="38" fill="#f472d0" stroke="#0a0812" stroke-width="3"/>
+            <path d="M178 2 L184 36 L222 30 L190 48 L222 68 L184 60 L178 96 L172 60 L134 68 L166 48 L134 30 L172 36 Z" fill="#faf0f8" stroke="#0a0812" stroke-width="3" stroke-linejoin="round"/>
           </g>
+          <g transform="translate(58 102) rotate(-14)">
+            <rect x="-34" y="-5" width="24" height="10" fill="#22d3ee" stroke="#0a0812" stroke-width="2.5"/>
+            <rect x="10" y="-5" width="24" height="10" fill="#22d3ee" stroke="#0a0812" stroke-width="2.5"/>
+            <rect x="-10" y="-10" width="20" height="20" rx="3" fill="#faf0f8" stroke="#0a0812" stroke-width="3"/>
+            <line x1="0" y1="-10" x2="0" y2="-22" stroke="#0a0812" stroke-width="3"/>
+          </g>
+          <path d="M72 88 L140 60" stroke="#faf0f8" stroke-width="3" stroke-dasharray="6 6"/>
         </svg>
         <div>
-          <p class="eyebrow">Why “Vela”</p>
-          <h2>Detection that finds the unexpected</h2>
-          <p class="lead">The Vela satellites of the 1960s were built to detect
+          <p class="caption caption-dark">Origin story · why “Vela”</p>
+          <h2 class="story-title">Detection that finds the unexpected</h2>
+          <p class="bubble">The Vela satellites of the 1960s were built to detect
             nuclear tests. While watching for threats, they discovered gamma-ray
-            bursts. That's the spirit of a good SOC: watch closely, and stay curious
-            about what you didn't expect.</p>
+            bursts.</p>
+          <p class="story-text">That's the spirit of a good SOC: watch closely, and stay
+            curious about what you didn't expect.</p>
         </div>
       </div>
     </section>
 
-    <section id="roadmap" class="section">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <p class="eyebrow">Roadmap</p>
-          <h2>Built in the open, one phase at a time</h2>
-        </div>
-        <ol class="timeline">
-          <li class="milestone is-current reveal">
-            <span class="milestone-phase">Phase 0</span>
-            <h3>Foundations <span class="now-tag">Now</span></h3>
-            <p>Repos, rules, and the hardware and network design.</p>
-          </li>
-          <li class="milestone reveal">
-            <span class="milestone-phase">Phase 1</span>
-            <h3>First station</h3>
-            <p>One Raspberry Pi in LIVE mode, with alerts flowing to a simple dashboard.</p>
-          </li>
-          <li class="milestone reveal">
-            <span class="milestone-phase">Phase 2</span>
-            <h3>BLUE core</h3>
-            <p>Alert queue, triage, cases and plain-language explanations.</p>
-          </li>
-          <li class="milestone reveal">
-            <span class="milestone-phase">Phase 3</span>
-            <h3>TEST sandbox</h3>
-            <p>An isolated network, traffic replay and the first scenarios.</p>
-          </li>
-          <li class="milestone reveal">
-            <span class="milestone-phase">Phases 4–6</span>
-            <h3>RED, PURPLE, classroom</h3>
-            <p>Attack scenarios, joint exercises and a teacher console.</p>
-          </li>
-        </ol>
-        <p class="roadmap-link reveal"><a href="https://github.com/parallax-labs-vela/vela">Follow progress on GitHub →</a></p>
-      </div>
+    <!-- Roadmap as upcoming issues -->
+    <section id="roadmap" class="section wrap">
+      <h2 class="chapter"><span class="chapter-num">Coming soon</span> Upcoming issues</h2>
+      <ol class="issues">
+        <li class="issue is-current reveal">
+          <span class="issue-num">#00</span>
+          <h3>Foundations</h3>
+          <p>Repos, rules, and the hardware and network design.</p>
+          <span class="issue-stamp">Now</span>
+        </li>
+        <li class="issue reveal">
+          <span class="issue-num">#01</span>
+          <h3>First station</h3>
+          <p>One Raspberry Pi in LIVE mode, with alerts flowing to a simple dashboard.</p>
+        </li>
+        <li class="issue reveal">
+          <span class="issue-num">#02</span>
+          <h3>BLUE core</h3>
+          <p>Alert queue, triage, cases and plain-language explanations.</p>
+        </li>
+        <li class="issue reveal">
+          <span class="issue-num">#03</span>
+          <h3>TEST sandbox</h3>
+          <p>An isolated network, traffic replay and the first scenarios.</p>
+        </li>
+        <li class="issue reveal">
+          <span class="issue-num">#04–06</span>
+          <h3>RED, PURPLE, classroom</h3>
+          <p>Attack scenarios, joint exercises and a teacher console.</p>
+        </li>
+      </ol>
+      <p class="roadmap-link"><a href="https://github.com/parallax-labs-vela/vela">Follow progress on GitHub →</a></p>
     </section>
 
-    <section id="principles" class="section">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <p class="eyebrow">How we work</p>
-          <h2>Principles</h2>
-        </div>
-        <ul class="grid four principles">
-          <li class="card glass reveal">
-            <h3>Open source</h3>
-            <p>Every project is MIT licensed. Clone it, fork it, teach with it.</p>
-          </li>
-          <li class="card glass reveal">
-            <h3>Proven tools</h3>
-            <p>We assemble proven open-source tools and build the teaching experience around them.</p>
-          </li>
-          <li class="card glass reveal">
-            <h3>Authorized networks</h3>
-            <p>Tools that monitor or attack networks are for authorized educational networks, with permission.</p>
-          </li>
-          <li class="card glass reveal">
-            <h3>No real data</h3>
-            <p>No student data and no real network data in any repository. Examples use documentation-only values.</p>
-          </li>
-        </ul>
-      </div>
+    <!-- Principles -->
+    <section id="principles" class="section wrap">
+      <h2 class="chapter"><span class="chapter-num">The code</span> How we work</h2>
+      <ul class="principles">
+        <li class="panel panel-paper reveal"><h3>Open source</h3><p>Every project is MIT licensed. Clone it, fork it, teach with it.</p></li>
+        <li class="panel panel-paper reveal"><h3>Proven tools</h3><p>We assemble proven open-source tools and build the teaching experience around them.</p></li>
+        <li class="panel panel-paper reveal"><h3>Authorized networks</h3><p>Tools that monitor or attack networks are for authorized educational networks, with permission.</p></li>
+        <li class="panel panel-paper reveal"><h3>No real data</h3><p>No student data and no real network data in any repository. Examples use documentation-only values.</p></li>
+      </ul>
     </section>
 
-    <section class="section">
-      <div class="wrap">
-        <div class="cta glass reveal">
-          <h2>Follow along, or bring it to your lab.</h2>
-          <p class="lead">Everything is built in public. Star the repos, read the
-            plans, and open an issue if you'd like to help.</p>
-          <p class="hero-actions">
-            <a class="button button-neon" href="https://github.com/parallax-labs-vela">Visit the GitHub org</a>
-            <a class="button button-glass" href="https://github.com/parallax-labs-vela/vela">Read the Vela spec</a>
-          </p>
-        </div>
+    <!-- To be continued -->
+    <section class="section wrap">
+      <div class="panel panel-cta reveal">
+        <p class="caption caption-issue">To be continued…</p>
+        <h2>Follow along, or bring it to your lab.</h2>
+        <p>Everything is built in public. Star the repos, read the plans, and open an
+          issue if you'd like to help.</p>
+        <p class="actions">
+          <a class="button button-ink" href="https://github.com/parallax-labs-vela">Visit the GitHub org</a>
+          <a class="button button-paper" href="https://github.com/parallax-labs-vela/vela">Read the Vela spec</a>
+        </p>
       </div>
     </section>
   </main>

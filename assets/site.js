@@ -23,14 +23,14 @@
 
   if (reduceMotion) return;
 
-  // Star layers drift at different speeds as the page scrolls: parallax.
+  // Splash art drifts slower than the page as it scrolls: parallax.
   var layers = Array.prototype.slice.call(document.querySelectorAll("[data-depth]"));
   var ticking = false;
   function updateSky() {
     var y = window.scrollY;
     layers.forEach(function (layer) {
       var depth = parseFloat(layer.getAttribute("data-depth")) || 0;
-      layer.style.transform = "translate3d(0," + (-y * depth).toFixed(1) + "px,0)";
+      layer.style.transform = "translate3d(0," + (y * depth).toFixed(1) + "px,0)";
     });
     ticking = false;
   }
