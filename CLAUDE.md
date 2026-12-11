@@ -13,7 +13,7 @@ Instructions for Claude (and any contributor) working in
 - **Domain:** `parallax-labs.org`, registered at GreenGeeks (registrar only).
 - **DNS:** managed in Spacefast. Nameservers set to `ns1.spacefast.com` and
   `ns2.spacefast.com` on 2026-12-10.
-- **Spacefast team:** milo's personal team. The domain has been added to the
+- **Spacefast team:** parallax's personal team. The domain has been added to the
   team.
 - **Space:** "Parallax Labs website", slug `parallax-labs-org`
   (approved 2026-12-11). Preview address:
