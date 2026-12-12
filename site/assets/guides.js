@@ -83,6 +83,8 @@
         blurb: "One job per box: endpoint, sensor, router-and-switch, arx and admin console on a closed lab network." },
       { slug: "lab-0c", nav: "Lab 0C: Hello, Vela! (Animus, planned)", repo: "parallax-labs-hq/vela", path: "docs/lab-kits/lab-0c.md",
         blurb: "Planned: one computer watching itself in Animus mode. Not yet available." },
+      { slug: "offline-debian-usb", nav: "Offline Debian install USB", repo: "parallax-labs-hq/vela", path: "docs/offline-debian-usb.md",
+        blurb: "One USB drive that installs Debian 13 with no network, plus every Wi-Fi firmware package and Docker." },
       { slug: "closed-lab-updates", nav: "Getting software into a closed lab", repo: "parallax-labs-hq/vela", path: "docs/closed-lab-updates.md",
         blurb: "Update paths for a closed lab: temporary Wi-Fi, USB offline bundle, firmware through adm-01, local mirror." },
       { slug: "lab-kits", nav: "All labs", repo: "parallax-labs-hq/vela", path: "docs/lab-kits.md",

@@ -30,6 +30,7 @@ Bookmark this page and skip search results.
 |---|---|---|
 | Raspberry Pi OS Lite (64-bit), for each `vigil-NN` | Pick it inside Raspberry Pi Imager, or [all images](https://www.raspberrypi.com/software/operating-systems/) | [Raspberry Pi OS docs, incl. updating](https://www.raspberrypi.com/documentation/computers/os.html) |
 | Debian 13 netinst, for `arx` | [Debian netinst](https://www.debian.org/distrib/netinst) · [all downloads](https://www.debian.org/download) | [Installation guide](https://www.debian.org/releases/stable/installmanual) · [security updates](https://www.debian.org/security/) |
+| Debian 13 DVD-1 image, for the offline install USB | [DVD images (amd64)](https://cdimage.debian.org/debian-cd/current/amd64/iso-dvd/) · [check an image](https://www.debian.org/CD/verify) | [Debian firmware](https://wiki.debian.org/Firmware) · [firmware packages](https://deb.debian.org/debian/dists/trixie/non-free-firmware/) |
 | Kali Linux (RED team machine, later phases) | [kali.org/get-kali](https://www.kali.org/get-kali/) | [Kali docs](https://www.kali.org/docs/) |
 
 ## Raspberry Pi hardware (station parts)
@@ -64,7 +65,7 @@ them by hand; the links are for reading the docs and checking for updates.
 
 | Tool | Where it comes from | Docs and updates |
 |---|---|---|
-| Docker Engine (on the Pi and `arx`) | [Docker on Debian](https://docs.docker.com/engine/install/debian/) · [static ARM builds](https://download.docker.com/linux/static/stable/aarch64/) | [Engine release notes](https://docs.docker.com/engine/release-notes/) |
+| Docker Engine (on the Pi and `arx`) | [Docker on Debian](https://docs.docker.com/engine/install/debian/) · [Debian 13 packages](https://download.docker.com/linux/debian/dists/trixie/pool/stable/amd64/) · [static ARM builds](https://download.docker.com/linux/static/stable/aarch64/) | [Engine release notes](https://docs.docker.com/engine/release-notes/) |
 | Suricata (IDS) | [suricata.io/download](https://suricata.io/download/) | [Suricata docs](https://docs.suricata.io/) |
 | ET Open rules | [rules.emergingthreats.net/open](https://rules.emergingthreats.net/open/) | [suricata-update docs](https://docs.suricata.io/en/latest/rule-management/suricata-update.html) |
 | Vector (log pipeline) | [Install Vector](https://vector.dev/docs/setup/installation/) | [Releases](https://vector.dev/releases/) |
