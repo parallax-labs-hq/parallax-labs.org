@@ -42,6 +42,7 @@
     ["CSS610-8G-2S+IN", "https://mikrotik.com/product/css610_8g_2s_in"],
     ["cAP ax", "https://mikrotik.com/product/cap_ax"],
     ["Rufus", "https://rufus.ie/"],
+    ["hAP ax³", "https://mikrotik.com/product/hap_ax3"],
     ["Nmap", "https://nmap.org/download"],
     ["Netdisco", "https://netdisco.org/"],
     ["LibreNMS", "https://docs.librenms.org/Installation/Install-LibreNMS/"],
@@ -72,6 +73,8 @@
     { label: "Admin guides", guides: [
       { slug: "existing-network", nav: "Admin Guide: existing network", repo: "parallax-labs-hq/vela", path: "docs/existing-network.md",
         blurb: "Deploy Vela on an established production network: authorization, data sources, sensor placement." },
+      { slug: "statio", nav: "Admin Guide: Statio (Hello, World!)", repo: "parallax-labs-hq/vela", path: "docs/lab-kits/statio.md",
+        blurb: "One station, one endpoint: install Vela and prove it sees the lab network." },
       { slug: "lab-kits", nav: "Lab kits", repo: "parallax-labs-hq/vela", path: "docs/lab-kits.md",
         blurb: "Reference deployments, from a single station to a wireless campus (names proposed)." },
       { slug: "external-networks", nav: "External networks (design)", repo: "parallax-labs-hq/vela", path: "docs/external-networks.md",
