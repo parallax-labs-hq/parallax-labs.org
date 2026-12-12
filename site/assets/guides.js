@@ -438,8 +438,23 @@
     nav.innerHTML = html;
   }
 
+  // Right rail on wide screens: sticky "On this page" list of the guide's steps.
+  var rail = document.createElement("aside");
+  rail.className = "guide-rail";
+  rail.setAttribute("aria-label", "On this page");
+  document.querySelector(".guides-layout").appendChild(rail);
+  function buildRail(g, headings) {
+    if (!g || !headings || !headings.length) { rail.innerHTML = ""; rail.hidden = true; return; }
+    rail.hidden = false;
+    rail.innerHTML = '<p class="rail-title">On this page</p><ol>' + headings.map(function (h) {
+      return '<li><a href="#' + g.slug + "/" + h.id + '" data-toc="' + h.id + '">' +
+        h.html.replace(/<a[^>]*>|<\/a>|<span class="ext"[^>]*>.*?<\/span>/g, "") + "</a></li>";
+    }).join("") + "</ol>";
+  }
+
   function landing() {
     current = null;
+    buildRail(null);
     document.title = "Guides · Parallax Labs";
     buildNav(null);
     var html = '<p class="eyebrow">Guides</p><h1>Everything you need to follow along</h1>' +
@@ -473,6 +488,7 @@
     if (current !== g) tocFolded = false;
     current = g;
     buildNav(g);
+    buildRail(null);
     article.innerHTML = '<p class="loading">Loading ' + esc(g.nav) + "…</p>";
     var p = cache[g.slug] ? Promise.resolve(cache[g.slug]) :
       fetch(rawUrl(g), { cache: "no-cache" }).then(function (r) {
@@ -493,6 +509,7 @@
         out.html + neighbours(g);
       foldReference();
       buildNav(g, out.headings);
+      buildRail(g, out.headings);
       restoreTasks(g);
       scrollToAnchor(anchor);
       watchHeadings();
@@ -553,9 +570,11 @@
     observer = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         if (!e.isIntersecting) return;
-        nav.querySelectorAll("[data-toc]").forEach(function (a) {
+        document.querySelectorAll(".guides-nav [data-toc], .guide-rail [data-toc]").forEach(function (a) {
           a.classList.toggle("is-reading", a.getAttribute("data-toc") === e.target.id);
         });
+        var on = rail.querySelector(".is-reading");
+        if (on && rail.scrollHeight > rail.clientHeight) on.scrollIntoView({ block: "nearest" });
       });
     }, { rootMargin: "-80px 0px -70% 0px" });
     article.querySelectorAll("h2[id]").forEach(function (h) { observer.observe(h); });
