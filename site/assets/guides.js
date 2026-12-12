@@ -41,7 +41,12 @@
     ["CRS326-24G-2S+IN", "https://mikrotik.com/product/crs326_24g_2s_in"],
     ["CSS610-8G-2S+IN", "https://mikrotik.com/product/css610_8g_2s_in"],
     ["cAP ax", "https://mikrotik.com/product/cap_ax"],
-    ["Rufus", "https://rufus.ie/"]
+    ["Rufus", "https://rufus.ie/"],
+    ["Nmap", "https://nmap.org/download"],
+    ["Netdisco", "https://netdisco.org/"],
+    ["LibreNMS", "https://docs.librenms.org/Installation/Install-LibreNMS/"],
+    ["GoFlow2", "https://github.com/netsampler/goflow2"],
+    ["Vector", "https://vector.dev/docs/setup/installation/"]
   ];
 
   // The guides, in reading order. repo "" means a file served by this site.
@@ -63,6 +68,14 @@
         blurb: "Authorization and acceptable use, with the sign-off checklist." },
       { slug: "names-to-confirm", nav: "Names to confirm", repo: "parallax-labs-hq/vela", path: "docs/names-to-confirm.md",
         blurb: "Names picked on build night that still need your yes." }
+    ] },
+    { label: "Vela for other teachers", guides: [
+      { slug: "existing-network", nav: "Vela on an existing network", repo: "parallax-labs-hq/vela", path: "docs/existing-network.md",
+        blurb: "Your school already has switches, APs and IT: what to ask for and where sensors go." },
+      { slug: "lab-kits", nav: "Lab kits", repo: "parallax-labs-hq/vela", path: "docs/lab-kits.md",
+        blurb: "Pre-made lab layouts, from one Pi to a wireless campus (names proposed)." },
+      { slug: "external-networks", nav: "External networks (design)", repo: "parallax-labs-hq/vela", path: "docs/external-networks.md",
+        blurb: "How Vela will map, watch and (with Volenti) pen test a network it didn't build." }
     ] },
     { label: "Decisions", guides: [
       { slug: "0001-hardware-topology", nav: "0001 Hardware and topology", repo: "parallax-labs-hq/vela", path: "docs/decisions/0001-hardware-topology.md",

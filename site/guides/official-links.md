@@ -109,3 +109,16 @@ anyone else uses.
 | Lab rules | [parallax-labs-hq/.github](https://github.com/parallax-labs-hq/.github) |
 | Website preview (sign in) | [parallax-labs-org.space.fast](https://parallax-labs-org.space.fast/) |
 | GitHub sign-in help for Git | [Caching GitHub credentials](https://docs.github.com/en/get-started/git-basics/caching-your-github-credentials-in-git) |
+
+## Watching an existing network (planned)
+
+Tools from [Vela on an existing network](#existing-network). Your network's
+IT team may already run some of these.
+
+| Tool | Download | Docs |
+|---|---|---|
+| Nmap (network scanner; only with permission) | [nmap.org/download](https://nmap.org/download) | [Nmap docs](https://nmap.org/docs.html) |
+| Netdisco (maps switches and neighbors over SNMP) | [netdisco.org](https://netdisco.org/) | [Netdisco on GitHub](https://github.com/netdisco/netdisco) |
+| LibreNMS (SNMP monitoring and maps) | [Install LibreNMS](https://docs.librenms.org/Installation/Install-LibreNMS/) | [LibreNMS docs](https://docs.librenms.org/) |
+| GoFlow2 (NetFlow, IPFIX and sFlow collector) | [GoFlow2 on GitHub](https://github.com/netsampler/goflow2) | |
+| Vector syslog input | [Vector syslog source](https://vector.dev/docs/reference/configuration/sources/syslog/) | |
