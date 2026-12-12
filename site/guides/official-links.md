@@ -88,6 +88,7 @@ them by hand; the links are for reading the docs and checking for updates.
 | OWASP Juice Shop (vulnerable target) | [Juice Shop project](https://owasp.org/www-project-juice-shop/) | |
 | DVWA (vulnerable target) | [DVWA on GitHub](https://github.com/digininja/DVWA) | |
 | Metasploitable 2 (vulnerable target) | [Rapid7 docs and download](https://docs.rapid7.com/metasploit/metasploitable-2/) | |
+| apt-cacher-ng (local package mirror on arx) | [apt-cacher-ng home](https://www.unix-ag.uni-kl.de/~bloch/acng/) | |
 
 Vulnerable targets run **only inside the TEST sandbox**, never on a network
 anyone else uses.
