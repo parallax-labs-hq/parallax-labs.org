@@ -34,6 +34,15 @@
   font: 600 0.72rem/1.2 var(--font-mono); text-transform: uppercase; letter-spacing: 0.14em;
   color: var(--purple);
 }
+.nav-group { cursor: pointer; user-select: none; }
+.nav-group::before { content: "▾ "; color: var(--muted); }
+.nav-group.is-collapsed::before { content: "▸ "; }
+.nav-group.is-collapsed + ul { display: none; }
+.toc-collapsed > .nav-toc { display: none; }
+.guide details.reference { margin: 2.6em 0 1.3em; padding-top: 1.2rem; border-top: 1px solid var(--line); }
+.guide details.reference > summary { cursor: pointer; font: 700 1.6rem var(--font-heading); color: var(--text); }
+.guide details.reference > summary::after { content: "  (click to open or close)"; font: 400 0.9rem var(--font-body); color: var(--muted); }
+.guide details.reference[open] > summary { margin-bottom: 0.7em; }
 .nav-toc { margin: 0.2rem 0 0.4rem 0.6rem !important; border-left: 1px solid var(--line); }
 .nav-toc a { font: 400 0.84rem/1.35 var(--font-body); padding: 0.22rem 0.7rem; margin-left: -1px; }
 .nav-toc a.is-reading { color: var(--cyan); border-left-color: var(--cyan); }

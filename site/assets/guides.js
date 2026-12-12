@@ -383,14 +383,17 @@
   var menuButton = document.querySelector("[data-menu]");
   var current = null;
   var cache = {};
+  var collapsedGroups = {};   // nav group label -> true when folded
+  var tocFolded = false;      // contents list of the open guide folded
 
   function buildNav(active, headings) {
     var html = '<a class="nav-home' + (active ? "" : " is-active") + '" href="#">All guides</a>';
     GROUPS.forEach(function (g) {
-      html += '<p class="nav-group">' + esc(g.label) + "</p><ul>";
+      var folded = !!collapsedGroups[g.label];
+      html += '<p class="nav-group' + (folded ? " is-collapsed" : "") + '" role="button" tabindex="0" aria-expanded="' + (!folded) + '" data-group="' + esc(g.label) + '">' + esc(g.label) + "</p><ul>";
       g.guides.forEach(function (x) {
         var on = active && active.slug === x.slug;
-        html += '<li><a href="#' + x.slug + '"' + (on ? ' class="is-active" aria-current="page"' : "") + ">" + esc(x.nav) + "</a>";
+        html += "<li" + (on && tocFolded ? ' class="toc-collapsed"' : "") + '><a href="#' + x.slug + '"' + (on ? ' class="is-active" aria-current="page"' : "") + ">" + esc(x.nav) + "</a>";
         if (on && headings && headings.length) {
           html += '<ul class="nav-toc">' + headings.map(function (h) {
             return '<li><a href="#' + x.slug + "/" + h.id + '" data-toc="' + h.id + '">' + h.html.replace(/<a[^>]*>|<\/a>|<span class="ext"[^>]*>.*?<\/span>/g, "") + "</a></li>";
@@ -435,6 +438,7 @@
   }
 
   function show(g, anchor) {
+    if (current !== g) tocFolded = false;
     current = g;
     buildNav(g);
     article.innerHTML = '<p class="loading">Loading ' + esc(g.nav) + "…</p>";
@@ -455,6 +459,7 @@
         '" target="_blank" rel="noopener">View or edit on GitHub ↗</a>' +
         (g.slug !== "official-links" ? ' · <a href="#official-links">Official download links</a>' : "") + "</p>" +
         out.html + neighbours(g);
+      foldReference();
       buildNav(g, out.headings);
       restoreTasks(g);
       scrollToAnchor(anchor);
@@ -478,6 +483,23 @@
     if (!g) return landing();
     if (current === g && cache[g.slug]) return scrollToAnchor(anchor);
     show(g, anchor);
+  }
+
+  // A "## Reference" section starts folded; click its title to open or close it.
+  function foldReference() {
+    var h = article.querySelector("h2#reference");
+    if (!h) return;
+    var box = document.createElement("details");
+    box.className = "reference";
+    var sum = document.createElement("summary");
+    sum.innerHTML = h.innerHTML;
+    box.appendChild(sum);
+    var next = h.nextSibling;
+    while (next && !(next.classList && next.classList.contains("pager"))) {
+      var move = next; next = next.nextSibling; box.appendChild(move);
+    }
+    box.id = "reference";
+    h.parentNode.replaceChild(box, h);
   }
 
   // Checklists remember their ticks on this device.
@@ -519,6 +541,28 @@
     var code = btn.closest(".code-block").querySelector("code").textContent;
     var done = function () { btn.textContent = "Copied"; setTimeout(function () { btn.textContent = "Copy"; }, 1500); };
     if (navigator.clipboard) navigator.clipboard.writeText(code).then(done, function () { btn.textContent = "Select and copy"; });
+  });
+
+  // Click a group title, or the open guide's name, once to fold it and again to unfold.
+  function toggleGroup(el) {
+    var label = el.getAttribute("data-group");
+    collapsedGroups[label] = !collapsedGroups[label];
+    el.classList.toggle("is-collapsed", collapsedGroups[label]);
+    el.setAttribute("aria-expanded", collapsedGroups[label] ? "false" : "true");
+  }
+  nav.addEventListener("click", function (e) {
+    var grp = e.target.closest("[data-group]");
+    if (grp) { toggleGroup(grp); return; }
+    var link = e.target.closest("a.is-active");
+    if (link && link.parentNode.querySelector(".nav-toc")) {
+      e.preventDefault();
+      tocFolded = !tocFolded;
+      link.parentNode.classList.toggle("toc-collapsed", tocFolded);
+    }
+  });
+  nav.addEventListener("keydown", function (e) {
+    var grp = e.target.closest("[data-group]");
+    if (grp && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); toggleGroup(grp); }
   });
 
   if (menuButton) {
