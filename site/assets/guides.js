@@ -240,6 +240,36 @@
       return out;
     }
 
+    // Data-flow diagram: a ```flow block, one device per line:
+    //   name | role | kind (endpoint, appliance or server) | what it does
+    // and an optional last line "note: ...". GitHub shows it as plain text.
+    var KINDS = { endpoint: "Endpoint", appliance: "Network appliance", server: "Server" };
+    function flow(rows) {
+      var nodes = [], note = "";
+      rows.forEach(function (r) {
+        if (/^\s*note:/i.test(r)) { note = r.replace(/^\s*note:\s*/i, ""); return; }
+        var c = r.split("|").map(function (x) { return x.trim(); });
+        if (c[0]) nodes.push(c);
+      });
+      var used = {};
+      var html = '<figure class="flow" role="group" aria-label="Data flow"><ol class="flow-row">';
+      nodes.forEach(function (c, k) {
+        var kind = KINDS[c[2]] ? c[2] : "endpoint";
+        used[kind] = true;
+        if (k > 0) html += '<li class="flow-arrow" aria-hidden="true"><span></span></li>';
+        html += '<li class="flow-node flow-' + kind + '"><span class="flow-kind">' + KINDS[kind] + "</span>" +
+          '<span class="flow-name">' + esc(c[0]) + "</span>" +
+          '<span class="flow-role">' + inline(c[1] || "") + "</span>" +
+          (c[3] ? '<span class="flow-does">' + inline(c[3]) + "</span>" : "") + "</li>";
+      });
+      html += "</ol>";
+      if (note) html += '<figcaption class="flow-note">' + inline(note) + "</figcaption>";
+      html += '<p class="flow-legend">' + Object.keys(KINDS).filter(function (k) { return used[k]; }).map(function (k) {
+        return '<span class="flow-key flow-' + k + '"><i></i>' + KINDS[k] + "</span>";
+      }).join("") + "</p></figure>";
+      return html;
+    }
+
     function blocks(lines) {
       var out = [];
       var i = 0;
@@ -256,6 +286,7 @@
             i++;
           }
           i++;
+          if (lang === "flow") { out.push(flow(code)); continue; }
           out.push('<div class="code-block"><div class="code-bar"><span>' + esc(lang || "text") +
             '</span><button type="button" class="copy" data-copy>Copy</button></div><pre><code>' +
             esc(code.join("\n")) + "</code></pre></div>");
