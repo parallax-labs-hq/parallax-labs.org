@@ -72,9 +72,9 @@
         blurb: "Names picked on build night that still need your yes." }
     ] },
     { label: "Admin guides", guides: [
-      { slug: "existing-network", nav: "Admin Guide: existing network", repo: "parallax-labs-hq/vela", path: "docs/existing-network.md",
+      { slug: "existing-network", nav: "Vela on an existing network", repo: "parallax-labs-hq/vela", path: "docs/existing-network.md",
         blurb: "Deploy Vela on an established production network: authorization, data sources, sensor placement." },
-      { slug: "statio", nav: "Admin Guide: Lab 1, first sensor", repo: "parallax-labs-hq/vela", path: "docs/lab-kits/statio.md",
+      { slug: "statio", nav: "Lab 1: Hello, Vela!", repo: "parallax-labs-hq/vela", path: "docs/lab-kits/statio.md",
         blurb: "Endpoint, sensor, arx and admin console: build the lab and prove the whole SOC pipeline." },
       { slug: "lab-kits", nav: "Labs 1 to 9", repo: "parallax-labs-hq/vela", path: "docs/lab-kits.md",
         blurb: "The numbered lab progression: what each lab adds and why." },

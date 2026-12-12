@@ -114,7 +114,7 @@ anyone else uses.
 
 ## Deploying on an existing network (planned)
 
-Tools from the [Admin Guide: existing network](#existing-network). The
+Tools from the [Vela on an existing network](#existing-network) guide. The
 network owner's IT team may already run some of these.
 
 | Tool | Download | Docs |
