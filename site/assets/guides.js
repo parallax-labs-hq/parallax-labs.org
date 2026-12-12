@@ -75,8 +75,8 @@
     { label: "Admin guides", guides: [
       { slug: "existing-network", nav: "Vela on an existing network", repo: "parallax-labs-hq/vela", path: "docs/existing-network.md",
         blurb: "Deploy Vela on an established production network: authorization, data sources, sensor placement." },
-      { slug: "pi-kit", nav: "Pi kit", repo: "parallax-labs-hq/vela", path: "docs/pi-kit.md",
-        blurb: "Everything one Raspberry Pi needs to run in a lab, except Ethernet cables." },
+      { slug: "pi-kit", nav: "Pi kits and PCs", repo: "parallax-labs-hq/vela", path: "docs/pi-kit.md",
+        blurb: "What a Pi 2GB, 4GB or 8GB kit and a PC include. Labs count only Ethernet cables." },
       { slug: "lab-0a", nav: "Lab 0A: Hello, Vela! (standalone Pi)", repo: "parallax-labs-hq/vela", path: "docs/lab-kits/lab-0a.md",
         blurb: "Fastest start: one Raspberry Pi runs the whole Vela stack in TEST mode, viewed from your PC." },
       { slug: "lab-0b", nav: "Lab 0B: Hello, Vela! (reference station)", repo: "parallax-labs-hq/vela", path: "docs/lab-kits/lab-0b.md",
