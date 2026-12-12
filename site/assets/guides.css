@@ -111,6 +111,9 @@
 .guide th, .guide td { text-align: left; vertical-align: top; padding: 0.55rem 0.8rem; border-bottom: 1px solid var(--line); }
 .guide th { font: 600 0.85rem var(--font-heading); color: var(--text); background: var(--screen-2); }
 .guide tbody tr:last-child td { border-bottom: 0; }
+/* Names in the first column (sen-N1, adm-01 ...) and inline code never break at a hyphen; wide tables scroll sideways on phones. */
+.guide td:first-child, .guide th:first-child { white-space: nowrap; }
+.guide td code, .guide th code { white-space: nowrap; }
 
 /* Checklists: ticks are saved on this device */
 .guide li.task { list-style: none; margin-left: -1.4em; }
