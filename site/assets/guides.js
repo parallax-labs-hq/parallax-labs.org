@@ -77,11 +77,13 @@
         blurb: "Deploy Vela on an established production network: authorization, data sources, sensor placement." },
       { slug: "lab-0a", nav: "Lab 0A: Hello, Vela! (standalone Pi)", repo: "parallax-labs-hq/vela", path: "docs/lab-kits/lab-0a.md",
         blurb: "Fastest start: one Raspberry Pi runs the whole Vela stack in TEST mode, viewed from your PC." },
-      { slug: "statio", nav: "Lab 1: Hello, Vela!", repo: "parallax-labs-hq/vela", path: "docs/lab-kits/statio.md",
-        blurb: "Endpoint, sensor, arx and admin console: build the lab and prove the whole SOC pipeline." },
+      { slug: "lab-0b", nav: "Lab 0B: Hello, Vela! (reference station)", repo: "parallax-labs-hq/vela", path: "docs/lab-kits/lab-0b.md",
+        blurb: "One job per box: endpoint, sensor, router-and-switch, arx and admin console on a closed lab network." },
+      { slug: "lab-0c", nav: "Lab 0C: Hello, Vela! (Animus, planned)", repo: "parallax-labs-hq/vela", path: "docs/lab-kits/lab-0c.md",
+        blurb: "Planned: one computer watching itself in Animus mode. Not yet available." },
       { slug: "closed-lab-updates", nav: "Getting software into a closed lab", repo: "parallax-labs-hq/vela", path: "docs/closed-lab-updates.md",
         blurb: "Update paths for a closed lab: temporary Wi-Fi, USB offline bundle, firmware through adm-01, local mirror." },
-      { slug: "lab-kits", nav: "Labs 1 to 9", repo: "parallax-labs-hq/vela", path: "docs/lab-kits.md",
+      { slug: "lab-kits", nav: "All labs", repo: "parallax-labs-hq/vela", path: "docs/lab-kits.md",
         blurb: "The numbered lab progression: what each lab adds and why." },
       { slug: "external-networks", nav: "External networks (design)", repo: "parallax-labs-hq/vela", path: "docs/external-networks.md",
         blurb: "Technical design: discovery, telemetry and Volenti-authorized testing on networks Vela did not build." }
@@ -109,6 +111,8 @@
 
   var ALL = [];
   GROUPS.forEach(function (g) { g.guides.forEach(function (x) { x.group = g.label; ALL.push(x); }); });
+  // Old links keep working after a guide is renamed.
+  var OLD_SLUGS = { statio: "lab-0b" };
   function bySlug(slug) { for (var i = 0; i < ALL.length; i++) if (ALL[i].slug === slug) return ALL[i]; return null; }
   function byRepoPath(repo, path) {
     for (var i = 0; i < ALL.length; i++) {
@@ -535,7 +539,7 @@
     var anchor = slash >= 0 ? h.slice(slash + 1) : "";
     document.body.classList.remove("nav-open");
     if (menuButton) menuButton.setAttribute("aria-expanded", "false");
-    var g = bySlug(slug);
+    var g = bySlug(OLD_SLUGS[slug] || slug);
     if (!g) return landing();
     if (current === g && cache[g.slug]) return scrollToAnchor(anchor);
     show(g, anchor);
