@@ -75,6 +75,8 @@
     { label: "Admin guides", guides: [
       { slug: "existing-network", nav: "Vela on an existing network", repo: "parallax-labs-hq/vela", path: "docs/existing-network.md",
         blurb: "Deploy Vela on an established production network: authorization, data sources, sensor placement." },
+      { slug: "lab-0a", nav: "Lab 0A: Hello, Vela! (standalone Pi)", repo: "parallax-labs-hq/vela", path: "docs/lab-kits/lab-0a.md",
+        blurb: "Fastest start: one Raspberry Pi runs the whole Vela stack in TEST mode, viewed from your PC." },
       { slug: "statio", nav: "Lab 1: Hello, Vela!", repo: "parallax-labs-hq/vela", path: "docs/lab-kits/statio.md",
         blurb: "Endpoint, sensor, arx and admin console: build the lab and prove the whole SOC pipeline." },
       { slug: "closed-lab-updates", nav: "Getting software into a closed lab", repo: "parallax-labs-hq/vela", path: "docs/closed-lab-updates.md",
