@@ -73,10 +73,10 @@
     { label: "Admin guides", guides: [
       { slug: "existing-network", nav: "Admin Guide: existing network", repo: "parallax-labs-hq/vela", path: "docs/existing-network.md",
         blurb: "Deploy Vela on an established production network: authorization, data sources, sensor placement." },
-      { slug: "statio", nav: "Admin Guide: Statio (Hello, World!)", repo: "parallax-labs-hq/vela", path: "docs/lab-kits/statio.md",
-        blurb: "One station, one endpoint: install Vela and prove it sees the lab network." },
-      { slug: "lab-kits", nav: "Lab kits", repo: "parallax-labs-hq/vela", path: "docs/lab-kits.md",
-        blurb: "Reference deployments, from a single station to a wireless campus (names proposed)." },
+      { slug: "statio", nav: "Admin Guide: Lab 1, first sensor", repo: "parallax-labs-hq/vela", path: "docs/lab-kits/statio.md",
+        blurb: "Endpoint, sensor, arx and admin console: build the lab and prove the whole SOC pipeline." },
+      { slug: "lab-kits", nav: "Labs 1 to 9", repo: "parallax-labs-hq/vela", path: "docs/lab-kits.md",
+        blurb: "The numbered lab progression: what each lab adds and why." },
       { slug: "external-networks", nav: "External networks (design)", repo: "parallax-labs-hq/vela", path: "docs/external-networks.md",
         blurb: "Technical design: discovery, telemetry and Volenti-authorized testing on networks Vela did not build." }
     ] },
