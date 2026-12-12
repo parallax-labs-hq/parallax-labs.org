@@ -40,7 +40,7 @@
 .nav-group.is-collapsed + ul { display: none; }
 .toc-collapsed > .nav-toc { display: none; }
 .guide details.reference { margin: 2.6em 0 1.3em; padding-top: 1.2rem; border-top: 1px solid var(--line); }
-.guide details.reference > summary { cursor: pointer; font: 700 1.6rem var(--font-heading); color: var(--text); }
+.guide details.reference > summary { cursor: pointer; font: 700 2.05rem var(--font-heading); color: var(--cyan); }
 .guide details.reference > summary::after { content: "  (click to open or close)"; font: 400 0.9rem var(--font-body); color: var(--muted); }
 .guide details.reference[open] > summary { margin-bottom: 0.7em; }
 .nav-toc { margin: 0.2rem 0 0.4rem 0.6rem !important; border-left: 1px solid var(--line); }
@@ -58,9 +58,10 @@
   color: #dcd7ea;
 }
 .guide h1 { font-size: clamp(2rem, 4vw, 2.7rem); color: var(--text); margin-bottom: 0.6rem; }
-.guide h2 { font-size: 1.6rem; color: var(--text); margin: 2.6em 0 0.7em; padding-top: 1.2rem; border-top: 1px solid var(--line); }
-.guide h3 { font-size: 1.22rem; color: var(--text); margin: 2em 0 0.5em; }
-.guide h4, .guide h5, .guide h6 { font: 700 1rem var(--font-heading); color: var(--text); margin: 1.6em 0 0.4em; }
+.guide h2 { font-size: 2.05rem; line-height: 1.2; color: var(--cyan); margin: 2.6em 0 0.8em; padding-top: 1.3rem; border-top: 2px solid var(--line-strong); }
+.guide h3 { font-size: 1.38rem; line-height: 1.3; color: var(--purple); margin: 2.2em 0 0.55em; padding-top: 0.9rem; border-top: 1px solid var(--line); }
+.guide h2 + h3 { border-top: 0; padding-top: 0; margin-top: 1.2em; }
+.guide h4, .guide h5, .guide h6 { font: 700 1.08rem var(--font-heading); color: var(--magenta); margin: 1.6em 0 0.4em; }
 .guide [id] { scroll-margin-top: 80px; }
 .guide p, .guide ul, .guide ol, .guide blockquote, .guide .table-wrap, .guide .code-block { margin: 0 0 1.3em; }
 .guide ul, .guide ol { padding-left: 1.4em; }
@@ -245,3 +246,8 @@
   .flow-arrow span { width: 2px; height: 100%; }
   .flow-arrow span::after { right: auto; left: -5px; top: auto; bottom: -1px; border: 6px solid transparent; border-bottom: 0; border-top: 8px solid var(--line-strong); }
 }
+
+/* Contents lists: steps indent under their Part */
+.guide-rail li.toc-sub a, .nav-toc li.toc-sub a { padding-left: 1.6rem; font-size: 0.84rem; }
+.guide-rail li.toc-top a { color: var(--text); font-weight: 600; margin-top: 0.3rem; }
+.guide-rail li.toc-top a.is-reading { color: var(--cyan); }

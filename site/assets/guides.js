@@ -146,7 +146,7 @@
     var path = srcPath(guide);
     var dir = path.indexOf("/") >= 0 ? path.slice(0, path.lastIndexOf("/")) : "";
     var usedIds = {};
-    var headings = [];
+    var headings = [], inPart = false;
     var taskCount = 0;
     var linked = {};
     var autoLink = guide.slug !== "official-links";
@@ -302,7 +302,9 @@
           while (usedIds[id]) id = base + "-" + (n++);
           usedIds[id] = true;
           if (level === 1 && headings.length === 0 && !guide.title) { guide.title = html; i++; continue; }
-          if (level === 2) headings.push({ id: id, html: html });
+          // Contents: every h2, plus the h3 steps inside a "Part ..." section.
+          if (level === 2) { inPart = /^Part\b/.test(m[2]); headings.push({ id: id, html: html, level: 2 }); }
+          if (level === 3 && inPart) headings.push({ id: id, html: html, level: 3 });
           out.push("<h" + level + ' id="' + id + '"><a class="anchor" href="#' + guide.slug + "/" + id +
             '" aria-hidden="true" tabindex="-1">#</a>' + html + "</h" + level + ">");
           i++;
@@ -431,7 +433,7 @@
         html += "<li" + (on && tocFolded ? ' class="toc-collapsed"' : "") + '><a href="#' + x.slug + '"' + (on ? ' class="is-active" aria-current="page"' : "") + ">" + esc(x.nav) + "</a>";
         if (on && headings && headings.length) {
           html += '<ul class="nav-toc">' + headings.map(function (h) {
-            return '<li><a href="#' + x.slug + "/" + h.id + '" data-toc="' + h.id + '">' + h.html.replace(/<a[^>]*>|<\/a>|<span class="ext"[^>]*>.*?<\/span>/g, "") + "</a></li>";
+            return '<li' + (h.level === 3 ? ' class="toc-sub"' : "") + '><a href="#' + x.slug + "/" + h.id + '" data-toc="' + h.id + '">' + h.html.replace(/<a[^>]*>|<\/a>|<span class="ext"[^>]*>.*?<\/span>/g, "") + "</a></li>";
           }).join("") + "</ul>";
         }
         html += "</li>";
@@ -450,7 +452,7 @@
     if (!g || !headings || !headings.length) { rail.innerHTML = ""; rail.hidden = true; return; }
     rail.hidden = false;
     rail.innerHTML = '<p class="rail-title">On this page</p><ol>' + headings.map(function (h) {
-      return '<li><a href="#' + g.slug + "/" + h.id + '" data-toc="' + h.id + '">' +
+      return '<li' + (h.level === 3 ? ' class="toc-sub"' : ' class="toc-top"') + '><a href="#' + g.slug + "/" + h.id + '" data-toc="' + h.id + '">' +
         h.html.replace(/<a[^>]*>|<\/a>|<span class="ext"[^>]*>.*?<\/span>/g, "") + "</a></li>";
     }).join("") + "</ol>";
   }
@@ -580,7 +582,7 @@
         if (on && rail.scrollHeight > rail.clientHeight) on.scrollIntoView({ block: "nearest" });
       });
     }, { rootMargin: "-80px 0px -70% 0px" });
-    article.querySelectorAll("h2[id]").forEach(function (h) { observer.observe(h); });
+    article.querySelectorAll("h2[id], h3[id]").forEach(function (h) { observer.observe(h); });
   }
 
   article.addEventListener("change", function (e) {
