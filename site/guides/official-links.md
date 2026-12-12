@@ -110,10 +110,10 @@ anyone else uses.
 | Website preview (sign in) | [parallax-labs-org.space.fast](https://parallax-labs-org.space.fast/) |
 | GitHub sign-in help for Git | [Caching GitHub credentials](https://docs.github.com/en/get-started/git-basics/caching-your-github-credentials-in-git) |
 
-## Watching an existing network (planned)
+## Deploying on an existing network (planned)
 
-Tools from [Vela on an existing network](#existing-network). Your network's
-IT team may already run some of these.
+Tools from the [Admin Guide: existing network](#existing-network). The
+network owner's IT team may already run some of these.
 
 | Tool | Download | Docs |
 |---|---|---|

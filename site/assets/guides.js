@@ -69,13 +69,13 @@
       { slug: "names-to-confirm", nav: "Names to confirm", repo: "parallax-labs-hq/vela", path: "docs/names-to-confirm.md",
         blurb: "Names picked on build night that still need your yes." }
     ] },
-    { label: "Vela for other teachers", guides: [
-      { slug: "existing-network", nav: "Vela on an existing network", repo: "parallax-labs-hq/vela", path: "docs/existing-network.md",
-        blurb: "Your school already has switches, APs and IT: what to ask for and where sensors go." },
+    { label: "Admin guides", guides: [
+      { slug: "existing-network", nav: "Admin Guide: existing network", repo: "parallax-labs-hq/vela", path: "docs/existing-network.md",
+        blurb: "Deploy Vela on an established production network: authorization, data sources, sensor placement." },
       { slug: "lab-kits", nav: "Lab kits", repo: "parallax-labs-hq/vela", path: "docs/lab-kits.md",
-        blurb: "Pre-made lab layouts, from one Pi to a wireless campus (names proposed)." },
+        blurb: "Reference deployments, from a single station to a wireless campus (names proposed)." },
       { slug: "external-networks", nav: "External networks (design)", repo: "parallax-labs-hq/vela", path: "docs/external-networks.md",
-        blurb: "How Vela will map, watch and (with Volenti) pen test a network it didn't build." }
+        blurb: "Technical design: discovery, telemetry and Volenti-authorized testing on networks Vela did not build." }
     ] },
     { label: "Decisions", guides: [
       { slug: "0001-hardware-topology", nav: "0001 Hardware and topology", repo: "parallax-labs-hq/vela", path: "docs/decisions/0001-hardware-topology.md",
