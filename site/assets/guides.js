@@ -43,6 +43,7 @@
     ["cAP ax", "https://mikrotik.com/product/cap_ax"],
     ["Rufus", "https://rufus.ie/"],
     ["hAP ax³", "https://mikrotik.com/product/hap_ax3"],
+    ["RB5009UPr+S+IN", "https://mikrotik.com/product/rb5009upr_s_in"],
     ["Nmap", "https://nmap.org/download"],
     ["Netdisco", "https://netdisco.org/"],
     ["LibreNMS", "https://docs.librenms.org/Installation/Install-LibreNMS/"],

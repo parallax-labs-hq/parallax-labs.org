@@ -50,7 +50,8 @@ Bookmark this page and skip search results.
 | Router, budget: hEX S | [hEX S](https://mikrotik.com/product/hex_s) | [User manual](https://help.mikrotik.com/docs/spaces/UM/pages/18350173/hEX+S) |
 | Switch, reference: CRS326-24G-2S+IN | [CRS326-24G-2S+IN](https://mikrotik.com/product/crs326_24g_2s_in) | [Manual](https://manual.mikrotik.com/hardware/crs326-24g-2s-plus-in/) |
 | Switch, budget: CSS610-8G-2S+IN | [CSS610-8G-2S+IN](https://mikrotik.com/product/css610_8g_2s_in) | [Manual](https://manual.mikrotik.com/hardware/css610-8g-2s-plus-in/) |
-| Router, Statio layout B: hAP ax³ | [hAP ax³](https://mikrotik.com/product/hap_ax3) | [User manual](https://help.mikrotik.com/docs/spaces/UM/pages/150601820/hAP+ax%C2%B3) |
+| Lab 1 router + switch (rsw-01): RB5009UPr+S+IN | [RB5009UPr+S+IN](https://mikrotik.com/product/rb5009upr_s_in) | [User manual](https://help.mikrotik.com/docs/spaces/UM/pages/141197359/RB5009UPr+S+IN) |
+| Router + switch with Wi-Fi: hAP ax³ | [hAP ax³](https://mikrotik.com/product/hap_ax3) | [User manual](https://help.mikrotik.com/docs/spaces/UM/pages/150601820/hAP+ax%C2%B3) |
 | Lab Wi-Fi (optional): cAP ax | [cAP ax](https://mikrotik.com/product/cap_ax) | [User manual](https://help.mikrotik.com/docs/spaces/UM/pages/183369729/cAP+ax) |
 | WinBox (Windows app to configure MikroTik) | [Download WinBox](https://mikrotik.com/download/winbox) | [How to install WinBox](https://help.mikrotik.com/docs/spaces/RKB/pages/6488069/How+to+install+WinBox) |
 | RouterOS updates and all downloads | [mikrotik.com/download](https://mikrotik.com/download) | [RouterOS docs](https://help.mikrotik.com/docs/) |
