@@ -337,7 +337,9 @@
           var head = cells(line), rows = [];
           i += 2;
           while (i < lines.length && !isBlank(lines[i]) && lines[i].indexOf("|") >= 0) { rows.push(cells(lines[i])); i++; }
-          var t = '<div class="table-wrap"><table><thead><tr>' +
+          // Long labels in the first column wrap; short names (sen-N1, adm-01) stay on one line.
+          var longFirst = rows.concat([head]).some(function (r) { return (r[0] || "").replace(/[*`]/g, "").length > 36; });
+          var t = '<div class="table-wrap"><table' + (longFirst ? ' class="wrap-first"' : "") + '><thead><tr>' +
             head.map(function (c) { return "<th>" + inline(c) + "</th>"; }).join("") + "</tr></thead><tbody>";
           rows.forEach(function (r) {
             t += "<tr>" + head.map(function (_, k) { return "<td>" + inline(r[k] || "") + "</td>"; }).join("") + "</tr>";
