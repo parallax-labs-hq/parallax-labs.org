@@ -273,7 +273,16 @@ figure.screen figcaption { padding: 0.5rem 1.2rem 0.8rem; font: 0.75rem var(--fo
 .rm-state { justify-self: end; font: 600 0.72rem var(--font-mono); text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); border: 1px solid var(--line-strong); padding: 0.15rem 0.5rem; border-radius: 3px; }
 .roadmap .is-current { background: rgba(244, 114, 208, 0.07); border-left: 3px solid var(--magenta); }
 .is-current .rm-num, .is-current .rm-state { color: var(--magenta); border-color: var(--magenta); }
+.roadmap .is-done .rm-state { color: var(--cyan); border-color: rgba(34, 211, 238, 0.6); }
 .roadmap-link { margin-top: 1rem; font-family: var(--font-mono); font-size: 0.9rem; }
+
+/* Labs: one screen per Lab 0 option */
+.labs { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.labs .screen-body { display: flex; flex-direction: column; height: calc(100% - 2.4rem); }
+.labs p { color: var(--muted); }
+.labs .lab-link { margin-top: auto; padding-top: 0.6rem; font: 600 0.9rem var(--font-mono); }
+.lab-planned { border-style: dashed; opacity: 0.85; }
+.lab-planned .screen-bar { border-top-color: var(--muted); }
 
 /* Principles */
 .principles { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
@@ -301,7 +310,7 @@ figure.screen figcaption { padding: 0.5rem 1.2rem 0.8rem; font: 0.75rem var(--fo
   .hero-grid { grid-template-columns: 1fr; min-height: 0; }
   .stat-row, .principles { grid-template-columns: repeat(2, 1fr); }
   .wall-teams, .wall-map, .wall-sev, .mode-card { grid-column: 1 / -1; grid-row: auto; }
-  .steps { grid-template-columns: 1fr; }
+  .steps, .labs { grid-template-columns: 1fr; }
   .roadmap li { grid-template-columns: 3.5rem 1fr auto; }
   .rm-text { grid-column: 2 / -1; grid-row: 2; }
   .header-status { display: none; }
@@ -316,6 +325,18 @@ figure.screen figcaption { padding: 0.5rem 1.2rem 0.8rem; font: 0.75rem var(--fo
   .alert-team { display: none; }
   .story-body { grid-template-columns: 1fr; }
   .story-art { width: 160px; }
+}
+/* Wide and ultrawide screens: use the width, scale the type */
+@media (min-width: 1600px) {
+  html { font-size: 17px; }
+  .wrap { width: min(1520px, 100% - 6rem); }
+  .section-head { max-width: 56rem; }
+  .lede, .cta p, .cta h2 { max-width: 42rem; }
+}
+@media (min-width: 2200px) {
+  html { font-size: 19px; }
+  .wrap { width: min(1960px, 100% - 10rem); }
+  .hero-grid { min-height: 560px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }

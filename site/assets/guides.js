@@ -63,7 +63,7 @@
         blurb: "Every download, manual and update page, straight from the vendor." }
     ] },
     { label: "Vela runbooks", guides: [
-      { slug: "phase-1-bring-up", nav: "Bring up vigil-01 and arx", repo: "parallax-labs-hq/vela", path: "docs/runbooks/phase-1-bring-up.md",
+      { slug: "phase-1-bring-up", nav: "Bring up sen-N1 and arx", repo: "parallax-labs-hq/vela", path: "docs/runbooks/phase-1-bring-up.md",
         blurb: "From a blank Pi and a spare PC to Vela in TEST mode, then the benchmarks." },
       { slug: "reference-lab", nav: "Reference lab", repo: "parallax-labs-hq/vela", path: "docs/reference-lab.md",
         blurb: "The parts list another teacher can buy to rebuild the lab." },

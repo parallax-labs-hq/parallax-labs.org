@@ -7,6 +7,14 @@
   <meta name="description" content="Parallax Labs is an independent project building open-source tools for students. Home of Vela, a SOC teaching platform.">
   <meta name="theme-color" content="#0f1020">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://parallax-labs.org/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Parallax Labs">
+  <meta property="og:title" content="Parallax Labs · an independent project">
+  <meta property="og:description" content="Open-source tools for students. Home of Vela, a SOC teaching platform.">
+  <meta property="og:url" content="https://parallax-labs.org/">
+  <meta property="og:image" content="https://parallax-labs.org/assets/art/cybersecurity-monitor-wall.webp">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="/assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/art/cybersecurity-monitor-wall.webp" as="image">
@@ -36,6 +44,7 @@
         <ul>
           <li><a href="#vela">Vela</a></li>
           <li><a href="#how">How it works</a></li>
+          <li><a href="#labs">Labs</a></li>
           <li><a href="#roadmap">Roadmap</a></li>
           <li><a href="/guides/">Guides</a></li>
           <li><a class="nav-cta" href="https://github.com/parallax-labs-hq">GitHub</a></li>
@@ -66,7 +75,7 @@
         <!-- Mock dashboard. Addresses are documentation-only (RFC 5737). -->
         <figure class="screen screen-test console reveal">
           <div class="screen-bar">
-            <span class="screen-title">vela · station-01</span>
+            <span class="screen-title">revelo · alert queue</span>
             <span class="mode-tag mode-tag-test">TEST · SANDBOX</span>
           </div>
           <div class="screen-body">
@@ -106,7 +115,7 @@
         <ul class="stat-row reveal" aria-label="At a glance">
           <li class="screen stat"><span class="stat-label">License</span><span class="stat-value">MIT</span><span class="stat-note">open source</span></li>
           <li class="screen stat"><span class="stat-label">Teams</span><span class="stat-value">3</span><span class="stat-note">BLUE · PURPLE · RED</span></li>
-          <li class="screen stat"><span class="stat-label">Modes</span><span class="stat-value">2</span><span class="stat-note">TEST · LIVE</span></li>
+          <li class="screen stat"><span class="stat-label">Modes</span><span class="stat-value">2</span><span class="stat-note">TEST · LIVE · ANIMUS planned</span></li>
           <li class="screen stat"><span class="stat-label">Real data</span><span class="stat-value">0</span><span class="stat-note">no student or network data</span></li>
         </ul>
       </div>
@@ -184,8 +193,9 @@
           <div class="screen-bar"><span class="mode-tag mode-tag-live"><span class="live-dot" aria-hidden="true"></span>LIVE</span></div>
           <div class="screen-body">
             <h3>The real lab network</h3>
-            <p>Only the lab network Parallax Labs controls, monitored with permission
-              for authorized classes. Never a school or district network.</p>
+            <p>The lab network you control, or a network whose owner gave written
+              permission, read-only. Never a school or district network without
+              written permission from its IT department.</p>
           </div>
         </article>
       </div>
@@ -235,6 +245,47 @@
       </ol>
     </section>
 
+    <!-- Labs: three ways to start -->
+    <section id="labs" class="section wrap">
+      <header class="section-head">
+        <p class="eyebrow">Build it yourself</p>
+        <h2>Lab 0: Hello, Vela!</h2>
+        <p class="section-lede">Three ways to stand up your first Vela, each with a
+          complete step-by-step guide. Every lab starts in TEST mode with sample
+          traffic, on a closed lab network.</p>
+      </header>
+      <ul class="labs">
+        <li class="screen screen-test reveal">
+          <div class="screen-bar"><span class="screen-title">lab 0a · minerva build</span><span class="mode-tag mode-tag-test">TEST</span></div>
+          <div class="screen-body">
+            <h3>One box, whole stack</h3>
+            <p>The fastest start. One Raspberry Pi runs the sensor,
+              the event store and the dashboard. You view it from your PC.</p>
+            <p class="lab-link"><a href="/guides/#lab-0a">Open the Lab 0A guide →</a></p>
+          </div>
+        </li>
+        <li class="screen screen-test reveal">
+          <div class="screen-bar"><span class="screen-title">lab 0b · reference station</span><span class="mode-tag mode-tag-test">TEST</span></div>
+          <div class="screen-body">
+            <h3>One job per box</h3>
+            <p>An endpoint, a sensor, a router-and-switch, the arx server and an
+              admin console on a closed lab network, the way a real SOC is built.</p>
+            <p class="lab-link"><a href="/guides/#lab-0b">Open the Lab 0B guide →</a></p>
+          </div>
+        </li>
+        <li class="screen reveal lab-planned">
+          <div class="screen-bar"><span class="screen-title">lab 0c · animus</span><span class="rm-state">Planned</span></div>
+          <div class="screen-body">
+            <h3>One computer watching itself</h3>
+            <p>Host monitoring of a single machine you own, with no network
+              capture. Not available yet.</p>
+            <p class="lab-link"><a href="/guides/#lab-0c">Read the plan →</a></p>
+          </div>
+        </li>
+      </ul>
+      <p class="roadmap-link"><a href="/guides/">All guides, including the parts lists and offline install USB →</a></p>
+    </section>
+
     <!-- Origin story -->
     <section class="section wrap">
       <div class="screen story reveal">
@@ -275,11 +326,13 @@
         <h2>What's next</h2>
       </header>
       <ol class="roadmap screen reveal">
-        <li class="is-current"><span class="rm-num">00</span><span class="rm-title">Foundations</span><span class="rm-text">Repos, rules, and the hardware and network design.</span><span class="rm-state">Now</span></li>
-        <li><span class="rm-num">01</span><span class="rm-title">First station</span><span class="rm-text">One Raspberry Pi in LIVE mode, with alerts flowing to a simple dashboard.</span><span class="rm-state">Queued</span></li>
-        <li><span class="rm-num">02</span><span class="rm-title">BLUE core</span><span class="rm-text">Alert queue, triage, cases and plain-language explanations.</span><span class="rm-state">Queued</span></li>
-        <li><span class="rm-num">03</span><span class="rm-title">TEST sandbox</span><span class="rm-text">An isolated network, traffic replay and the first scenarios.</span><span class="rm-state">Queued</span></li>
-        <li><span class="rm-num">04–06</span><span class="rm-title">RED, PURPLE, classroom</span><span class="rm-text">Attack scenarios, joint exercises and a teacher console.</span><span class="rm-state">Queued</span></li>
+        <li class="is-done"><span class="rm-num">00</span><span class="rm-title">Foundations</span><span class="rm-text">Repos, rules, and the hardware and network design.</span><span class="rm-state">Done</span></li>
+        <li class="is-current"><span class="rm-num">01</span><span class="rm-title">First station</span><span class="rm-text">Sensor, event store and dashboard running end to end on real hardware. Next: Raspberry Pi benchmarks and the full reference station.</span><span class="rm-state">Now</span></li>
+        <li><span class="rm-num">02</span><span class="rm-title">BLUE core</span><span class="rm-text">Triage, cases, plain-language explanations and incident reports.</span><span class="rm-state">Prototype</span></li>
+        <li><span class="rm-num">03</span><span class="rm-title">TEST sandbox</span><span class="rm-text">Scenario files, traffic replay and an offline packet viewer.</span><span class="rm-state">Prototype</span></li>
+        <li><span class="rm-num">04–05</span><span class="rm-title">RED and PURPLE</span><span class="rm-text">A sealed attack sandbox, and a detection coverage report that shows what BLUE missed.</span><span class="rm-state">Prototype</span></li>
+        <li><span class="rm-num">06</span><span class="rm-title">Classroom</span><span class="rm-text">Many stations on one class wall, assignments and grading.</span><span class="rm-state">Queued</span></li>
+        <li><span class="rm-num">Later</span><span class="rm-title">Animus</span><span class="rm-text">One computer watching itself: host monitoring with no network capture.</span><span class="rm-state">Planned</span></li>
       </ol>
       <p class="roadmap-link"><a href="https://github.com/parallax-labs-hq/vela">Follow progress on GitHub →</a></p>
     </section>
