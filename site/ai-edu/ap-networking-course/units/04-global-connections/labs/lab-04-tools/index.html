@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 4 Tools: Practice Traffic Data and the Anomaly Detector · AI Education</title>
+<meta name="description" content="An open-source, vertically aligned TK–12 curriculum guide for teaching artificial intelligence.">
+<meta property="og:title" content="Lab 4 Tools: Practice Traffic Data and the Anomaly Detector">
+<meta property="og:description" content="An open-source, vertically aligned TK–12 curriculum guide for teaching artificial intelligence.">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#0f1020">
+<link rel="icon" href="/ai-edu/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/ai-edu/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/ai-edu/apple-touch-icon.png">
+<meta property="og:image" content="https://parallax-labs.org/ai-edu/logo-512.png">
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link rel="stylesheet" href="https://fonts.bunny.net/css?family=atkinson-hyperlegible:400,400i,700,700i|lexend:500,600,700&display=swap">
+<link rel="stylesheet" href="/ai-edu/styles.css">
+<script src="/ai-edu/app.js" defer></script>
+</head>
+<body class="page-ap-networking-course/units/04-global-connections/labs/lab-04-tools">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="menu" type="button" aria-expanded="false" aria-controls="sidebar">
+    <span class="bars" aria-hidden="true"></span><span class="sr">Menu</span>
+  </button>
+  <a class="brand" href="/ai-edu/"><img src="/ai-edu/logo.svg" alt="" width="28" height="28">AI Education</a>
+</header>
+<aside id="sidebar" class="sidebar">
+  <a class="brand" href="/ai-edu/"><img src="/ai-edu/logo.svg" alt="" width="36" height="36"><span>AI Education</span><small>A TK–12 guide to teaching AI</small></a>
+  <nav aria-label="Guide"><details class="nav-section" open><summary><h2>Start here</h2></summary><ul><li><a href="/ai-edu/">Welcome</a></li><li><a href="/ai-edu/roadmap/">Roadmap</a></li></ul></details><details class="nav-section"><summary><h2>Phase 1 · CTE Pathway</h2></summary><ul><li><a href="/ai-edu/cte/">Pathway overview</a></li><li><a href="/ai-edu/cte-admin-brief/">Administrator brief</a></li><li><a href="/ai-edu/cte-graduate-profile/">Graduate profile</a></li><li><a href="/ai-edu/cte-ap-csp/">AP CSP targets</a></li><li><a href="/ai-edu/cte-ap-networking/">AP Networking targets</a></li><li><a href="/ai-edu/cte-ap-cybersecurity/">AP Cybersecurity targets</a></li><li><a href="/ai-edu/cte-scope-and-sequence/">Scope and sequence</a></li><li><a href="/ai-edu/cte-ai-tool-access/">AI tool access</a></li><li><a href="/ai-edu/cte-rationale/">Rationale</a></li></ul></details><details class="nav-section"><summary><h2>Phase 2 · High School</h2></summary><ul><li><a href="/ai-edu/admin-brief/">Administrator brief</a></li><li><a href="/ai-edu/family-guide/">Family guide</a></li><li><a href="/ai-edu/student-guide/">Student guide</a></li><li><a href="/ai-edu/graduate-profile/">General graduate profile</a></li><li><a href="/ai-edu/milestones/">Grade 9–12 milestones</a></li><li><a href="/ai-edu/rationale/">Rationale</a></li><li><a href="/ai-edu/rubrics-general/">Rubrics</a></li><li><a href="/ai-edu/integrated-math-1/">Integrated Math 1 targets</a></li><li><a href="/ai-edu/rubrics-integrated-math-1/">Integrated Math 1 rubrics</a></li></ul></details><details class="nav-section"><summary><h2>Phase 3 · Grades 8 to TK</h2></summary><ul><li><a href="/ai-edu/milestones-6-8/">Grade 6–8 milestones</a></li><li><a href="/ai-edu/rubrics-6-8/">Grade 6–8 rubrics</a></li></ul></details><details class="nav-section"><summary><h2>AP CSP Course</h2></summary><ul><li><a href="/ai-edu/ap-csp-course/">Course overview</a></li><li><details class="nav-sub"><summary>Course guide</summary><ul><li><a href="/ai-edu/ap-csp-course/course-guide/ai-in-this-course/">AI in This Course</a></li><li><a href="/ai-edu/ap-csp-course/course-guide/cb-resources/">College Board Resources</a></li><li><a href="/ai-edu/ap-csp-course/course-guide/pacing/">Pacing — AP CSP, 2027–28</a></li><li><a href="/ai-edu/ap-csp-course/course-guide/standards-map/">Standards Map</a></li></ul></details></li><li><a href="/ai-edu/ap-csp-course/units/01-purposeful-apps/">Unit 1 · Creating Purposeful Apps and Programs</a></li><li><a href="/ai-edu/ap-csp-course/units/02-selection-and-iteration/">Unit 2 · Building Solutions Using Selection and Iteration</a></li><li><a href="/ai-edu/ap-csp-course/units/03-lists-and-procedures/">Unit 3 · Developing with Abstraction Using Lists and Procedures</a></li><li><a href="/ai-edu/ap-csp-course/units/04-internet-data-and-ai/">Unit 4 · Making Data-Driven Decisions Using the Internet and AI</a></li><li><a href="/ai-edu/ap-csp-course/units/05-computing-technologies/">Unit 5 · Exploring Computing Technologies (optional, after the AP Exam)</a></li><li><a href="/ai-edu/ap-csp-course/projects/ai-create-project/">AI Create Project</a></li><li><a href="/ai-edu/ap-csp-course/projects/bot-builder/">Project · Bot Builder (team build with a Kanban board)</a></li></ul></details><details class="nav-section" open><summary><h2>AP Networking Course</h2></summary><ul><li><a href="/ai-edu/ap-networking-course/">Course overview</a></li><li><details class="nav-sub"><summary>Course guide</summary><ul><li><a href="/ai-edu/ap-networking-course/course-guide/ai-in-this-course/">AI in This Course</a></li><li><a href="/ai-edu/ap-networking-course/course-guide/cb-resources/">College Board Resources</a></li><li><a href="/ai-edu/ap-networking-course/course-guide/lab-safety-and-setup/">Lab Safety and Setup</a></li><li><a href="/ai-edu/ap-networking-course/course-guide/pacing/">Pacing — AP Networking, 2027–28</a></li><li><a href="/ai-edu/ap-networking-course/course-guide/skip-check/">Skip Check: NET-1 to NET-5</a></li><li><a href="/ai-edu/ap-networking-course/course-guide/standards-map/">Standards Map</a></li></ul></details></li><li><a href="/ai-edu/ap-networking-course/units/01-my-connections/">Unit 1 · Managing My Connections</a></li><li><a href="/ai-edu/ap-networking-course/units/02-my-shared-connections/">Unit 2 · Managing My Shared Connections</a></li><li><a href="/ai-edu/ap-networking-course/units/03-many-connections/">Unit 3 · Managing Many Connections</a></li><li><a href="/ai-edu/ap-networking-course/units/04-global-connections/" aria-current="page">Unit 4 · Managing Our Global Connections</a></li></ul></details><details class="nav-section"><summary><h2>AP Cybersecurity Course</h2></summary><ul><li><a href="/ai-edu/ap-cybersecurity-course/">Course overview</a></li><li><details class="nav-sub"><summary>Course guide</summary><ul><li><a href="/ai-edu/ap-cybersecurity-course/course-guide/ai-in-this-course/">AI in This Course</a></li><li><a href="/ai-edu/ap-cybersecurity-course/course-guide/attack-lab-safety/">Attack-Lab Safety</a></li><li><a href="/ai-edu/ap-cybersecurity-course/course-guide/cb-resources/">College Board Resources</a></li><li><a href="/ai-edu/ap-cybersecurity-course/course-guide/lab-company/">The Lab Companies: Snapgram and WorstBuy</a></li><li><a href="/ai-edu/ap-cybersecurity-course/course-guide/lab-platform/">Lab Platform: The Isolated Cyber Lab</a></li><li><a href="/ai-edu/ap-cybersecurity-course/course-guide/pacing/">Pacing — AP Cybersecurity, 2027–28</a></li><li><a href="/ai-edu/ap-cybersecurity-course/course-guide/standards-map/">Standards Map</a></li></ul></details></li><li><a href="/ai-edu/ap-cybersecurity-course/units/01-introduction-to-security/">Unit 1 · Introduction to Security</a></li><li><a href="/ai-edu/ap-cybersecurity-course/units/02-securing-spaces/">Unit 2 · Securing Spaces</a></li><li><a href="/ai-edu/ap-cybersecurity-course/units/03-securing-networks/">Unit 3 · Securing Networks</a></li><li><a href="/ai-edu/ap-cybersecurity-course/units/04-securing-devices/">Unit 4 · Securing Devices</a></li><li><a href="/ai-edu/ap-cybersecurity-course/units/05-securing-applications-and-data/">Unit 5 · Securing Applications and Data</a></li><li><a href="/ai-edu/ap-cybersecurity-course/units/06-after-the-exam/">Unit 6 · After the Exam</a></li></ul></details><details class="nav-section"><summary><h2>Integrated Math 1 Course</h2></summary><ul><li><a href="/ai-edu/integrated-math-1-course/">Course overview</a></li><li><details class="nav-sub"><summary>Course guide</summary><ul><li><a href="/ai-edu/integrated-math-1-course/course-guide/ai-in-this-course/">AI in This Course</a></li><li><a href="/ai-edu/integrated-math-1-course/course-guide/assessment/">Assessment</a></li><li><a href="/ai-edu/integrated-math-1-course/course-guide/pacing/">Pacing — Integrated Math 1</a></li><li><a href="/ai-edu/integrated-math-1-course/course-guide/standards-map/">Standards Map</a></li></ul></details></li><li><a href="/ai-edu/integrated-math-1-course/units/01-relationships-between-quantities/">Unit 1 · Relationships Between Quantities</a></li><li><a href="/ai-edu/integrated-math-1-course/units/02-linear-and-exponential-relationships/">Unit 2 · Linear and Exponential Relationships</a></li><li><a href="/ai-edu/integrated-math-1-course/units/03-reasoning-with-equations/">Unit 3 · Reasoning with Equations</a></li><li><a href="/ai-edu/integrated-math-1-course/units/04-descriptive-statistics/">Unit 4 · Descriptive Statistics</a></li><li><a href="/ai-edu/integrated-math-1-course/units/05-congruence-proof-constructions/">Unit 5 · Congruence, Proof and Constructions</a></li><li><a href="/ai-edu/integrated-math-1-course/units/06-coordinates-algebra-and-geometry/">Unit 6 · Connecting Algebra and Geometry Through Coordinates</a></li></ul></details><details class="nav-section"><summary><h2>Resources</h2></summary><ul><li><a href="/ai-edu/glossary/">Glossary</a></li><li><a href="/ai-edu/ai-tools/">AI tools by purpose</a></li><li><a href="/ai-edu/sources/">Source library</a></li><li><a href="/ai-edu/rubrics-ap-csp/">Rubrics: AP CSP</a></li><li><a href="/ai-edu/rubrics-ap-networking/">Rubrics: AP Networking</a></li><li><a href="/ai-edu/rubrics-ap-cybersecurity/">Rubrics: AP Cybersecurity</a></li></ul></details><details class="nav-section"><summary><h2>About the project</h2></summary><ul><li><a href="/ai-edu/spec/">Project spec</a></li></ul></details></nav>
+  <p class="side-foot"><a href="/">Parallax Labs</a> · <a href="https://github.com/parallax-labs-hq/ai-edu">Source on GitHub</a> · MIT License</p>
+</aside>
+<div class="scrim" hidden></div>
+<main id="main">
+  <article>
+    <p class="kicker">AP Networking Course</p>
+    <h1>Lab 4 Tools: Practice Traffic Data and the Anomaly Detector</h1>
+    
+    <p class="meta">5 min read</p>
+    <p class="course-note">This page is published from the <a href="https://github.com/parallax-labs-hq/apnet-course-repo">course repository</a>, which is the source of truth.</p>
+    <div class="prose"><p>Two short Python scripts for <a href="/ai-edu/ap-networking-course/units/04-global-connections/labs/lab-04-how-machine-learning-watches-the-network/">Lab 4</a>. They run on a lab computer or a Raspberry Pi, entirely offline. The detector is an <strong>AI-enabled detection tool</strong> in the sense of the AI type list: it uses machine learning (an open-source library) to learn normal traffic and flag anomalies.</p>
+<p><strong>Setup (teacher):</strong> Python 3 with <code>pandas</code> and <code>scikit-learn</code> installed (<code>pip install pandas scikit-learn</code>). Save both scripts in one folder.</p>
+<p><strong>Data:</strong> the first script makes <strong>made-up</strong> traffic summaries (one row per device per 10-minute window). Teachers who want to use real lab traffic can export the same columns from the lab network only, following the <a href="/ai-edu/ap-networking-course/course-guide/lab-safety-and-setup/">lab safety rules</a>. Never use traffic from the school network.</p>
+<h2 id="make_lab_flowspy">make_lab_flows.py</h2>
+<pre><code class="language-python">&quot;&quot;&quot;make_lab_flows.py: make practice traffic data for Lab 4 (made-up, no real traffic).
+
+Writes two files:
+  normal_week.csv  - one week of &quot;normal&quot; lab traffic summaries (training data)
+  test_day.csv     - one new day with a few unusual events mixed in (to check)
+
+Each row summarizes one device&#39;s traffic for one 10-minute window.
+&quot;&quot;&quot;
+import csv
+import random
+
+random.seed(7)
+DEVICES = [&quot;PC-01&quot;, &quot;PC-02&quot;, &quot;PC-03&quot;, &quot;PC-04&quot;, &quot;PRINTER-1&quot;, &quot;MEDIA-PI&quot;, &quot;CAM-1&quot;]
+FIELDS = [&quot;window&quot;, &quot;device&quot;, &quot;hour&quot;, &quot;mb_sent&quot;, &quot;mb_received&quot;, &quot;connections&quot;,
+          &quot;distinct_ports&quot;, &quot;failed_logins&quot;]
+
+
+def normal_row(day, hour, minute, device):
+    &quot;&quot;&quot;Traffic that looks like a normal school day in the lab.&quot;&quot;&quot;
+    school_hours = 8 &lt;= hour &lt; 15
+    if device == &quot;CAM-1&quot;:  # cameras stream all day at a steady rate
+        sent, recv, conns, ports = random.gauss(45, 4), random.gauss(1, 0.3), random.randint(1, 3), 1
+    elif device == &quot;PRINTER-1&quot;:
+        busy = school_hours and random.random() &lt; 0.3
+        sent, recv, conns, ports = random.gauss(0.5, 0.2), random.gauss(6 if busy else 0.2, 1), random.randint(0, 4), 2
+    elif device == &quot;MEDIA-PI&quot;:
+        busy = school_hours and random.random() &lt; 0.5
+        sent, recv, conns, ports = random.gauss(30 if busy else 0.5, 5), random.gauss(1, 0.3), random.randint(0, 6), 2
+    else:  # student PCs: busy in class, quiet at night
+        sent = random.gauss(8 if school_hours else 0.3, 2)
+        recv = random.gauss(40 if school_hours else 0.5, 8)
+        conns = random.randint(10, 40) if school_hours else random.randint(0, 3)
+        ports = random.randint(2, 5) if school_hours else random.randint(0, 2)
+    failed = 1 if random.random() &lt; 0.02 else 0  # an occasional typo
+    return {&quot;window&quot;: f&quot;day{day}-{hour:02d}:{minute:02d}&quot;, &quot;device&quot;: device, &quot;hour&quot;: hour,
+            &quot;mb_sent&quot;: round(max(sent, 0), 2), &quot;mb_received&quot;: round(max(recv, 0), 2),
+            &quot;connections&quot;: conns, &quot;distinct_ports&quot;: ports, &quot;failed_logins&quot;: failed}
+
+
+def write(path, rows):
+    with open(path, &quot;w&quot;, newline=&quot;&quot;) as f:
+        w = csv.DictWriter(f, fieldnames=FIELDS)
+        w.writeheader()
+        w.writerows(rows)
+
+
+week = [normal_row(d, h, m, dev) for d in range(1, 6) for h in range(24) for m in (0, 10, 20, 30, 40, 50) for dev in DEVICES]
+write(&quot;normal_week.csv&quot;, week)
+
+day = [normal_row(6, h, m, dev) for h in range(24) for m in (0, 10, 20, 30, 40, 50) for dev in DEVICES]
+events = [
+    # true alarms
+    {&quot;window&quot;: &quot;day6-02:10&quot;, &quot;device&quot;: &quot;PC-03&quot;, &quot;hour&quot;: 2, &quot;mb_sent&quot;: 950.0, &quot;mb_received&quot;: 2.0, &quot;connections&quot;: 4, &quot;distinct_ports&quot;: 1, &quot;failed_logins&quot;: 0},
+    {&quot;window&quot;: &quot;day6-10:20&quot;, &quot;device&quot;: &quot;PC-02&quot;, &quot;hour&quot;: 10, &quot;mb_sent&quot;: 3.0, &quot;mb_received&quot;: 1.5, &quot;connections&quot;: 480, &quot;distinct_ports&quot;: 300, &quot;failed_logins&quot;: 0},
+    {&quot;window&quot;: &quot;day6-13:40&quot;, &quot;device&quot;: &quot;CAM-1&quot;, &quot;hour&quot;: 13, &quot;mb_sent&quot;: 44.0, &quot;mb_received&quot;: 1.0, &quot;connections&quot;: 60, &quot;distinct_ports&quot;: 3, &quot;failed_logins&quot;: 25},
+    # a false alarm: unusual but harmless (a scheduled media library update)
+    {&quot;window&quot;: &quot;day6-21:00&quot;, &quot;device&quot;: &quot;MEDIA-PI&quot;, &quot;hour&quot;: 21, &quot;mb_sent&quot;: 1.0, &quot;mb_received&quot;: 700.0, &quot;connections&quot;: 2, &quot;distinct_ports&quot;: 1, &quot;failed_logins&quot;: 0},
+]
+for e in events:
+    idx = next(i for i, r in enumerate(day) if r[&quot;window&quot;] == e[&quot;window&quot;] and r[&quot;device&quot;] == e[&quot;device&quot;])
+    day[idx] = e
+write(&quot;test_day.csv&quot;, day)
+print(len(week), &quot;training rows,&quot;, len(day), &quot;test rows&quot;)
+</code></pre>
+<h2 id="watch_networkpy">watch_network.py</h2>
+<pre><code class="language-python">&quot;&quot;&quot;watch_network.py: a small machine-learning anomaly detector for Lab 4.
+
+It learns what &quot;normal&quot; traffic looks like for each device from
+normal_week.csv, then flags windows in test_day.csv that look unusual.
+Unusual is not the same as malicious: every alert still needs a person to check it.
+
+How it works: each 10-minute window becomes a point described by its
+features (hour, MB sent and received, connections, ports, failed logins).
+The model (Local Outlier Factor) learns how tightly normal points cluster,
+then flags new points that sit far from their nearest normal neighbors.
+
+Usage:  python watch_network.py [sensitivity]
+        sensitivity = the share of windows the model expects to be unusual
+        (default 0.002). Raising it gives more alerts, including more false alarms.
+&quot;&quot;&quot;
+import sys
+
+import numpy as np
+import pandas as pd
+from sklearn.neighbors import LocalOutlierFactor
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+
+FEATURES = [&quot;hour&quot;, &quot;mb_sent&quot;, &quot;mb_received&quot;, &quot;connections&quot;, &quot;distinct_ports&quot;, &quot;failed_logins&quot;]
+COUNTS = FEATURES[1:]  # big values: compare them on a log scale
+sensitivity = float(sys.argv[1]) if len(sys.argv) &gt; 1 else 0.002
+
+
+def prepare(rows):
+    x = rows[FEATURES].astype(float).copy()
+    x[COUNTS] = np.log1p(x[COUNTS])
+    return x
+
+
+train = pd.read_csv(&quot;normal_week.csv&quot;)
+test = pd.read_csv(&quot;test_day.csv&quot;)
+
+alerts = []
+for device, rows in test.groupby(&quot;device&quot;):  # a camera and a student PC have different &quot;normals&quot;
+    model = make_pipeline(StandardScaler(),
+                          LocalOutlierFactor(n_neighbors=20, novelty=True, contamination=sensitivity))
+    model.fit(prepare(train[train.device == device]))
+    scores = model.decision_function(prepare(rows))  # below 0 = unusual; lower = more unusual
+    for (_, row), score in zip(rows.iterrows(), scores):
+        if score &lt; 0:
+            alerts.append((score, row))
+
+alerts.sort(key=lambda a: a[0])
+print(f&quot;{len(alerts)} alerts (sensitivity={sensitivity}), most unusual first:\n&quot;)
+for score, row in alerts:
+    print(f&quot;score {score:7.2f}  {row.window:12} {row.device:10} sent={row.mb_sent:7.1f}MB &quot;
+          f&quot;recv={row.mb_received:7.1f}MB conns={row.connections:4} ports={row.distinct_ports:4} &quot;
+          f&quot;failed_logins={row.failed_logins}&quot;)
+</code></pre>
+<h2 id="expected-output-answer-key-teacher-only">Expected output (answer key: teacher only)</h2>
+<p>This repo is public, so students could find this key. To make a fresh set, change the planted events in <code>make_lab_flows.py</code> (their times, devices or values), rerun both scripts, and write your own key from the output.</p>
+<p>Running <code>python make_lab_flows.py</code> then <code>python watch_network.py</code> gives 5 alerts:</p>
+<table>
+<thead>
+<tr>
+<th>Score</th>
+<th>Window</th>
+<th>Device</th>
+<th>What it is</th>
+<th>True or false alarm</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>−25.10</td>
+<td>day6-21:00</td>
+<td>MEDIA-PI</td>
+<td>A scheduled media library update: a large download at night</td>
+<td><strong>False alarm</strong> (unusual but expected)</td>
+</tr>
+<tr>
+<td>−16.49</td>
+<td>day6-13:40</td>
+<td>CAM-1</td>
+<td>25 failed logins and many connections to a camera: someone guessing passwords</td>
+<td><strong>True alarm</strong></td>
+</tr>
+<tr>
+<td>−9.52</td>
+<td>day6-10:20</td>
+<td>PC-02</td>
+<td>480 connections to 300 ports in 10 minutes: a port scan</td>
+<td><strong>True alarm</strong></td>
+</tr>
+<tr>
+<td>−5.53</td>
+<td>day6-02:10</td>
+<td>PC-03</td>
+<td>950 MB sent at 2 a.m.: possible data exfiltration</td>
+<td><strong>True alarm</strong></td>
+</tr>
+<tr>
+<td>−0.45</td>
+<td>day6-08:50</td>
+<td>PC-04</td>
+<td>One failed login during class: a typo</td>
+<td><strong>False alarm</strong></td>
+</tr>
+</tbody></table>
+<p>With <code>python watch_network.py 0.01</code>, there are 9 alerts: the same 3 true alarms plus 6 false alarms. This shows the tradeoff between sensitivity and false alarms (the NET-5 Advanced level).</p>
+<p>Notes for teaching:</p>
+<ul>
+<li>The <strong>most unusual</strong> alert is a false alarm, so the score alone doesn&#39;t decide. A person checks the context (the scheduled update).</li>
+<li>The 2 a.m. upload scores as less unusual than the media update, even though it&#39;s the more dangerous event. Unusual and dangerous are different questions.</li>
+</ul>
+</div>
+  </article>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="/ai-edu/ap-networking-course/units/04-global-connections/labs/lab-04-how-machine-learning-watches-the-network/"><span>Previous</span>Lab 4 · How Machine Learning Watches the Network</a><a class="next" href="/ai-edu/ap-networking-course/units/04-global-connections/lesson-01-when-networks-fail/"><span>Next</span>Lesson 4.1 · What Happens When Networks Break or Fail?</a></nav>
+  <footer class="page-foot">
+    <a href="https://github.com/parallax-labs-hq/apnet-course-repo/blob/main/units/04-global-connections/labs/lab-04-tools.md">View or edit this page on GitHub</a>
+  </footer>
+</main>
+</body>
+</html>

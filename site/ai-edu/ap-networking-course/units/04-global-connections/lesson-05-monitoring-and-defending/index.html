@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 4.5 · From the Inside Out: Monitoring and Defending a Large Network · AI Education</title>
+<meta name="description" content="An open-source, vertically aligned TK–12 curriculum guide for teaching artificial intelligence.">
+<meta property="og:title" content="Lesson 4.5 · From the Inside Out: Monitoring and Defending a Large Network">
+<meta property="og:description" content="An open-source, vertically aligned TK–12 curriculum guide for teaching artificial intelligence.">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#0f1020">
+<link rel="icon" href="/ai-edu/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/ai-edu/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/ai-edu/apple-touch-icon.png">
+<meta property="og:image" content="https://parallax-labs.org/ai-edu/logo-512.png">
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link rel="stylesheet" href="https://fonts.bunny.net/css?family=atkinson-hyperlegible:400,400i,700,700i|lexend:500,600,700&display=swap">
+<link rel="stylesheet" href="/ai-edu/styles.css">
+<script src="/ai-edu/app.js" defer></script>
+</head>
+<body class="page-ap-networking-course/units/04-global-connections/lesson-05-monitoring-and-defending">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="menu" type="button" aria-expanded="false" aria-controls="sidebar">
+    <span class="bars" aria-hidden="true"></span><span class="sr">Menu</span>
+  </button>
+  <a class="brand" href="/ai-edu/"><img src="/ai-edu/logo.svg" alt="" width="28" height="28">AI Education</a>
+</header>
+<aside id="sidebar" class="sidebar">
+  <a class="brand" href="/ai-edu/"><img src="/ai-edu/logo.svg" alt="" width="36" height="36"><span>AI Education</span><small>A TK–12 guide to teaching AI</small></a>
+  <nav aria-label="Guide"><details class="nav-section" open><summary><h2>Start here</h2></summary><ul><li><a href="/ai-edu/">Welcome</a></li><li><a href="/ai-edu/roadmap/">Roadmap</a></li></ul></details><details class="nav-section"><summary><h2>Phase 1 · CTE Pathway</h2></summary><ul><li><a href="/ai-edu/cte/">Pathway overview</a></li><li><a href="/ai-edu/cte-admin-brief/">Administrator brief</a></li><li><a href="/ai-edu/cte-graduate-profile/">Graduate profile</a></li><li><a href="/ai-edu/cte-ap-csp/">AP CSP targets</a></li><li><a href="/ai-edu/cte-ap-networking/">AP Networking targets</a></li><li><a href="/ai-edu/cte-ap-cybersecurity/">AP Cybersecurity targets</a></li><li><a href="/ai-edu/cte-scope-and-sequence/">Scope and sequence</a></li><li><a href="/ai-edu/cte-ai-tool-access/">AI tool access</a></li><li><a href="/ai-edu/cte-rationale/">Rationale</a></li></ul></details><details class="nav-section"><summary><h2>Phase 2 · High School</h2></summary><ul><li><a href="/ai-edu/admin-brief/">Administrator brief</a></li><li><a href="/ai-edu/family-guide/">Family guide</a></li><li><a href="/ai-edu/student-guide/">Student guide</a></li><li><a href="/ai-edu/graduate-profile/">General graduate profile</a></li><li><a href="/ai-edu/milestones/">Grade 9–12 milestones</a></li><li><a href="/ai-edu/rationale/">Rationale</a></li><li><a href="/ai-edu/rubrics-general/">Rubrics</a></li><li><a href="/ai-edu/integrated-math-1/">Integrated Math 1 targets</a></li><li><a href="/ai-edu/rubrics-integrated-math-1/">Integrated Math 1 rubrics</a></li></ul></details><details class="nav-section"><summary><h2>Phase 3 · Grades 8 to TK</h2></summary><ul><li><a href="/ai-edu/milestones-6-8/">Grade 6–8 milestones</a></li><li><a href="/ai-edu/rubrics-6-8/">Grade 6–8 rubrics</a></li></ul></details><details class="nav-section"><summary><h2>AP CSP Course</h2></summary><ul><li><a href="/ai-edu/ap-csp-course/">Course overview</a></li><li><details class="nav-sub"><summary>Course guide</summary><ul><li><a href="/ai-edu/ap-csp-course/course-guide/ai-in-this-course/">AI in This Course</a></li><li><a href="/ai-edu/ap-csp-course/course-guide/cb-resources/">College Board Resources</a></li><li><a href="/ai-edu/ap-csp-course/course-guide/pacing/">Pacing — AP CSP, 2027–28</a></li><li><a href="/ai-edu/ap-csp-course/course-guide/standards-map/">Standards Map</a></li></ul></details></li><li><a href="/ai-edu/ap-csp-course/units/01-purposeful-apps/">Unit 1 · Creating Purposeful Apps and Programs</a></li><li><a href="/ai-edu/ap-csp-course/units/02-selection-and-iteration/">Unit 2 · Building Solutions Using Selection and Iteration</a></li><li><a href="/ai-edu/ap-csp-course/units/03-lists-and-procedures/">Unit 3 · Developing with Abstraction Using Lists and Procedures</a></li><li><a href="/ai-edu/ap-csp-course/units/04-internet-data-and-ai/">Unit 4 · Making Data-Driven Decisions Using the Internet and AI</a></li><li><a href="/ai-edu/ap-csp-course/units/05-computing-technologies/">Unit 5 · Exploring Computing Technologies (optional, after the AP Exam)</a></li><li><a href="/ai-edu/ap-csp-course/projects/ai-create-project/">AI Create Project</a></li><li><a href="/ai-edu/ap-csp-course/projects/bot-builder/">Project · Bot Builder (team build with a Kanban board)</a></li></ul></details><details class="nav-section" open><summary><h2>AP Networking Course</h2></summary><ul><li><a href="/ai-edu/ap-networking-course/">Course overview</a></li><li><details class="nav-sub"><summary>Course guide</summary><ul><li><a href="/ai-edu/ap-networking-course/course-guide/ai-in-this-course/">AI in This Course</a></li><li><a href="/ai-edu/ap-networking-course/course-guide/cb-resources/">College Board Resources</a></li><li><a href="/ai-edu/ap-networking-course/course-guide/lab-safety-and-setup/">Lab Safety and Setup</a></li><li><a href="/ai-edu/ap-networking-course/course-guide/pacing/">Pacing — AP Networking, 2027–28</a></li><li><a href="/ai-edu/ap-networking-course/course-guide/skip-check/">Skip Check: NET-1 to NET-5</a></li><li><a href="/ai-edu/ap-networking-course/course-guide/standards-map/">Standards Map</a></li></ul></details></li><li><a href="/ai-edu/ap-networking-course/units/01-my-connections/">Unit 1 · Managing My Connections</a></li><li><a href="/ai-edu/ap-networking-course/units/02-my-shared-connections/">Unit 2 · Managing My Shared Connections</a></li><li><a href="/ai-edu/ap-networking-course/units/03-many-connections/">Unit 3 · Managing Many Connections</a></li><li><a href="/ai-edu/ap-networking-course/units/04-global-connections/" aria-current="page">Unit 4 · Managing Our Global Connections</a></li></ul></details><details class="nav-section"><summary><h2>AP Cybersecurity Course</h2></summary><ul><li><a href="/ai-edu/ap-cybersecurity-course/">Course overview</a></li><li><details class="nav-sub"><summary>Course guide</summary><ul><li><a href="/ai-edu/ap-cybersecurity-course/course-guide/ai-in-this-course/">AI in This Course</a></li><li><a href="/ai-edu/ap-cybersecurity-course/course-guide/attack-lab-safety/">Attack-Lab Safety</a></li><li><a href="/ai-edu/ap-cybersecurity-course/course-guide/cb-resources/">College Board Resources</a></li><li><a href="/ai-edu/ap-cybersecurity-course/course-guide/lab-company/">The Lab Companies: Snapgram and WorstBuy</a></li><li><a href="/ai-edu/ap-cybersecurity-course/course-guide/lab-platform/">Lab Platform: The Isolated Cyber Lab</a></li><li><a href="/ai-edu/ap-cybersecurity-course/course-guide/pacing/">Pacing — AP Cybersecurity, 2027–28</a></li><li><a href="/ai-edu/ap-cybersecurity-course/course-guide/standards-map/">Standards Map</a></li></ul></details></li><li><a href="/ai-edu/ap-cybersecurity-course/units/01-introduction-to-security/">Unit 1 · Introduction to Security</a></li><li><a href="/ai-edu/ap-cybersecurity-course/units/02-securing-spaces/">Unit 2 · Securing Spaces</a></li><li><a href="/ai-edu/ap-cybersecurity-course/units/03-securing-networks/">Unit 3 · Securing Networks</a></li><li><a href="/ai-edu/ap-cybersecurity-course/units/04-securing-devices/">Unit 4 · Securing Devices</a></li><li><a href="/ai-edu/ap-cybersecurity-course/units/05-securing-applications-and-data/">Unit 5 · Securing Applications and Data</a></li><li><a href="/ai-edu/ap-cybersecurity-course/units/06-after-the-exam/">Unit 6 · After the Exam</a></li></ul></details><details class="nav-section"><summary><h2>Integrated Math 1 Course</h2></summary><ul><li><a href="/ai-edu/integrated-math-1-course/">Course overview</a></li><li><details class="nav-sub"><summary>Course guide</summary><ul><li><a href="/ai-edu/integrated-math-1-course/course-guide/ai-in-this-course/">AI in This Course</a></li><li><a href="/ai-edu/integrated-math-1-course/course-guide/assessment/">Assessment</a></li><li><a href="/ai-edu/integrated-math-1-course/course-guide/pacing/">Pacing — Integrated Math 1</a></li><li><a href="/ai-edu/integrated-math-1-course/course-guide/standards-map/">Standards Map</a></li></ul></details></li><li><a href="/ai-edu/integrated-math-1-course/units/01-relationships-between-quantities/">Unit 1 · Relationships Between Quantities</a></li><li><a href="/ai-edu/integrated-math-1-course/units/02-linear-and-exponential-relationships/">Unit 2 · Linear and Exponential Relationships</a></li><li><a href="/ai-edu/integrated-math-1-course/units/03-reasoning-with-equations/">Unit 3 · Reasoning with Equations</a></li><li><a href="/ai-edu/integrated-math-1-course/units/04-descriptive-statistics/">Unit 4 · Descriptive Statistics</a></li><li><a href="/ai-edu/integrated-math-1-course/units/05-congruence-proof-constructions/">Unit 5 · Congruence, Proof and Constructions</a></li><li><a href="/ai-edu/integrated-math-1-course/units/06-coordinates-algebra-and-geometry/">Unit 6 · Connecting Algebra and Geometry Through Coordinates</a></li></ul></details><details class="nav-section"><summary><h2>Resources</h2></summary><ul><li><a href="/ai-edu/glossary/">Glossary</a></li><li><a href="/ai-edu/ai-tools/">AI tools by purpose</a></li><li><a href="/ai-edu/sources/">Source library</a></li><li><a href="/ai-edu/rubrics-ap-csp/">Rubrics: AP CSP</a></li><li><a href="/ai-edu/rubrics-ap-networking/">Rubrics: AP Networking</a></li><li><a href="/ai-edu/rubrics-ap-cybersecurity/">Rubrics: AP Cybersecurity</a></li></ul></details><details class="nav-section"><summary><h2>About the project</h2></summary><ul><li><a href="/ai-edu/spec/">Project spec</a></li></ul></details></nav>
+  <p class="side-foot"><a href="/">Parallax Labs</a> · <a href="https://github.com/parallax-labs-hq/ai-edu">Source on GitHub</a> · MIT License</p>
+</aside>
+<div class="scrim" hidden></div>
+<main id="main">
+  <article>
+    <p class="kicker">AP Networking Course</p>
+    <h1>Lesson 4.5 · From the Inside Out: Monitoring and Defending a Large Network</h1>
+    
+    <p class="meta">3 min read</p>
+    <p class="course-note">This page is published from the <a href="https://github.com/parallax-labs-hq/apnet-course-repo">course repository</a>, which is the source of truth.</p>
+    <div class="prose"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Unit</strong></td>
+<td>4 · Managing Our Global Connections</td>
+</tr>
+<tr>
+<td><strong>Duration</strong></td>
+<td>7 periods</td>
+</tr>
+<tr>
+<td><strong>CB topic</strong></td>
+<td>4.5 — LO 4.5.A, 4.5.B, 4.5.C, 4.5.D (EK 4.5.A.1–4.5.D.5)</td>
+</tr>
+<tr>
+<td><strong>Skills</strong></td>
+<td>2.A, 2.B, 2.C, 3.A</td>
+</tr>
+<tr>
+<td><strong>AI targets</strong></td>
+<td><a href="https://parallax-labs.org/ai-edu/cte-ap-networking/#net-3--choose-security-controls-with-and-without-ai-cb">NET-3</a> applied; <a href="https://parallax-labs.org/ai-edu/cte-ap-networking/#net-5--how-machine-learning-watches-the-network-ext">NET-5</a> introduced (<a href="https://parallax-labs.org/ai-edu/rubrics-ap-networking/#net-5--how-machine-learning-watches-the-network">rubric</a>); assessed in Lab 4</td>
+</tr>
+<tr>
+<td><strong>AI type</strong></td>
+<td>Chat assistant (Day 3); AI-enabled detection tool (Lab 4)</td>
+</tr>
+<tr>
+<td><strong>No-AI alternative</strong></td>
+<td>A printed AI mitigation list; a printed alert set for Lab 4</td>
+</tr>
+</tbody></table>
+<h2 id="objectives">Objectives</h2>
+<p>Students will be able to:</p>
+<ul>
+<li>identify the impacts of threats in a managed network: physical access (tailgating, piggybacking), and lateral movement leading to widespread compromise, outages or loss of control (4.5.A)</li>
+<li>choose layered controls: policies and procedures, physical security (fences, cameras, card readers, access control vestibules, locked cabinets and cable locks), and access controls (strong password policy, lockouts, least privilege, segmentation) (4.5.B)</li>
+<li>identify indicators in IDS and IPS logs that suggest threats (failed logins, unusual access or transfers, scans) or performance and configuration problems (4.5.C)</li>
+<li>explain how to configure VLANs (a plan, IDs and names, access and trunk ports, verification) (4.5.D)</li>
+<li>explain how machine learning can watch a network for anomalies, as an extension of IDS (NET-5)</li>
+</ul>
+<h2 id="materials">Materials</h2>
+<ul>
+<li>Made-up IDS/IPS log excerpts (prepared by the teacher, or from an open-source IDS running on a Raspberry Pi sensor watching the <strong>isolated lab network only</strong>)</li>
+<li>Team kits and RouterOS virtual machines</li>
+<li>A floor plan of a made-up company for the physical security walkthrough</li>
+</ul>
+<h2 id="safeguards">Safeguards</h2>
+<ul>
+<li>Logs come only from made-up data or the isolated lab network.</li>
+<li>Students don&#39;t generate attack traffic. Any &quot;suspicious&quot; lab traffic is simulated by the teacher in the isolated lab.</li>
+</ul>
+<h2 id="sequence">Sequence</h2>
+<p><strong>Day 1 · Physical threats and controls</strong></p>
+<table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>15 min</td>
+<td><strong>Mini-lesson:</strong> EK 4.5.A.2 and 4.5.B.3. Tailgating, piggybacking, and physical controls.</td>
+</tr>
+<tr>
+<td>30 min</td>
+<td><strong>Floor plan audit:</strong> mark entry points, weak spots and controls for the made-up company.</td>
+</tr>
+<tr>
+<td>5 min</td>
+<td><strong>Exit check.</strong></td>
+</tr>
+</tbody></table>
+<p><strong>Day 2 · Policies and access controls</strong></p>
+<table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>20 min</td>
+<td><strong>Mini-lesson:</strong> layered controls; likelihood and impact; policies (acceptable use, change management) (EK 4.5.B.1–4.5.B.4).</td>
+</tr>
+<tr>
+<td>25 min</td>
+<td><strong>Write:</strong> a one-page acceptable use policy for the lab network.</td>
+</tr>
+<tr>
+<td>5 min</td>
+<td><strong>Exit check.</strong></td>
+</tr>
+</tbody></table>
+<p><strong>Day 3 · Controls with and without AI</strong></p>
+<table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>20 min</td>
+<td><strong>Without AI:</strong> a layered control plan for lateral movement in the made-up company.</td>
+</tr>
+<tr>
+<td>20 min</td>
+<td><strong>With AI:</strong> compare the AI&#39;s plan with yours (redacted, made-up details). What&#39;s missing or unrealistic?</td>
+</tr>
+<tr>
+<td>10 min</td>
+<td><strong>Log.</strong></td>
+</tr>
+</tbody></table>
+<p><strong>Days 4–5 · Reading IDS/IPS logs</strong></p>
+<table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>20 min</td>
+<td><strong>Mini-lesson:</strong> IDS vs. IPS; reviewing logs; threat indicators vs. performance indicators (EK 4.5.C).</td>
+</tr>
+<tr>
+<td>70 min (over 2 days)</td>
+<td><strong>Log review:</strong> sort 20 log entries into threat, performance/configuration issue, or noise. For each threat entry, name the next step.</td>
+</tr>
+</tbody></table>
+<p><strong>Day 6 · Beyond signatures: machine learning (NET-5)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>20 min</td>
+<td><strong>Mini-lesson:</strong> a signature IDS matches known patterns; an anomaly detector learns &quot;normal&quot; and flags what&#39;s different. That&#39;s why it can catch new attacks, and why it raises false alarms.</td>
+</tr>
+<tr>
+<td>25 min</td>
+<td><strong>Preview Lab 4:</strong> look at one device&#39;s normal traffic chart. What would &quot;unusual&quot; look like?</td>
+</tr>
+<tr>
+<td>5 min</td>
+<td><strong>Exit check.</strong></td>
+</tr>
+</tbody></table>
+<p><strong>Day 7 · VLANs in a managed network</strong></p>
+<table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>40 min</td>
+<td><strong>Explain and verify (EK 4.5.D):</strong> using the Unit 3 VLAN build, write the configuration steps as a procedure another technician could follow (plan, IDs and names, access and trunk ports, routing between VLANs, verification with <code>/interface bridge vlan print</code> and <code>ping</code>).</td>
+</tr>
+<tr>
+<td>10 min</td>
+<td><strong>Exit check.</strong></td>
+</tr>
+</tbody></table>
+<h2 id="college-board-resource">College Board resource</h2>
+<p>AP Classroom Topic 4.5 questions, when available. The framework&#39;s VLAN verification example uses another vendor&#39;s command; know it for the exam, and use the RouterOS equivalent in the lab.</p>
+<h2 id="assessment">Assessment</h2>
+<p>The floor plan audit, the policy, the log review and the VLAN procedure (formative). NET-5 is assessed in Lab 4.</p>
+<h2 id="accessibility-and-print">Accessibility and print</h2>
+<p>Logs and floor plans are printable. Log entries can be sorted as cards.</p>
+<h2 id="teacher-notes">Teacher notes</h2>
+<p>If you run an open-source IDS on a Pi, connect it only to a mirrored port on the isolated lab switch.</p>
+</div>
+  </article>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="/ai-edu/ap-networking-course/units/04-global-connections/lesson-04-routing-and-paths/"><span>Previous</span>Lesson 4.4 · How Data Travel the Internet: Routing, Metrics and Paths</a><a class="next" href="/ai-edu/ap-networking-course/units/04-global-connections/lesson-06-reliability-and-growth/"><span>Next</span>Lesson 4.6 · Moving Forward: Designing for Reliability and Growth</a></nav>
+  <footer class="page-foot">
+    <a href="https://github.com/parallax-labs-hq/apnet-course-repo/blob/main/units/04-global-connections/lesson-05-monitoring-and-defending.md">View or edit this page on GitHub</a>
+  </footer>
+</main>
+</body>
+</html>

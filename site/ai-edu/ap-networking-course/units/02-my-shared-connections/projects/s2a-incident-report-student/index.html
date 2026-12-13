@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S2A - Lab Down Mid-Class · AI Education</title>
+<meta name="description" content="Scenario 2A · Network troubleshooting incident report">
+<meta property="og:title" content="S2A - Lab Down Mid-Class">
+<meta property="og:description" content="Scenario 2A · Network troubleshooting incident report">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#0f1020">
+<link rel="icon" href="/ai-edu/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/ai-edu/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/ai-edu/apple-touch-icon.png">
+<meta property="og:image" content="https://parallax-labs.org/ai-edu/logo-512.png">
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link rel="stylesheet" href="https://fonts.bunny.net/css?family=atkinson-hyperlegible:400,400i,700,700i|lexend:500,600,700&display=swap">
+<link rel="stylesheet" href="/ai-edu/styles.css">
+<script src="/ai-edu/app.js" defer></script>
+</head>
+<body class="page-ap-networking-course/units/02-my-shared-connections/projects/s2a-incident-report-student">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="menu" type="button" aria-expanded="false" aria-controls="sidebar">
+    <span class="bars" aria-hidden="true"></span><span class="sr">Menu</span>
+  </button>
+  <a class="brand" href="/ai-edu/"><img src="/ai-edu/logo.svg" alt="" width="28" height="28">AI Education</a>
+</header>
+<aside id="sidebar" class="sidebar">
+  <a class="brand" href="/ai-edu/"><img src="/ai-edu/logo.svg" alt="" width="36" height="36"><span>AI Education</span><small>A TK–12 guide to teaching AI</small></a>
+  <nav aria-label="Guide"><details class="nav-section" open><summary><h2>Start here</h2></summary><ul><li><a href="/ai-edu/">Welcome</a></li><li><a href="/ai-edu/roadmap/">Roadmap</a></li></ul></details><details class="nav-section"><summary><h2>Phase 1 · CTE Pathway</h2></summary><ul><li><a href="/ai-edu/cte/">Pathway overview</a></li><li><a href="/ai-edu/cte-admin-brief/">Administrator brief</a></li><li><a href="/ai-edu/cte-graduate-profile/">Graduate profile</a></li><li><a href="/ai-edu/cte-ap-csp/">AP CSP targets</a></li><li><a href="/ai-edu/cte-ap-networking/">AP Networking targets</a></li><li><a href="/ai-edu/cte-ap-cybersecurity/">AP Cybersecurity targets</a></li><li><a href="/ai-edu/cte-scope-and-sequence/">Scope and sequence</a></li><li><a href="/ai-edu/cte-ai-tool-access/">AI tool access</a></li><li><a href="/ai-edu/cte-rationale/">Rationale</a></li></ul></details><details class="nav-section"><summary><h2>Phase 2 · High School</h2></summary><ul><li><a href="/ai-edu/admin-brief/">Administrator brief</a></li><li><a href="/ai-edu/family-guide/">Family guide</a></li><li><a href="/ai-edu/student-guide/">Student guide</a></li><li><a href="/ai-edu/graduate-profile/">General graduate profile</a></li><li><a href="/ai-edu/milestones/">Grade 9–12 milestones</a></li><li><a href="/ai-edu/rationale/">Rationale</a></li><li><a href="/ai-edu/rubrics-general/">Rubrics</a></li><li><a href="/ai-edu/integrated-math-1/">Integrated Math 1 targets</a></li><li><a href="/ai-edu/rubrics-integrated-math-1/">Integrated Math 1 rubrics</a></li></ul></details><details class="nav-section"><summary><h2>Phase 3 · Grades 8 to TK</h2></summary><ul><li><a href="/ai-edu/milestones-6-8/">Grade 6–8 milestones</a></li><li><a href="/ai-edu/rubrics-6-8/">Grade 6–8 rubrics</a></li></ul></details><details class="nav-section"><summary><h2>AP CSP Course</h2></summary><ul><li><a href="/ai-edu/ap-csp-course/">Course overview</a></li><li><details class="nav-sub"><summary>Course guide</summary><ul><li><a href="/ai-edu/ap-csp-course/course-guide/ai-in-this-course/">AI in This Course</a></li><li><a href="/ai-edu/ap-csp-course/course-guide/cb-resources/">College Board Resources</a></li><li><a href="/ai-edu/ap-csp-course/course-guide/pacing/">Pacing — AP CSP, 2027–28</a></li><li><a href="/ai-edu/ap-csp-course/course-guide/standards-map/">Standards Map</a></li></ul></details></li><li><a href="/ai-edu/ap-csp-course/units/01-purposeful-apps/">Unit 1 · Creating Purposeful Apps and Programs</a></li><li><a href="/ai-edu/ap-csp-course/units/02-selection-and-iteration/">Unit 2 · Building Solutions Using Selection and Iteration</a></li><li><a href="/ai-edu/ap-csp-course/units/03-lists-and-procedures/">Unit 3 · Developing with Abstraction Using Lists and Procedures</a></li><li><a href="/ai-edu/ap-csp-course/units/04-internet-data-and-ai/">Unit 4 · Making Data-Driven Decisions Using the Internet and AI</a></li><li><a href="/ai-edu/ap-csp-course/units/05-computing-technologies/">Unit 5 · Exploring Computing Technologies (optional, after the AP Exam)</a></li><li><a href="/ai-edu/ap-csp-course/projects/ai-create-project/">AI Create Project</a></li><li><a href="/ai-edu/ap-csp-course/projects/bot-builder/">Project · Bot Builder (team build with a Kanban board)</a></li></ul></details><details class="nav-section" open><summary><h2>AP Networking Course</h2></summary><ul><li><a href="/ai-edu/ap-networking-course/">Course overview</a></li><li><details class="nav-sub"><summary>Course guide</summary><ul><li><a href="/ai-edu/ap-networking-course/course-guide/ai-in-this-course/">AI in This Course</a></li><li><a href="/ai-edu/ap-networking-course/course-guide/cb-resources/">College Board Resources</a></li><li><a href="/ai-edu/ap-networking-course/course-guide/lab-safety-and-setup/">Lab Safety and Setup</a></li><li><a href="/ai-edu/ap-networking-course/course-guide/pacing/">Pacing — AP Networking, 2027–28</a></li><li><a href="/ai-edu/ap-networking-course/course-guide/skip-check/">Skip Check: NET-1 to NET-5</a></li><li><a href="/ai-edu/ap-networking-course/course-guide/standards-map/">Standards Map</a></li></ul></details></li><li><a href="/ai-edu/ap-networking-course/units/01-my-connections/">Unit 1 · Managing My Connections</a></li><li><a href="/ai-edu/ap-networking-course/units/02-my-shared-connections/" aria-current="page">Unit 2 · Managing My Shared Connections</a></li><li><a href="/ai-edu/ap-networking-course/units/03-many-connections/">Unit 3 · Managing Many Connections</a></li><li><a href="/ai-edu/ap-networking-course/units/04-global-connections/">Unit 4 · Managing Our Global Connections</a></li></ul></details><details class="nav-section"><summary><h2>AP Cybersecurity Course</h2></summary><ul><li><a href="/ai-edu/ap-cybersecurity-course/">Course overview</a></li><li><details class="nav-sub"><summary>Course guide</summary><ul><li><a href="/ai-edu/ap-cybersecurity-course/course-guide/ai-in-this-course/">AI in This Course</a></li><li><a href="/ai-edu/ap-cybersecurity-course/course-guide/attack-lab-safety/">Attack-Lab Safety</a></li><li><a href="/ai-edu/ap-cybersecurity-course/course-guide/cb-resources/">College Board Resources</a></li><li><a href="/ai-edu/ap-cybersecurity-course/course-guide/lab-company/">The Lab Companies: Snapgram and WorstBuy</a></li><li><a href="/ai-edu/ap-cybersecurity-course/course-guide/lab-platform/">Lab Platform: The Isolated Cyber Lab</a></li><li><a href="/ai-edu/ap-cybersecurity-course/course-guide/pacing/">Pacing — AP Cybersecurity, 2027–28</a></li><li><a href="/ai-edu/ap-cybersecurity-course/course-guide/standards-map/">Standards Map</a></li></ul></details></li><li><a href="/ai-edu/ap-cybersecurity-course/units/01-introduction-to-security/">Unit 1 · Introduction to Security</a></li><li><a href="/ai-edu/ap-cybersecurity-course/units/02-securing-spaces/">Unit 2 · Securing Spaces</a></li><li><a href="/ai-edu/ap-cybersecurity-course/units/03-securing-networks/">Unit 3 · Securing Networks</a></li><li><a href="/ai-edu/ap-cybersecurity-course/units/04-securing-devices/">Unit 4 · Securing Devices</a></li><li><a href="/ai-edu/ap-cybersecurity-course/units/05-securing-applications-and-data/">Unit 5 · Securing Applications and Data</a></li><li><a href="/ai-edu/ap-cybersecurity-course/units/06-after-the-exam/">Unit 6 · After the Exam</a></li></ul></details><details class="nav-section"><summary><h2>Integrated Math 1 Course</h2></summary><ul><li><a href="/ai-edu/integrated-math-1-course/">Course overview</a></li><li><details class="nav-sub"><summary>Course guide</summary><ul><li><a href="/ai-edu/integrated-math-1-course/course-guide/ai-in-this-course/">AI in This Course</a></li><li><a href="/ai-edu/integrated-math-1-course/course-guide/assessment/">Assessment</a></li><li><a href="/ai-edu/integrated-math-1-course/course-guide/pacing/">Pacing — Integrated Math 1</a></li><li><a href="/ai-edu/integrated-math-1-course/course-guide/standards-map/">Standards Map</a></li></ul></details></li><li><a href="/ai-edu/integrated-math-1-course/units/01-relationships-between-quantities/">Unit 1 · Relationships Between Quantities</a></li><li><a href="/ai-edu/integrated-math-1-course/units/02-linear-and-exponential-relationships/">Unit 2 · Linear and Exponential Relationships</a></li><li><a href="/ai-edu/integrated-math-1-course/units/03-reasoning-with-equations/">Unit 3 · Reasoning with Equations</a></li><li><a href="/ai-edu/integrated-math-1-course/units/04-descriptive-statistics/">Unit 4 · Descriptive Statistics</a></li><li><a href="/ai-edu/integrated-math-1-course/units/05-congruence-proof-constructions/">Unit 5 · Congruence, Proof and Constructions</a></li><li><a href="/ai-edu/integrated-math-1-course/units/06-coordinates-algebra-and-geometry/">Unit 6 · Connecting Algebra and Geometry Through Coordinates</a></li></ul></details><details class="nav-section"><summary><h2>Resources</h2></summary><ul><li><a href="/ai-edu/glossary/">Glossary</a></li><li><a href="/ai-edu/ai-tools/">AI tools by purpose</a></li><li><a href="/ai-edu/sources/">Source library</a></li><li><a href="/ai-edu/rubrics-ap-csp/">Rubrics: AP CSP</a></li><li><a href="/ai-edu/rubrics-ap-networking/">Rubrics: AP Networking</a></li><li><a href="/ai-edu/rubrics-ap-cybersecurity/">Rubrics: AP Cybersecurity</a></li></ul></details><details class="nav-section"><summary><h2>About the project</h2></summary><ul><li><a href="/ai-edu/spec/">Project spec</a></li></ul></details></nav>
+  <p class="side-foot"><a href="/">Parallax Labs</a> · <a href="https://github.com/parallax-labs-hq/ai-edu">Source on GitHub</a> · MIT License</p>
+</aside>
+<div class="scrim" hidden></div>
+<main id="main">
+  <article>
+    <p class="kicker">AP Networking Course</p>
+    <h1>S2A - Lab Down Mid-Class</h1>
+    <p class="subtitle">Scenario 2A · Network troubleshooting incident report</p>
+    <p class="meta">Updated Dec 8, 2026 · 5 min read</p>
+    <p class="course-note">This page is published from the <a href="https://github.com/parallax-labs-hq/apnet-course-repo">course repository</a>, which is the source of truth.</p>
+    <div class="prose"><blockquote>
+<p><strong>Your mission</strong></p>
+<p>Get a broken computer lab working again as fast as you can, then explain what went wrong. Your team hands the principal an <strong>incident report</strong> with the root causes, the evidence, how you fixed it and how to keep it from happening again.</p>
+</blockquote>
+<blockquote>
+<p><strong>The situation</strong></p>
+<p>You are the student technology support team at Cedar Hollow High School. Ten minutes into a computer science class, Mr. Delgado&#39;s lab fell apart. One screen went black. Several computers lost the network, and students lost the work they were saving.</p>
+<p>Mr. Delgado sent this message to the support inbox: &quot;Half the room can&#39;t get online and one station is just dark. I have the same class again after lunch. Can you get us running, and tell me what happened so I can explain it to the principal?&quot;</p>
+<p>What broke, how did you fix it, and what should the school change so it doesn&#39;t happen again?</p>
+</blockquote>
+<h2 id="at-a-glance">At a glance</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Organization</td>
+<td>Cedar Hollow High School, a made-up school</td>
+</tr>
+<tr>
+<td>Your role</td>
+<td>Student technology support team</td>
+</tr>
+<tr>
+<td>Time</td>
+<td>6 days</td>
+</tr>
+<tr>
+<td>Deliverable</td>
+<td>An incident report with an AI collaboration appendix</td>
+</tr>
+</tbody></table>
+<h2 id="what-you-have">What you have</h2>
+<ul>
+<li><strong>The lab.</strong> Your teacher sets up the &quot;computer lab&quot; from lab equipment: a router, an access point and several client stations. It has more than one hidden fault, and some faults may need more than one fix.</li>
+<li><strong>The user reports</strong> below.</li>
+<li><strong>Your course logs:</strong> the <a href="https://github.com/parallax-labs-hq/apnet-course-repo/blob/main/handouts/troubleshooting-log.md">troubleshooting log</a>, the <a href="https://github.com/parallax-labs-hq/apnet-course-repo/blob/main/handouts/ai-use-log.md">AI-use log</a> and the <a href="https://github.com/parallax-labs-hq/apnet-course-repo/blob/main/handouts/redaction-checklist.md">redaction checklist</a>.</li>
+</ul>
+<pre><code class="language-text">Station 3   &quot;My screen went black. The computer is still on, I think. The fan is running.&quot;
+Station 5   &quot;It says connected but nothing loads.&quot;
+Station 6   &quot;No internet. It was fine this morning.&quot;
+Teacher     &quot;The projector computer is fine.&quot;
+</code></pre>
+<h2 id="team-roles">Team roles</h2>
+<p>Set your team&#39;s shared goals first, then give each person a role. Rotate from the roles you had in Unit 1.</p>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Owns</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Incident lead</td>
+<td>The plan, the timeline and the team&#39;s shared goals</td>
+</tr>
+<tr>
+<td>Diagnostics</td>
+<td>Collecting and explaining the diagnostic data</td>
+</tr>
+<tr>
+<td>Documentation</td>
+<td>The report and the logs</td>
+</tr>
+<tr>
+<td>Verifier and AI-use reviewer</td>
+<td>Checking every fix and approving every AI prompt before it is sent</td>
+</tr>
+</tbody></table>
+<h2 id="constraints">Constraints</h2>
+<ul>
+<li><strong>Restore first, then explain.</strong> The class needs the lab back. Fix what stops people working before you write anything long.</li>
+<li><strong>Your report must include</strong> what users said stopped working and which devices were affected; your diagnostic data, explained (indicator lights, <code>ping</code> results, IP configurations); probable causes and the solutions you considered; proof that everything works again; and recommendations to prevent it.</li>
+<li><strong>The AI collaboration appendix.</strong> Your team uses AI to help organize notes and draft sections. The appendix shows how you used it, your redacted prompts, your redaction check, and what you kept, checked or rejected.</li>
+<li><strong>The final report keeps the real values.</strong> AI-assisted drafts use placeholders, and the team puts the real values back.</li>
+<li><strong>No AI? There is another path.</strong> If your team writes the report without AI, your teacher gives you a redacted-summary task to show the same skill.</li>
+</ul>
+<blockquote>
+<p><strong>Heads up</strong></p>
+<p>Work only on the lab equipment assigned to your team. Change one thing at a time and log it. Nothing unredacted goes to AI: no passwords, real-looking addresses, device names or configuration exports. Your AI-use reviewer approves every prompt before it is sent.</p>
+</blockquote>
+<h2 id="checkpoints">Checkpoints</h2>
+<table>
+<thead>
+<tr>
+<th>Day</th>
+<th>By the end of the day</th>
+<th>Show your teacher</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1 · Organize</td>
+<td>Your team has shared goals and roles, and you have gathered every user report.</td>
+<td>Goals, roles and the report list</td>
+</tr>
+<tr>
+<td>2–3 · Diagnose and fix</td>
+<td>Every fault has a theory and a fix, each logged.</td>
+<td>Troubleshooting logs</td>
+</tr>
+<tr>
+<td>4 · Verify</td>
+<td>You have proof that every station works again.</td>
+<td>Verification evidence</td>
+</tr>
+<tr>
+<td>5 · Draft</td>
+<td>The report is drafted, with AI help from redacted inputs only.</td>
+<td>Draft and AI-use log</td>
+</tr>
+<tr>
+<td>6 · Review and submit</td>
+<td>Every AI-drafted section has been checked against your evidence.</td>
+<td>Final report</td>
+</tr>
+</tbody></table>
+<h2 id="questions-to-investigate">Questions to investigate</h2>
+<ol>
+<li>Which reports describe the same problem, and which describe different ones?</li>
+<li>What do the working devices have in common, and what is different about the broken ones?</li>
+<li>Which fault would you fix first to get the most people working again?</li>
+<li>Is any symptom misleading? What looks like one problem but is really another?</li>
+<li>What did AI get right in your drafts, and what did your evidence prove wrong?</li>
+</ol>
+<h2 id="toolbox">Toolbox</h2>
+<p>Use what you need. You won&#39;t need all of these, and you may find others.</p>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>What it&#39;s for</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Indicator lights on the router, access point and stations</td>
+<td>Power, link and activity at a glance</td>
+</tr>
+<tr>
+<td><code>ping</code></td>
+<td>Whether one device can reach another</td>
+</tr>
+<tr>
+<td><code>ipconfig</code> or <code>ip addr</code></td>
+<td>A station&#39;s IP address, subnet mask and gateway</td>
+</tr>
+<tr>
+<td>Winbox, WebFig or SSH</td>
+<td>Looking at the router and access point settings</td>
+</tr>
+<tr>
+<td>Cable tester</td>
+<td>Whether a cable works</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p><strong>Tip</strong></p>
+<p>Fix the fault that stops the most people first, and log each change as you make it. Your log becomes most of your report.</p>
+</blockquote>
+<h2 id="turn-in">Turn in</h2>
+<ul>
+<li><input disabled="" type="checkbox"> Your incident report, with the AI collaboration appendix (or the redacted-summary task).</li>
+<li><input disabled="" type="checkbox"> Your team&#39;s troubleshooting logs.</li>
+<li><input disabled="" type="checkbox"> Your AI-use log and redaction checks.</li>
+<li><input disabled="" type="checkbox"> Your reflection, typed in the boxes below.</li>
+</ul>
+<h2 id="reflection">Reflection</h2>
+<ol>
+<li>Which fault was hardest to find, and what finally pointed you to it?</li>
+<li>Describe one thing you kept out of an AI prompt, and why it had to stay out.</li>
+<li>How did your role help the team, and what would you do differently next time?</li>
+</ol>
+<h2 id="how-youll-be-scored">How you&#39;ll be scored</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Beginning</th>
+<th>Developing</th>
+<th>Proficient</th>
+<th>Advanced</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Diagnosis and fix</td>
+<td>Faults not found</td>
+<td>Some faults fixed</td>
+<td>Every fault found, fixed and logged</td>
+<td>Every fault fixed, with the reason each fix worked</td>
+</tr>
+<tr>
+<td>Evidence and verification</td>
+<td>No data</td>
+<td>Data collected but not explained</td>
+<td>Data explained; every station proven working</td>
+<td>Also shows why a misleading symptom was not the cause</td>
+</tr>
+<tr>
+<td>Incident report</td>
+<td>Missing parts</td>
+<td>Most parts, unclear</td>
+<td>All parts, clear for the principal</td>
+<td>Clear, with recommendations tied to each cause</td>
+</tr>
+<tr>
+<td>AI and network data</td>
+<td>Shared passwords, keys or internal details with AI</td>
+<td>Avoided obvious secrets, but shared some internal details</td>
+<td>Used AI for team work with all secrets kept out; redaction check shown</td>
+<td>Wrote an AI-use guideline other teams could follow</td>
+</tr>
+<tr>
+<td>Teamwork</td>
+<td>No shared goals</td>
+<td>Goals or roles unclear</td>
+<td>Shared goals, clear roles, work finished</td>
+<td>Roles rotated well and the team helped each other meet deadlines</td>
+</tr>
+</tbody></table>
+<p>Credits: the school, its people and the user reports are made up for this course. The scenario follows the College Board&#39;s Unit 2 scenario, Computer Lab Disconnected. Part of the AI Education guide · <a href="https://parallax-labs.org/ai-edu/">parallax-labs.org/ai-edu</a></p>
+</div>
+  </article>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="/ai-edu/ap-networking-course/units/02-my-shared-connections/lesson-06-firewalls-and-segmentation/"><span>Previous</span>Lesson 2.6 · Applying Defense: Firewalls and Segmentation</a><a class="next" href="/ai-edu/ap-networking-course/units/02-my-shared-connections/projects/scenario-2a-incident-report/"><span>Next</span>Project · Scenario 2A: Network Troubleshooting Incident Report</a></nav>
+  <footer class="page-foot">
+    <a href="https://github.com/parallax-labs-hq/apnet-course-repo/blob/main/units/02-my-shared-connections/projects/s2a-incident-report-student.md">View or edit this page on GitHub</a>
+  </footer>
+</main>
+</body>
+</html>

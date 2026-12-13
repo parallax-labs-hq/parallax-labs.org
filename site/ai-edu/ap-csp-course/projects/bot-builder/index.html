@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project · Bot Builder (team build with a Kanban board) · AI Education</title>
+<meta name="description" content="An open-source, vertically aligned TK–12 curriculum guide for teaching artificial intelligence.">
+<meta property="og:title" content="Project · Bot Builder (team build with a Kanban board)">
+<meta property="og:description" content="An open-source, vertically aligned TK–12 curriculum guide for teaching artificial intelligence.">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#0f1020">
+<link rel="icon" href="/ai-edu/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/ai-edu/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/ai-edu/apple-touch-icon.png">
+<meta property="og:image" content="https://parallax-labs.org/ai-edu/logo-512.png">
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link rel="stylesheet" href="https://fonts.bunny.net/css?family=atkinson-hyperlegible:400,400i,700,700i|lexend:500,600,700&display=swap">
+<link rel="stylesheet" href="/ai-edu/styles.css">
+<script src="/ai-edu/app.js" defer></script>
+</head>
+<body class="page-ap-csp-course/projects/bot-builder">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="menu" type="button" aria-expanded="false" aria-controls="sidebar">
+    <span class="bars" aria-hidden="true"></span><span class="sr">Menu</span>
+  </button>
+  <a class="brand" href="/ai-edu/"><img src="/ai-edu/logo.svg" alt="" width="28" height="28">AI Education</a>
+</header>
+<aside id="sidebar" class="sidebar">
+  <a class="brand" href="/ai-edu/"><img src="/ai-edu/logo.svg" alt="" width="36" height="36"><span>AI Education</span><small>A TK–12 guide to teaching AI</small></a>
+  <nav aria-label="Guide"><details class="nav-section" open><summary><h2>Start here</h2></summary><ul><li><a href="/ai-edu/">Welcome</a></li><li><a href="/ai-edu/roadmap/">Roadmap</a></li></ul></details><details class="nav-section"><summary><h2>Phase 1 · CTE Pathway</h2></summary><ul><li><a href="/ai-edu/cte/">Pathway overview</a></li><li><a href="/ai-edu/cte-admin-brief/">Administrator brief</a></li><li><a href="/ai-edu/cte-graduate-profile/">Graduate profile</a></li><li><a href="/ai-edu/cte-ap-csp/">AP CSP targets</a></li><li><a href="/ai-edu/cte-ap-networking/">AP Networking targets</a></li><li><a href="/ai-edu/cte-ap-cybersecurity/">AP Cybersecurity targets</a></li><li><a href="/ai-edu/cte-scope-and-sequence/">Scope and sequence</a></li><li><a href="/ai-edu/cte-ai-tool-access/">AI tool access</a></li><li><a href="/ai-edu/cte-rationale/">Rationale</a></li></ul></details><details class="nav-section"><summary><h2>Phase 2 · High School</h2></summary><ul><li><a href="/ai-edu/admin-brief/">Administrator brief</a></li><li><a href="/ai-edu/family-guide/">Family guide</a></li><li><a href="/ai-edu/student-guide/">Student guide</a></li><li><a href="/ai-edu/graduate-profile/">General graduate profile</a></li><li><a href="/ai-edu/milestones/">Grade 9–12 milestones</a></li><li><a href="/ai-edu/rationale/">Rationale</a></li><li><a href="/ai-edu/rubrics-general/">Rubrics</a></li><li><a href="/ai-edu/integrated-math-1/">Integrated Math 1 targets</a></li><li><a href="/ai-edu/rubrics-integrated-math-1/">Integrated Math 1 rubrics</a></li></ul></details><details class="nav-section"><summary><h2>Phase 3 · Grades 8 to TK</h2></summary><ul><li><a href="/ai-edu/milestones-6-8/">Grade 6–8 milestones</a></li><li><a href="/ai-edu/rubrics-6-8/">Grade 6–8 rubrics</a></li></ul></details><details class="nav-section" open><summary><h2>AP CSP Course</h2></summary><ul><li><a href="/ai-edu/ap-csp-course/">Course overview</a></li><li><details class="nav-sub"><summary>Course guide</summary><ul><li><a href="/ai-edu/ap-csp-course/course-guide/ai-in-this-course/">AI in This Course</a></li><li><a href="/ai-edu/ap-csp-course/course-guide/cb-resources/">College Board Resources</a></li><li><a href="/ai-edu/ap-csp-course/course-guide/pacing/">Pacing — AP CSP, 2027–28</a></li><li><a href="/ai-edu/ap-csp-course/course-guide/standards-map/">Standards Map</a></li></ul></details></li><li><a href="/ai-edu/ap-csp-course/units/01-purposeful-apps/">Unit 1 · Creating Purposeful Apps and Programs</a></li><li><a href="/ai-edu/ap-csp-course/units/02-selection-and-iteration/">Unit 2 · Building Solutions Using Selection and Iteration</a></li><li><a href="/ai-edu/ap-csp-course/units/03-lists-and-procedures/">Unit 3 · Developing with Abstraction Using Lists and Procedures</a></li><li><a href="/ai-edu/ap-csp-course/units/04-internet-data-and-ai/">Unit 4 · Making Data-Driven Decisions Using the Internet and AI</a></li><li><a href="/ai-edu/ap-csp-course/units/05-computing-technologies/">Unit 5 · Exploring Computing Technologies (optional, after the AP Exam)</a></li><li><a href="/ai-edu/ap-csp-course/projects/ai-create-project/">AI Create Project</a></li><li><a href="/ai-edu/ap-csp-course/projects/bot-builder/" aria-current="page">Project · Bot Builder (team build with a Kanban board)</a></li></ul></details><details class="nav-section"><summary><h2>AP Networking Course</h2></summary><ul><li><a href="/ai-edu/ap-networking-course/">Course overview</a></li><li><details class="nav-sub"><summary>Course guide</summary><ul><li><a href="/ai-edu/ap-networking-course/course-guide/ai-in-this-course/">AI in This Course</a></li><li><a href="/ai-edu/ap-networking-course/course-guide/cb-resources/">College Board Resources</a></li><li><a href="/ai-edu/ap-networking-course/course-guide/lab-safety-and-setup/">Lab Safety and Setup</a></li><li><a href="/ai-edu/ap-networking-course/course-guide/pacing/">Pacing — AP Networking, 2027–28</a></li><li><a href="/ai-edu/ap-networking-course/course-guide/skip-check/">Skip Check: NET-1 to NET-5</a></li><li><a href="/ai-edu/ap-networking-course/course-guide/standards-map/">Standards Map</a></li></ul></details></li><li><a href="/ai-edu/ap-networking-course/units/01-my-connections/">Unit 1 · Managing My Connections</a></li><li><a href="/ai-edu/ap-networking-course/units/02-my-shared-connections/">Unit 2 · Managing My Shared Connections</a></li><li><a href="/ai-edu/ap-networking-course/units/03-many-connections/">Unit 3 · Managing Many Connections</a></li><li><a href="/ai-edu/ap-networking-course/units/04-global-connections/">Unit 4 · Managing Our Global Connections</a></li></ul></details><details class="nav-section"><summary><h2>AP Cybersecurity Course</h2></summary><ul><li><a href="/ai-edu/ap-cybersecurity-course/">Course overview</a></li><li><details class="nav-sub"><summary>Course guide</summary><ul><li><a href="/ai-edu/ap-cybersecurity-course/course-guide/ai-in-this-course/">AI in This Course</a></li><li><a href="/ai-edu/ap-cybersecurity-course/course-guide/attack-lab-safety/">Attack-Lab Safety</a></li><li><a href="/ai-edu/ap-cybersecurity-course/course-guide/cb-resources/">College Board Resources</a></li><li><a href="/ai-edu/ap-cybersecurity-course/course-guide/lab-company/">The Lab Companies: Snapgram and WorstBuy</a></li><li><a href="/ai-edu/ap-cybersecurity-course/course-guide/lab-platform/">Lab Platform: The Isolated Cyber Lab</a></li><li><a href="/ai-edu/ap-cybersecurity-course/course-guide/pacing/">Pacing — AP Cybersecurity, 2027–28</a></li><li><a href="/ai-edu/ap-cybersecurity-course/course-guide/standards-map/">Standards Map</a></li></ul></details></li><li><a href="/ai-edu/ap-cybersecurity-course/units/01-introduction-to-security/">Unit 1 · Introduction to Security</a></li><li><a href="/ai-edu/ap-cybersecurity-course/units/02-securing-spaces/">Unit 2 · Securing Spaces</a></li><li><a href="/ai-edu/ap-cybersecurity-course/units/03-securing-networks/">Unit 3 · Securing Networks</a></li><li><a href="/ai-edu/ap-cybersecurity-course/units/04-securing-devices/">Unit 4 · Securing Devices</a></li><li><a href="/ai-edu/ap-cybersecurity-course/units/05-securing-applications-and-data/">Unit 5 · Securing Applications and Data</a></li><li><a href="/ai-edu/ap-cybersecurity-course/units/06-after-the-exam/">Unit 6 · After the Exam</a></li></ul></details><details class="nav-section"><summary><h2>Integrated Math 1 Course</h2></summary><ul><li><a href="/ai-edu/integrated-math-1-course/">Course overview</a></li><li><details class="nav-sub"><summary>Course guide</summary><ul><li><a href="/ai-edu/integrated-math-1-course/course-guide/ai-in-this-course/">AI in This Course</a></li><li><a href="/ai-edu/integrated-math-1-course/course-guide/assessment/">Assessment</a></li><li><a href="/ai-edu/integrated-math-1-course/course-guide/pacing/">Pacing — Integrated Math 1</a></li><li><a href="/ai-edu/integrated-math-1-course/course-guide/standards-map/">Standards Map</a></li></ul></details></li><li><a href="/ai-edu/integrated-math-1-course/units/01-relationships-between-quantities/">Unit 1 · Relationships Between Quantities</a></li><li><a href="/ai-edu/integrated-math-1-course/units/02-linear-and-exponential-relationships/">Unit 2 · Linear and Exponential Relationships</a></li><li><a href="/ai-edu/integrated-math-1-course/units/03-reasoning-with-equations/">Unit 3 · Reasoning with Equations</a></li><li><a href="/ai-edu/integrated-math-1-course/units/04-descriptive-statistics/">Unit 4 · Descriptive Statistics</a></li><li><a href="/ai-edu/integrated-math-1-course/units/05-congruence-proof-constructions/">Unit 5 · Congruence, Proof and Constructions</a></li><li><a href="/ai-edu/integrated-math-1-course/units/06-coordinates-algebra-and-geometry/">Unit 6 · Connecting Algebra and Geometry Through Coordinates</a></li></ul></details><details class="nav-section"><summary><h2>Resources</h2></summary><ul><li><a href="/ai-edu/glossary/">Glossary</a></li><li><a href="/ai-edu/ai-tools/">AI tools by purpose</a></li><li><a href="/ai-edu/sources/">Source library</a></li><li><a href="/ai-edu/rubrics-ap-csp/">Rubrics: AP CSP</a></li><li><a href="/ai-edu/rubrics-ap-networking/">Rubrics: AP Networking</a></li><li><a href="/ai-edu/rubrics-ap-cybersecurity/">Rubrics: AP Cybersecurity</a></li></ul></details><details class="nav-section"><summary><h2>About the project</h2></summary><ul><li><a href="/ai-edu/spec/">Project spec</a></li></ul></details></nav>
+  <p class="side-foot"><a href="/">Parallax Labs</a> · <a href="https://github.com/parallax-labs-hq/ai-edu">Source on GitHub</a> · MIT License</p>
+</aside>
+<div class="scrim" hidden></div>
+<main id="main">
+  <article>
+    <p class="kicker">AP CSP Course</p>
+    <h1>Project · Bot Builder (team build with a Kanban board)</h1>
+    
+    <p class="meta">11 min read</p>
+    <p class="course-note">This page is published from the <a href="https://github.com/parallax-labs-hq/apcsp-course-repo">course repository</a>, which is the source of truth.</p>
+    <div class="prose"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Unit</strong></td>
+<td>Any time after Unit 3 (lists and procedures). Also works in Exploring Computer Science once students can write functions.</td>
+</tr>
+<tr>
+<td><strong>Duration</strong></td>
+<td>3 class periods</td>
+</tr>
+<tr>
+<td><strong>CB topics / practices</strong></td>
+<td>1.2 Benefits of Collaboration; 3.1 Lists; 3.2 Procedures; 3.3 Using Existing Code and Libraries</td>
+</tr>
+<tr>
+<td><strong>AI targets</strong></td>
+<td>None scored. Discussion link to <a href="https://parallax-labs.org/ai-edu/cte-ap-csp/#csp-1--how-ai-models-are-built-cb">CSP-1</a>: a random generator follows rules and chance; it doesn&#39;t learn.</td>
+</tr>
+<tr>
+<td><strong>AI type</strong></td>
+<td>None</td>
+</tr>
+<tr>
+<td><strong>No-AI alternative</strong></td>
+<td>Not needed</td>
+</tr>
+</tbody></table>
+<p><strong>Student guide:</strong> <a href="https://github.com/parallax-labs-hq/apcsp-course-repo/blob/main/projects/bot-builder/student-guide.pdf">Bot Builder student guide (PDF)</a>, with fillable reflection boxes; the same guide as a <a href="/ai-edu/ap-csp-course/projects/bot-builder/student-guide/">web page</a>. Give it to each team. It states the mission, the parts, the rules, the checkpoints and the scoring, and leaves the plan to the team. The rest of this page is the teacher guide: a full walkthrough with hints you can give teams when they are stuck. To change the student guide, edit <code>student-guide.md</code> and regenerate the PDF with the AI Education guide&#39;s <code>resources/brand/documents/tools/md2pdf.py</code>.</p>
+<h2 id="the-task-student-facing">The task (student-facing)</h2>
+<p>Your team will build a <strong>Bot Builder</strong>: a Python app that makes a random robot from 24 parts. Each bot gets one <strong>head</strong>, one <strong>body</strong> and one <strong>base</strong>, stacked into one picture, plus a list of its parts (its &quot;traits&quot;). With 8 of each, there are 8 × 8 × 8 = <strong>512 different bots</strong>.</p>
+<p>The real goal is learning to build one program <strong>as a team</strong>. You will:</p>
+<ol>
+<li><strong>Break the app into tasks</strong> (decomposition).</li>
+<li><strong>Put every task on a Kanban board</strong> and give each one an owner.</li>
+<li><strong>Build your part</strong> on your own and test it.</li>
+<li><strong>Put the parts together</strong> and show your bot collection.</li>
+</ol>
+<p><strong>Turn in:</strong> your team&#39;s code, a screenshot of your Kanban board at the end of each period, and 3 bots your app made.</p>
+<h2 id="the-parts">The parts</h2>
+<p>All 24 parts are see-through PNG pictures at the same scale, stored in this repository. <strong>Your app loads them from their web addresses.</strong> Don&#39;t download and rename them, so every team uses the same files.</p>
+<p>Every address follows one pattern:</p>
+<pre><code>https://raw.githubusercontent.com/parallax-labs-hq/apcsp-course-repo/main/projects/bot-builder/parts/FOLDER/NAME.png
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>FOLDER</th>
+<th>NAME</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Heads</td>
+<td><code>heads</code></td>
+<td><code>head-1</code> to <code>head-8</code></td>
+</tr>
+<tr>
+<td>Bodies</td>
+<td><code>bodies</code></td>
+<td><code>body-1</code> to <code>body-8</code></td>
+</tr>
+<tr>
+<td>Bases</td>
+<td><code>bases</code></td>
+<td><code>base-1</code> to <code>base-8</code></td>
+</tr>
+</tbody></table>
+<p>For example, head 3 is <code>https://raw.githubusercontent.com/parallax-labs-hq/apcsp-course-repo/main/projects/bot-builder/parts/heads/head-3.png</code>.</p>
+<p>Click any part below to open it. The short names under each picture are trait names your app can use.</p>
+<p><strong>Heads</strong></p>
+<table>
+<thead>
+<tr>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://github.com/parallax-labs-hq/apcsp-course-repo/blob/main/projects/bot-builder/parts/heads/head-1.png"><img src="https://raw.githubusercontent.com/parallax-labs-hq/apcsp-course-repo/main/projects/bot-builder/parts/heads/head-1.png" width="80" alt="head-1, Glare"></a></td>
+<td><a href="https://github.com/parallax-labs-hq/apcsp-course-repo/blob/main/projects/bot-builder/parts/heads/head-2.png"><img src="https://raw.githubusercontent.com/parallax-labs-hq/apcsp-course-repo/main/projects/bot-builder/parts/heads/head-2.png" width="80" alt="head-2, Grin"></a></td>
+<td><a href="https://github.com/parallax-labs-hq/apcsp-course-repo/blob/main/projects/bot-builder/parts/heads/head-3.png"><img src="https://raw.githubusercontent.com/parallax-labs-hq/apcsp-course-repo/main/projects/bot-builder/parts/heads/head-3.png" width="80" alt="head-3, Scowl"></a></td>
+<td><a href="https://github.com/parallax-labs-hq/apcsp-course-repo/blob/main/projects/bot-builder/parts/heads/head-4.png"><img src="https://raw.githubusercontent.com/parallax-labs-hq/apcsp-course-repo/main/projects/bot-builder/parts/heads/head-4.png" width="80" alt="head-4, Worried"></a></td>
+<td><a href="https://github.com/parallax-labs-hq/apcsp-course-repo/blob/main/projects/bot-builder/parts/heads/head-5.png"><img src="https://raw.githubusercontent.com/parallax-labs-hq/apcsp-course-repo/main/projects/bot-builder/parts/heads/head-5.png" width="80" alt="head-5, Wink"></a></td>
+<td><a href="https://github.com/parallax-labs-hq/apcsp-course-repo/blob/main/projects/bot-builder/parts/heads/head-6.png"><img src="https://raw.githubusercontent.com/parallax-labs-hq/apcsp-course-repo/main/projects/bot-builder/parts/heads/head-6.png" width="80" alt="head-6, Flat"></a></td>
+<td><a href="https://github.com/parallax-labs-hq/apcsp-course-repo/blob/main/projects/bot-builder/parts/heads/head-7.png"><img src="https://raw.githubusercontent.com/parallax-labs-hq/apcsp-course-repo/main/projects/bot-builder/parts/heads/head-7.png" width="80" alt="head-7, Crashed"></a></td>
+<td><a href="https://github.com/parallax-labs-hq/apcsp-course-repo/blob/main/projects/bot-builder/parts/heads/head-8.png"><img src="https://raw.githubusercontent.com/parallax-labs-hq/apcsp-course-repo/main/projects/bot-builder/parts/heads/head-8.png" width="80" alt="head-8, Heart eyes"></a></td>
+</tr>
+<tr>
+<td><code>head-1</code><br>Glare</td>
+<td><code>head-2</code><br>Grin</td>
+<td><code>head-3</code><br>Scowl</td>
+<td><code>head-4</code><br>Worried</td>
+<td><code>head-5</code><br>Wink</td>
+<td><code>head-6</code><br>Flat</td>
+<td><code>head-7</code><br>Crashed</td>
+<td><code>head-8</code><br>Heart eyes</td>
+</tr>
+</tbody></table>
+<p><strong>Bodies</strong></p>
+<table>
+<thead>
+<tr>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://github.com/parallax-labs-hq/apcsp-course-repo/blob/main/projects/bot-builder/parts/bodies/body-1.png"><img src="https://raw.githubusercontent.com/parallax-labs-hq/apcsp-course-repo/main/projects/bot-builder/parts/bodies/body-1.png" width="80" alt="body-1, Sentry"></a></td>
+<td><a href="https://github.com/parallax-labs-hq/apcsp-course-repo/blob/main/projects/bot-builder/parts/bodies/body-2.png"><img src="https://raw.githubusercontent.com/parallax-labs-hq/apcsp-course-repo/main/projects/bot-builder/parts/bodies/body-2.png" width="80" alt="body-2, Crate"></a></td>
+<td><a href="https://github.com/parallax-labs-hq/apcsp-course-repo/blob/main/projects/bot-builder/parts/bodies/body-3.png"><img src="https://raw.githubusercontent.com/parallax-labs-hq/apcsp-course-repo/main/projects/bot-builder/parts/bodies/body-3.png" width="80" alt="body-3, Armor"></a></td>
+<td><a href="https://github.com/parallax-labs-hq/apcsp-course-repo/blob/main/projects/bot-builder/parts/bodies/body-4.png"><img src="https://raw.githubusercontent.com/parallax-labs-hq/apcsp-course-repo/main/projects/bot-builder/parts/bodies/body-4.png" width="80" alt="body-4, Orb"></a></td>
+<td><a href="https://github.com/parallax-labs-hq/apcsp-course-repo/blob/main/projects/bot-builder/parts/bodies/body-5.png"><img src="https://raw.githubusercontent.com/parallax-labs-hq/apcsp-course-repo/main/projects/bot-builder/parts/bodies/body-5.png" width="80" alt="body-5, Striker"></a></td>
+<td><a href="https://github.com/parallax-labs-hq/apcsp-course-repo/blob/main/projects/bot-builder/parts/bodies/body-6.png"><img src="https://raw.githubusercontent.com/parallax-labs-hq/apcsp-course-repo/main/projects/bot-builder/parts/bodies/body-6.png" width="80" alt="body-6, Pod"></a></td>
+<td><a href="https://github.com/parallax-labs-hq/apcsp-course-repo/blob/main/projects/bot-builder/parts/bodies/body-7.png"><img src="https://raw.githubusercontent.com/parallax-labs-hq/apcsp-course-repo/main/projects/bot-builder/parts/bodies/body-7.png" width="80" alt="body-7, Hauler"></a></td>
+<td><a href="https://github.com/parallax-labs-hq/apcsp-course-repo/blob/main/projects/bot-builder/parts/bodies/body-8.png"><img src="https://raw.githubusercontent.com/parallax-labs-hq/apcsp-course-repo/main/projects/bot-builder/parts/bodies/body-8.png" width="80" alt="body-8, Rig"></a></td>
+</tr>
+<tr>
+<td><code>body-1</code><br>Sentry</td>
+<td><code>body-2</code><br>Crate</td>
+<td><code>body-3</code><br>Armor</td>
+<td><code>body-4</code><br>Orb</td>
+<td><code>body-5</code><br>Striker</td>
+<td><code>body-6</code><br>Pod</td>
+<td><code>body-7</code><br>Hauler</td>
+<td><code>body-8</code><br>Rig</td>
+</tr>
+</tbody></table>
+<p><strong>Bases</strong></p>
+<table>
+<thead>
+<tr>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://github.com/parallax-labs-hq/apcsp-course-repo/blob/main/projects/bot-builder/parts/bases/base-1.png"><img src="https://raw.githubusercontent.com/parallax-labs-hq/apcsp-course-repo/main/projects/bot-builder/parts/bases/base-1.png" width="80" alt="base-1, Thruster cup"></a></td>
+<td><a href="https://github.com/parallax-labs-hq/apcsp-course-repo/blob/main/projects/bot-builder/parts/bases/base-2.png"><img src="https://raw.githubusercontent.com/parallax-labs-hq/apcsp-course-repo/main/projects/bot-builder/parts/bases/base-2.png" width="80" alt="base-2, Twin rockets"></a></td>
+<td><a href="https://github.com/parallax-labs-hq/apcsp-course-repo/blob/main/projects/bot-builder/parts/bases/base-3.png"><img src="https://raw.githubusercontent.com/parallax-labs-hq/apcsp-course-repo/main/projects/bot-builder/parts/bases/base-3.png" width="80" alt="base-3, Hover ring"></a></td>
+<td><a href="https://github.com/parallax-labs-hq/apcsp-course-repo/blob/main/projects/bot-builder/parts/bases/base-4.png"><img src="https://raw.githubusercontent.com/parallax-labs-hq/apcsp-course-repo/main/projects/bot-builder/parts/bases/base-4.png" width="80" alt="base-4, Quad drone"></a></td>
+<td><a href="https://github.com/parallax-labs-hq/apcsp-course-repo/blob/main/projects/bot-builder/parts/bases/base-5.png"><img src="https://raw.githubusercontent.com/parallax-labs-hq/apcsp-course-repo/main/projects/bot-builder/parts/bases/base-5.png" width="80" alt="base-5, Jet engine"></a></td>
+<td><a href="https://github.com/parallax-labs-hq/apcsp-course-repo/blob/main/projects/bot-builder/parts/bases/base-6.png"><img src="https://raw.githubusercontent.com/parallax-labs-hq/apcsp-course-repo/main/projects/bot-builder/parts/bases/base-6.png" width="80" alt="base-6, Glider"></a></td>
+<td><a href="https://github.com/parallax-labs-hq/apcsp-course-repo/blob/main/projects/bot-builder/parts/bases/base-7.png"><img src="https://raw.githubusercontent.com/parallax-labs-hq/apcsp-course-repo/main/projects/bot-builder/parts/bases/base-7.png" width="80" alt="base-7, Hex pad"></a></td>
+<td><a href="https://github.com/parallax-labs-hq/apcsp-course-repo/blob/main/projects/bot-builder/parts/bases/base-8.png"><img src="https://raw.githubusercontent.com/parallax-labs-hq/apcsp-course-repo/main/projects/bot-builder/parts/bases/base-8.png" width="80" alt="base-8, Sphere jet"></a></td>
+</tr>
+<tr>
+<td><code>base-1</code><br>Thruster cup</td>
+<td><code>base-2</code><br>Twin rockets</td>
+<td><code>base-3</code><br>Hover ring</td>
+<td><code>base-4</code><br>Quad drone</td>
+<td><code>base-5</code><br>Jet engine</td>
+<td><code>base-6</code><br>Glider</td>
+<td><code>base-7</code><br>Hex pad</td>
+<td><code>base-8</code><br>Sphere jet</td>
+</tr>
+</tbody></table>
+<p><strong>Credit:</strong> the parts were made by the course teacher with an image generator and cleaned up for this project. They are shared with the course under the MIT License.</p>
+<h2 id="milestones">Milestones</h2>
+<table>
+<thead>
+<tr>
+<th>Period</th>
+<th>Milestone</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1 · Plan</td>
+<td>Tasks broken down, contract written, board set up, every card has one owner</td>
+<td>Teacher signs off on your contract and board</td>
+</tr>
+<tr>
+<td>2 · Build</td>
+<td>Every member&#39;s part works on its own</td>
+<td>Each card is in <strong>Review</strong> or <strong>Done</strong>, tested by a teammate</td>
+</tr>
+<tr>
+<td>3 · Put it together</td>
+<td>The whole app makes unique bots</td>
+<td>Your team shows 3 bots and their traits</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="period-1--break-it-down-and-plan">Period 1 · Break it down and plan</h2>
+<h3 id="1-understand-the-app-10-min">1. Understand the app (10 min)</h3>
+<p>As a team, say what the app does in one sentence. Then answer:</p>
+<ul>
+<li>What are the <strong>inputs</strong>? (The 24 part addresses. Nothing is typed by the user.)</li>
+<li>What does the app <strong>do</strong> with them? (Pick one of each kind, load the pictures, stack them.)</li>
+<li>What are the <strong>outputs</strong>? (One bot picture and its list of traits.)</li>
+</ul>
+<h3 id="2-decompose-break-the-app-into-tasks-10-min">2. Decompose: break the app into tasks (10 min)</h3>
+<p>Big programs are built from small parts that each do one job. Here is a suggested split for a team of 4. Your team may change it, but every task needs <strong>one owner</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Owns</th>
+<th>Does one job</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>1 · Parts List</strong></td>
+<td><code>part_urls(kind)</code></td>
+<td>Builds the list of 8 web addresses for <code>&quot;head&quot;</code>, <code>&quot;body&quot;</code> or <code>&quot;base&quot;</code> (use a loop, not 8 typed lines)</td>
+</tr>
+<tr>
+<td><strong>2 · Picker</strong></td>
+<td><code>pick_traits()</code></td>
+<td>Picks one random part of each kind and returns them together</td>
+</tr>
+<tr>
+<td><strong>3 · Builder</strong></td>
+<td><code>build_bot(traits)</code></td>
+<td>Loads the 3 pictures from their addresses and stacks them into one bot picture</td>
+</tr>
+<tr>
+<td><strong>4 · Show and Record</strong></td>
+<td><code>save_bot(number, traits, picture)</code></td>
+<td>Saves the picture as <code>bot-1.png</code>, <code>bot-2.png</code>… and prints the bot&#39;s name and traits</td>
+</tr>
+</tbody></table>
+<ul>
+<li><strong>Team of 3:</strong> Parts List and Picker are one person.</li>
+<li><strong>Team of 5:</strong> add <strong>Collection</strong>: the loop that makes 10 bots and skips any combination the team already made.</li>
+</ul>
+<h3 id="3-write-the-contract-10-min">3. Write the contract (10 min)</h3>
+<p>A <strong>contract</strong> is what each function takes in and gives back. Once the team agrees on it, everyone can build at the same time, because nobody has to wait to see a teammate&#39;s code. Copy this into a comment at the top of your team&#39;s main file and change it if your team decides differently:</p>
+<pre><code class="language-python"># CONTRACT (team agreed, period 1)
+# part_urls(kind)        kind is &quot;head&quot;, &quot;body&quot; or &quot;base&quot;  -&gt; list of 8 address strings
+# pick_traits()          no input -&gt; {&quot;head&quot;: &quot;head-3&quot;, &quot;body&quot;: &quot;body-6&quot;, &quot;base&quot;: &quot;base-2&quot;}
+# build_bot(traits)      a traits dictionary -&gt; one picture with all 3 parts stacked
+# save_bot(n, traits, picture)  saves bot-n.png and prints &quot;Proto #n&quot; and its traits
+</code></pre>
+<h3 id="4-set-up-the-kanban-board-15-min">4. Set up the Kanban board (15 min)</h3>
+<p>Use your class&#39;s Kanban board app (or a poster with sticky notes). Make five columns:</p>
+<table>
+<thead>
+<tr>
+<th>Backlog</th>
+<th>To Do</th>
+<th>Doing</th>
+<th>Review</th>
+<th>Done</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Every task, not started</td>
+<td>Chosen for today</td>
+<td>Being worked on now</td>
+<td>Built and waiting for a teammate to test</td>
+<td>Tested and working</td>
+</tr>
+</tbody></table>
+<p><strong>Rules for the board</strong></p>
+<ul>
+<li><strong>One card, one owner.</strong> Put the owner&#39;s name on every card.</li>
+<li><strong>One card in Doing per person.</strong> Finish or move a card before you start another one (this is the &quot;work in progress limit&quot;).</li>
+<li><strong>Done means tested by someone else.</strong> A teammate runs your part and moves the card to Done.</li>
+<li><strong>Bugs become cards.</strong> When something breaks, write a new card for it.</li>
+</ul>
+<p><strong>Starter cards</strong> (make one card for each, then add your own):</p>
+<ul>
+<li>Parts List: write <code>part_urls(kind)</code></li>
+<li>Picker: write <code>pick_traits()</code></li>
+<li>Builder: load one picture from an address</li>
+<li>Builder: stack three pictures with <code>build_bot(traits)</code></li>
+<li>Show and Record: write <code>save_bot(number, traits, picture)</code></li>
+<li>Team: write the main program that connects everything (period 3)</li>
+<li>Team: make 3 bots and pick your favorite (period 3)</li>
+</ul>
+<p><strong>Before you leave:</strong> every card has an owner, and you&#39;ve taken a screenshot of the board.</p>
+<hr>
+<h2 id="period-2--build-your-part">Period 2 · Build your part</h2>
+<h3 id="stand-up-5-min">Stand-up (5 min)</h3>
+<p>Each person answers three questions in under a minute:</p>
+<ol>
+<li>What did I finish?</li>
+<li>What will I do today?</li>
+<li>Is anything blocking me?</li>
+</ol>
+<p>Move your card to <strong>Doing</strong>.</p>
+<h3 id="build-and-test-on-your-own-35-min">Build and test on your own (35 min)</h3>
+<p>You don&#39;t need your teammates&#39; code to test yours. <strong>Use fake input</strong> that matches the contract:</p>
+<ul>
+<li><strong>Builder:</strong> test with a traits dictionary you type yourself: <code>build_bot({&quot;head&quot;: &quot;head-2&quot;, &quot;body&quot;: &quot;body-4&quot;, &quot;base&quot;: &quot;base-3&quot;})</code></li>
+<li><strong>Show and Record:</strong> test with any picture, like <code>Image.new(&quot;RGBA&quot;, (100, 100))</code>, and made-up traits.</li>
+<li><strong>Picker:</strong> run <code>pick_traits()</code> 10 times and print the results. Do you ever get a name that doesn&#39;t exist?</li>
+<li><strong>Parts List:</strong> print your list and open one address in a browser. Does a part appear?</li>
+</ul>
+<h3 id="hints-for-each-role">Hints for each role</h3>
+<p><strong>Parts List.</strong> Build each address from the pattern above with an f-string inside a loop:</p>
+<pre><code class="language-python">f&quot;{BASE_URL}/{folder}/{kind}-{i}.png&quot;   # i goes from 1 to 8
+</code></pre>
+<p><code>&quot;body&quot;</code> lives in the folder <code>&quot;bodies&quot;</code>, so a small dictionary helps: <code>{&quot;head&quot;: &quot;heads&quot;, &quot;body&quot;: &quot;bodies&quot;, &quot;base&quot;: &quot;bases&quot;}</code>.</p>
+<p><strong>Picker.</strong> <code>random.choice(a_list)</code> picks one item from a list. Return a dictionary with the keys <code>&quot;head&quot;</code>, <code>&quot;body&quot;</code> and <code>&quot;base&quot;</code>.</p>
+<p><strong>Builder.</strong> This loads one picture from a web address (Pillow library):</p>
+<pre><code class="language-python">from io import BytesIO
+from urllib.request import urlopen
+from PIL import Image
+
+def load_picture(url):
+    with urlopen(url) as response:
+        return Image.open(BytesIO(response.read())).convert(&quot;RGBA&quot;)
+</code></pre>
+<p>Then stack the parts on a see-through canvas, <strong>bottom to top: base, body, head</strong>. These numbers work for every combination:</p>
+<ul>
+<li>Canvas: <code>Image.new(&quot;RGBA&quot;, (600, 1200))</code></li>
+<li>Center each part: <code>x = (600 - part.width) // 2</code></li>
+<li>Base: its bottom touches the canvas bottom: <code>y = 1200 - base.height</code></li>
+<li>Body: sits on the base, overlapping it by 40 pixels: <code>y = base_y + 40 - body.height</code></li>
+<li>Head: sits on the body the same way, and looks best moved 40 pixels right (<code>x + 40</code>)</li>
+<li>Paste with <code>canvas.alpha_composite(part, (x, y))</code> so the see-through parts stay see-through.</li>
+</ul>
+<p><strong>Show and Record.</strong> Name each bot <code>&quot;Proto #1&quot;</code>, <code>&quot;Proto #2&quot;</code>… Save with <code>picture.save(f&quot;bot-{number}.png&quot;)</code>. Print the name and the traits on one line, using the trait names from the parts table if you like.</p>
+<h3 id="review-10-min">Review (10 min)</h3>
+<p>When your part works, move your card to <strong>Review</strong>. A teammate runs your part with their own fake input. If it works, they move it to <strong>Done</strong>. If not, they write what happened on the card and move it back to <strong>Doing</strong>.</p>
+<p><strong>Before you leave:</strong> take a screenshot of the board.</p>
+<hr>
+<h2 id="period-3--put-it-together">Period 3 · Put it together</h2>
+<h3 id="stand-up-5-min-1">Stand-up (5 min)</h3>
+<p>Same three questions. Is any card still in Doing or Review? Who can help finish it?</p>
+<h3 id="integrate-25-min">Integrate (25 min)</h3>
+<p>Put everyone&#39;s functions in one program (or import them from each other&#39;s files). The main program is short, because the hard work is in the parts:</p>
+<pre><code class="language-python">traits = pick_traits()
+picture = build_bot(traits)
+save_bot(1, traits, picture)
+</code></pre>
+<p>Run it. When something breaks, <strong>don&#39;t guess. Find which part broke.</strong> Does <code>pick_traits()</code> give names that match the contract? Do the addresses open in a browser? Write a bug card, give it an owner, fix it, and move it across the board.</p>
+<p><strong>Then make a collection:</strong> a loop that makes 10 bots, with no repeats. A set of <code>(head, body, base)</code> tuples can remember which combinations you already made.</p>
+<h3 id="show-and-reflect-20-min">Show and reflect (20 min)</h3>
+<ol>
+<li><strong>Show</strong> your 3 favorite bots and their traits to another team.</li>
+<li><strong>Board screenshot:</strong> take the final one.</li>
+<li><strong>Reflect</strong> (each person writes 2–3 sentences):<ul>
+<li>Which card did you own, and how did the contract help you build it without waiting?</li>
+<li>Where did the team get stuck, and how did the board show it?</li>
+<li><strong>Is this app AI?</strong> Explain your answer. (Hint: does it learn from examples, or does it follow rules and chance?)</li>
+</ul>
+</li>
+</ol>
+<h2 id="requirements">Requirements</h2>
+<ul>
+<li>The app picks one of each kind at random and makes one picture with the parts stacked base, body, head.</li>
+<li>It loads parts from their repository addresses.</li>
+<li>Each team member owns at least one function, with their name in a comment above it.</li>
+<li>Code has comments that explain each function. If anyone used AI help, it&#39;s credited in a comment, as in every lesson.</li>
+<li>Three Kanban board screenshots (end of each period) and each person&#39;s reflection.</li>
+</ul>
+<h2 id="scoring">Scoring</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>4</th>
+<th>3</th>
+<th>2</th>
+<th>1</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Decomposition and contract</strong></td>
+<td>Clear tasks with one owner each; contract matches the code</td>
+<td>Clear tasks; contract mostly matches</td>
+<td>Tasks unclear or shared without owners</td>
+<td>No plan</td>
+</tr>
+<tr>
+<td><strong>Kanban board</strong></td>
+<td>Cards move every period; bugs added as cards; WIP limit kept</td>
+<td>Cards move most periods</td>
+<td>Board set up but rarely updated</td>
+<td>No board</td>
+</tr>
+<tr>
+<td><strong>My part</strong></td>
+<td>Works, tested by a teammate, commented</td>
+<td>Works and commented</td>
+<td>Works with help</td>
+<td>Not finished</td>
+</tr>
+<tr>
+<td><strong>Integration</strong></td>
+<td>Makes 10 unique bots</td>
+<td>Makes bots; repeats possible</td>
+<td>Makes one bot</td>
+<td>Parts don&#39;t connect</td>
+</tr>
+<tr>
+<td><strong>Reflection</strong></td>
+<td>Specific examples from the board and the build</td>
+<td>Some examples</td>
+<td>General statements</td>
+<td>Missing</td>
+</tr>
+</tbody></table>
+<h2 id="supports-and-extensions">Supports and extensions</h2>
+<ul>
+<li><strong>Supports:</strong> pair a newer coder with a teammate as navigator. Give the Builder the canvas numbers above on a card. A team can start with 2 kinds (body and base) and add heads once that works.</li>
+<li><strong>Rarity:</strong> give each part a weight so some are rare (<code>random.choices(names, weights=...)</code>). Make 1,000 bots without saving them and count: do the rare parts show up as often as the weights say? Why not exactly?</li>
+<li><strong>Gallery:</strong> save all 10 bots into one picture, side by side.</li>
+<li><strong>Variety:</strong> your team picks one more part kind it would add, and explains how it changes the contract and the number of possible bots.</li>
+</ul>
+<h2 id="teacher-notes">Teacher notes</h2>
+<ul>
+<li><strong>Setup:</strong> students need Python 3 with the Pillow library (<code>pip install pillow</code>) and internet access to <code>raw.githubusercontent.com</code>. Test the class editor first. If it can&#39;t load pictures from web addresses, download the <code>parts</code> folder once and change the address pattern to the folder path.</li>
+<li><strong>Kanban board:</strong> use a district-approved board app with school accounts, or a poster and sticky notes. Students don&#39;t create personal accounts.</li>
+<li><strong>What to watch:</strong> the contract is the key idea. Teams that skip it end up waiting on each other in period 2. Point stuck students back to fake input.</li>
+<li><strong>About the parts:</strong> all 24 were made for the course, so students don&#39;t use an image generator (they require users to be 13 or older), and none is used in class.</li>
+<li><strong>Faces:</strong> these bots are Proto, the high school robot from the guide&#39;s learning-robot family, so their screens show faces. The younger robots (Blip, Ping, Jank) show icons only.</li>
+</ul>
+</div>
+  </article>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="/ai-edu/ap-csp-course/projects/ai-create-project/test-log/"><span>Previous</span>AI Create Project: Test Log</a><a class="next" href="/ai-edu/ap-csp-course/projects/bot-builder/student-guide/"><span>Next</span>Bot Builder</a></nav>
+  <footer class="page-foot">
+    <a href="https://github.com/parallax-labs-hq/apcsp-course-repo/blob/main/projects/bot-builder/README.md">View or edit this page on GitHub</a>
+  </footer>
+</main>
+</body>
+</html>

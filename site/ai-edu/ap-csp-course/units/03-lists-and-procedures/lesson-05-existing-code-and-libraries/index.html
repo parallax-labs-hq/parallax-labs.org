@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 3.5 · Using Existing Code and Libraries · AI Education</title>
+<meta name="description" content="An open-source, vertically aligned TK–12 curriculum guide for teaching artificial intelligence.">
+<meta property="og:title" content="Lesson 3.5 · Using Existing Code and Libraries">
+<meta property="og:description" content="An open-source, vertically aligned TK–12 curriculum guide for teaching artificial intelligence.">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#0f1020">
+<link rel="icon" href="/ai-edu/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/ai-edu/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/ai-edu/apple-touch-icon.png">
+<meta property="og:image" content="https://parallax-labs.org/ai-edu/logo-512.png">
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link rel="stylesheet" href="https://fonts.bunny.net/css?family=atkinson-hyperlegible:400,400i,700,700i|lexend:500,600,700&display=swap">
+<link rel="stylesheet" href="/ai-edu/styles.css">
+<script src="/ai-edu/app.js" defer></script>
+</head>
+<body class="page-ap-csp-course/units/03-lists-and-procedures/lesson-05-existing-code-and-libraries">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="menu" type="button" aria-expanded="false" aria-controls="sidebar">
+    <span class="bars" aria-hidden="true"></span><span class="sr">Menu</span>
+  </button>
+  <a class="brand" href="/ai-edu/"><img src="/ai-edu/logo.svg" alt="" width="28" height="28">AI Education</a>
+</header>
+<aside id="sidebar" class="sidebar">
+  <a class="brand" href="/ai-edu/"><img src="/ai-edu/logo.svg" alt="" width="36" height="36"><span>AI Education</span><small>A TK–12 guide to teaching AI</small></a>
+  <nav aria-label="Guide"><details class="nav-section" open><summary><h2>Start here</h2></summary><ul><li><a href="/ai-edu/">Welcome</a></li><li><a href="/ai-edu/roadmap/">Roadmap</a></li></ul></details><details class="nav-section"><summary><h2>Phase 1 · CTE Pathway</h2></summary><ul><li><a href="/ai-edu/cte/">Pathway overview</a></li><li><a href="/ai-edu/cte-admin-brief/">Administrator brief</a></li><li><a href="/ai-edu/cte-graduate-profile/">Graduate profile</a></li><li><a href="/ai-edu/cte-ap-csp/">AP CSP targets</a></li><li><a href="/ai-edu/cte-ap-networking/">AP Networking targets</a></li><li><a href="/ai-edu/cte-ap-cybersecurity/">AP Cybersecurity targets</a></li><li><a href="/ai-edu/cte-scope-and-sequence/">Scope and sequence</a></li><li><a href="/ai-edu/cte-ai-tool-access/">AI tool access</a></li><li><a href="/ai-edu/cte-rationale/">Rationale</a></li></ul></details><details class="nav-section"><summary><h2>Phase 2 · High School</h2></summary><ul><li><a href="/ai-edu/admin-brief/">Administrator brief</a></li><li><a href="/ai-edu/family-guide/">Family guide</a></li><li><a href="/ai-edu/student-guide/">Student guide</a></li><li><a href="/ai-edu/graduate-profile/">General graduate profile</a></li><li><a href="/ai-edu/milestones/">Grade 9–12 milestones</a></li><li><a href="/ai-edu/rationale/">Rationale</a></li><li><a href="/ai-edu/rubrics-general/">Rubrics</a></li><li><a href="/ai-edu/integrated-math-1/">Integrated Math 1 targets</a></li><li><a href="/ai-edu/rubrics-integrated-math-1/">Integrated Math 1 rubrics</a></li></ul></details><details class="nav-section"><summary><h2>Phase 3 · Grades 8 to TK</h2></summary><ul><li><a href="/ai-edu/milestones-6-8/">Grade 6–8 milestones</a></li><li><a href="/ai-edu/rubrics-6-8/">Grade 6–8 rubrics</a></li></ul></details><details class="nav-section" open><summary><h2>AP CSP Course</h2></summary><ul><li><a href="/ai-edu/ap-csp-course/">Course overview</a></li><li><details class="nav-sub"><summary>Course guide</summary><ul><li><a href="/ai-edu/ap-csp-course/course-guide/ai-in-this-course/">AI in This Course</a></li><li><a href="/ai-edu/ap-csp-course/course-guide/cb-resources/">College Board Resources</a></li><li><a href="/ai-edu/ap-csp-course/course-guide/pacing/">Pacing — AP CSP, 2027–28</a></li><li><a href="/ai-edu/ap-csp-course/course-guide/standards-map/">Standards Map</a></li></ul></details></li><li><a href="/ai-edu/ap-csp-course/units/01-purposeful-apps/">Unit 1 · Creating Purposeful Apps and Programs</a></li><li><a href="/ai-edu/ap-csp-course/units/02-selection-and-iteration/">Unit 2 · Building Solutions Using Selection and Iteration</a></li><li><a href="/ai-edu/ap-csp-course/units/03-lists-and-procedures/" aria-current="page">Unit 3 · Developing with Abstraction Using Lists and Procedures</a></li><li><a href="/ai-edu/ap-csp-course/units/04-internet-data-and-ai/">Unit 4 · Making Data-Driven Decisions Using the Internet and AI</a></li><li><a href="/ai-edu/ap-csp-course/units/05-computing-technologies/">Unit 5 · Exploring Computing Technologies (optional, after the AP Exam)</a></li><li><a href="/ai-edu/ap-csp-course/projects/ai-create-project/">AI Create Project</a></li><li><a href="/ai-edu/ap-csp-course/projects/bot-builder/">Project · Bot Builder (team build with a Kanban board)</a></li></ul></details><details class="nav-section"><summary><h2>AP Networking Course</h2></summary><ul><li><a href="/ai-edu/ap-networking-course/">Course overview</a></li><li><details class="nav-sub"><summary>Course guide</summary><ul><li><a href="/ai-edu/ap-networking-course/course-guide/ai-in-this-course/">AI in This Course</a></li><li><a href="/ai-edu/ap-networking-course/course-guide/cb-resources/">College Board Resources</a></li><li><a href="/ai-edu/ap-networking-course/course-guide/lab-safety-and-setup/">Lab Safety and Setup</a></li><li><a href="/ai-edu/ap-networking-course/course-guide/pacing/">Pacing — AP Networking, 2027–28</a></li><li><a href="/ai-edu/ap-networking-course/course-guide/skip-check/">Skip Check: NET-1 to NET-5</a></li><li><a href="/ai-edu/ap-networking-course/course-guide/standards-map/">Standards Map</a></li></ul></details></li><li><a href="/ai-edu/ap-networking-course/units/01-my-connections/">Unit 1 · Managing My Connections</a></li><li><a href="/ai-edu/ap-networking-course/units/02-my-shared-connections/">Unit 2 · Managing My Shared Connections</a></li><li><a href="/ai-edu/ap-networking-course/units/03-many-connections/">Unit 3 · Managing Many Connections</a></li><li><a href="/ai-edu/ap-networking-course/units/04-global-connections/">Unit 4 · Managing Our Global Connections</a></li></ul></details><details class="nav-section"><summary><h2>AP Cybersecurity Course</h2></summary><ul><li><a href="/ai-edu/ap-cybersecurity-course/">Course overview</a></li><li><details class="nav-sub"><summary>Course guide</summary><ul><li><a href="/ai-edu/ap-cybersecurity-course/course-guide/ai-in-this-course/">AI in This Course</a></li><li><a href="/ai-edu/ap-cybersecurity-course/course-guide/attack-lab-safety/">Attack-Lab Safety</a></li><li><a href="/ai-edu/ap-cybersecurity-course/course-guide/cb-resources/">College Board Resources</a></li><li><a href="/ai-edu/ap-cybersecurity-course/course-guide/lab-company/">The Lab Companies: Snapgram and WorstBuy</a></li><li><a href="/ai-edu/ap-cybersecurity-course/course-guide/lab-platform/">Lab Platform: The Isolated Cyber Lab</a></li><li><a href="/ai-edu/ap-cybersecurity-course/course-guide/pacing/">Pacing — AP Cybersecurity, 2027–28</a></li><li><a href="/ai-edu/ap-cybersecurity-course/course-guide/standards-map/">Standards Map</a></li></ul></details></li><li><a href="/ai-edu/ap-cybersecurity-course/units/01-introduction-to-security/">Unit 1 · Introduction to Security</a></li><li><a href="/ai-edu/ap-cybersecurity-course/units/02-securing-spaces/">Unit 2 · Securing Spaces</a></li><li><a href="/ai-edu/ap-cybersecurity-course/units/03-securing-networks/">Unit 3 · Securing Networks</a></li><li><a href="/ai-edu/ap-cybersecurity-course/units/04-securing-devices/">Unit 4 · Securing Devices</a></li><li><a href="/ai-edu/ap-cybersecurity-course/units/05-securing-applications-and-data/">Unit 5 · Securing Applications and Data</a></li><li><a href="/ai-edu/ap-cybersecurity-course/units/06-after-the-exam/">Unit 6 · After the Exam</a></li></ul></details><details class="nav-section"><summary><h2>Integrated Math 1 Course</h2></summary><ul><li><a href="/ai-edu/integrated-math-1-course/">Course overview</a></li><li><details class="nav-sub"><summary>Course guide</summary><ul><li><a href="/ai-edu/integrated-math-1-course/course-guide/ai-in-this-course/">AI in This Course</a></li><li><a href="/ai-edu/integrated-math-1-course/course-guide/assessment/">Assessment</a></li><li><a href="/ai-edu/integrated-math-1-course/course-guide/pacing/">Pacing — Integrated Math 1</a></li><li><a href="/ai-edu/integrated-math-1-course/course-guide/standards-map/">Standards Map</a></li></ul></details></li><li><a href="/ai-edu/integrated-math-1-course/units/01-relationships-between-quantities/">Unit 1 · Relationships Between Quantities</a></li><li><a href="/ai-edu/integrated-math-1-course/units/02-linear-and-exponential-relationships/">Unit 2 · Linear and Exponential Relationships</a></li><li><a href="/ai-edu/integrated-math-1-course/units/03-reasoning-with-equations/">Unit 3 · Reasoning with Equations</a></li><li><a href="/ai-edu/integrated-math-1-course/units/04-descriptive-statistics/">Unit 4 · Descriptive Statistics</a></li><li><a href="/ai-edu/integrated-math-1-course/units/05-congruence-proof-constructions/">Unit 5 · Congruence, Proof and Constructions</a></li><li><a href="/ai-edu/integrated-math-1-course/units/06-coordinates-algebra-and-geometry/">Unit 6 · Connecting Algebra and Geometry Through Coordinates</a></li></ul></details><details class="nav-section"><summary><h2>Resources</h2></summary><ul><li><a href="/ai-edu/glossary/">Glossary</a></li><li><a href="/ai-edu/ai-tools/">AI tools by purpose</a></li><li><a href="/ai-edu/sources/">Source library</a></li><li><a href="/ai-edu/rubrics-ap-csp/">Rubrics: AP CSP</a></li><li><a href="/ai-edu/rubrics-ap-networking/">Rubrics: AP Networking</a></li><li><a href="/ai-edu/rubrics-ap-cybersecurity/">Rubrics: AP Cybersecurity</a></li></ul></details><details class="nav-section"><summary><h2>About the project</h2></summary><ul><li><a href="/ai-edu/spec/">Project spec</a></li></ul></details></nav>
+  <p class="side-foot"><a href="/">Parallax Labs</a> · <a href="https://github.com/parallax-labs-hq/ai-edu">Source on GitHub</a> · MIT License</p>
+</aside>
+<div class="scrim" hidden></div>
+<main id="main">
+  <article>
+    <p class="kicker">AP CSP Course</p>
+    <h1>Lesson 3.5 · Using Existing Code and Libraries</h1>
+    
+    <p class="meta">3 min read</p>
+    <p class="course-note">This page is published from the <a href="https://github.com/parallax-labs-hq/apcsp-course-repo">course repository</a>, which is the source of truth.</p>
+    <div class="prose"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Unit</strong></td>
+<td>3 · Developing with Abstraction Using Lists and Procedures</td>
+</tr>
+<tr>
+<td><strong>Duration</strong></td>
+<td>3 periods</td>
+</tr>
+<tr>
+<td><strong>CB topic</strong></td>
+<td>3.3 Using Existing Code and Libraries — LO 3.3.A</td>
+</tr>
+<tr>
+<td><strong>Practices</strong></td>
+<td>2.C, 3.F, 4.B, 4.C, 5.B</td>
+</tr>
+<tr>
+<td><strong>AI targets</strong></td>
+<td><a href="https://parallax-labs.org/ai-edu/cte-ap-csp/#csp-3--code-with-and-without-ai-cb">CSP-3</a> (<a href="https://parallax-labs.org/ai-edu/rubrics-ap-csp/#csp-3--code-with-and-without-ai">rubric</a>)</td>
+</tr>
+<tr>
+<td><strong>AI type</strong></td>
+<td>Coding assistant, Day 3 only</td>
+</tr>
+<tr>
+<td><strong>No-AI alternative</strong></td>
+<td>A printed set of AI library suggestions to check</td>
+</tr>
+</tbody></table>
+<h2 id="objectives">Objectives</h2>
+<p>Students will be able to:</p>
+<ul>
+<li>build programs with libraries and existing code segments (3.3.A)</li>
+<li>read an API&#39;s documentation to find a procedure&#39;s inputs, outputs and side effects</li>
+<li>check reused code for trustworthiness, licensing and compatibility, and test it with typical and boundary inputs</li>
+<li>check a coding assistant&#39;s library suggestions before using them</li>
+</ul>
+<h2 id="materials">Materials</h2>
+<ul>
+<li>Python editor with the standard library (<code>random</code>, <code>math</code>, <code>statistics</code>, <code>datetime</code>)</li>
+<li><a href="/ai-edu/ap-csp-course/units/03-lists-and-procedures/handouts/library-checklist/">Checking a library before you use it</a></li>
+<li><a href="/ai-edu/ap-csp-course/units/02-selection-and-iteration/handouts/reuse-and-attribution-guide/">Reuse and attribution guide</a> from Unit 2</li>
+</ul>
+<h2 id="safeguards">Safeguards</h2>
+<ul>
+<li><strong>No installing packages without teacher approval.</strong> Use the Python standard library and teacher-approved packages only. Coding assistants sometimes suggest packages that don&#39;t exist, or that look like a real package but aren&#39;t. Installing them can be a security risk.</li>
+<li>Students credit and log any AI suggestion they keep.</li>
+</ul>
+<h2 id="sequence">Sequence</h2>
+<p><strong>Day 1 · Libraries and APIs</strong></p>
+<table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>5 min</td>
+<td><strong>Warm-up:</strong> &quot;You&#39;ve already used <code>random.randint</code>. Who wrote it? How did you know how to use it?&quot;</td>
+</tr>
+<tr>
+<td>15 min</td>
+<td><strong>Mini-lesson:</strong> a library is a set of prewritten procedures. Its API tells you what each procedure takes as input, what it returns and any side effects. Read the documentation for <code>statistics.mean</code> and <code>statistics.median</code>.</td>
+</tr>
+<tr>
+<td>25 min</td>
+<td><strong>Practice:</strong> rewrite the grade report from Lesson 3.4 using <code>statistics</code>, then test it with an empty list. What happens? Read the documentation to find out why.</td>
+</tr>
+<tr>
+<td>5 min</td>
+<td><strong>Exit check:</strong> AP Classroom topic question for 3.3.</td>
+</tr>
+</tbody></table>
+<p><strong>Day 2 · Trust and test reused code</strong></p>
+<table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>15 min</td>
+<td><strong>Checklist:</strong> walk through the library checklist: documentation, trustworthiness, license, compatibility and testing.</td>
+</tr>
+<tr>
+<td>25 min</td>
+<td><strong>Evaluate:</strong> groups get three code snippets &quot;found online&quot; (prepared by the teacher), each with a problem: no license, a subtle bug at a boundary, or written for an old Python version. Score each one with the checklist, then test it.</td>
+</tr>
+<tr>
+<td>10 min</td>
+<td><strong>Exit check:</strong> &quot;Which snippet would you use, and what would you change first?&quot;</td>
+</tr>
+</tbody></table>
+<p><strong>Day 3 · AI suggestions, checked</strong></p>
+<table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>15 min</td>
+<td><strong>Ask:</strong> &quot;What Python library could I use to [task]?&quot; for two tasks the teacher gives. Record what the coding assistant suggests.</td>
+</tr>
+<tr>
+<td>20 min</td>
+<td><strong>Check:</strong> is each suggestion in the standard library or the approved list? Does the documentation say what the AI said it does? Test it before trusting it. Mark any suggestion that&#39;s wrong, out of date or doesn&#39;t exist.</td>
+</tr>
+<tr>
+<td>10 min</td>
+<td><strong>Credit and log.</strong></td>
+</tr>
+<tr>
+<td>5 min</td>
+<td><strong>Exit check:</strong> &quot;Name one risk of installing a package an AI suggested without checking it.&quot;</td>
+</tr>
+</tbody></table>
+<h2 id="college-board-resource">College Board resource</h2>
+<p>AP Classroom topic questions for 3.3.</p>
+<h2 id="assessment">Assessment</h2>
+<p>The checklist scoring and the AI-suggestion check, both formative. The Day 3 check is CSP-3 evidence (verifying AI output).</p>
+<h2 id="accessibility-and-print">Accessibility and print</h2>
+<ul>
+<li>Snippets and the checklist are printable. Documentation excerpts are provided as plain-text printouts.</li>
+</ul>
+<h2 id="teacher-notes">Teacher notes</h2>
+<ul>
+<li>Prepare the Day 3 printed set to include one non-existent package name, so the &quot;check it exists&quot; step always has something to catch.</li>
+<li>This lesson leads into Lab 3, where students use the classroom AI procedure as a library with its own API.</li>
+</ul>
+</div>
+  </article>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="/ai-edu/ap-csp-course/units/03-lists-and-procedures/lesson-04-return-values-and-abstraction/"><span>Previous</span>Lesson 3.4 · Return Values and Procedural Abstraction</a><a class="next" href="/ai-edu/ap-csp-course/units/03-lists-and-procedures/projects/practice-project-student/"><span>Next</span>Practice Project</a></nav>
+  <footer class="page-foot">
+    <a href="https://github.com/parallax-labs-hq/apcsp-course-repo/blob/main/units/03-lists-and-procedures/lesson-05-existing-code-and-libraries.md">View or edit this page on GitHub</a>
+  </footer>
+</main>
+</body>
+</html>

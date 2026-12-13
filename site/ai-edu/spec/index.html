@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Specification · AI Education</title>
+<meta name="description" content="The goals, scope and decisions behind this guide.">
+<meta property="og:title" content="Project Specification">
+<meta property="og:description" content="The goals, scope and decisions behind this guide.">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#0f1020">
+<link rel="icon" href="/ai-edu/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/ai-edu/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/ai-edu/apple-touch-icon.png">
+<meta property="og:image" content="https://parallax-labs.org/ai-edu/logo-512.png">
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link rel="stylesheet" href="https://fonts.bunny.net/css?family=atkinson-hyperlegible:400,400i,700,700i|lexend:500,600,700&display=swap">
+<link rel="stylesheet" href="/ai-edu/styles.css">
+<script src="/ai-edu/app.js" defer></script>
+</head>
+<body class="page-spec">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="menu" type="button" aria-expanded="false" aria-controls="sidebar">
+    <span class="bars" aria-hidden="true"></span><span class="sr">Menu</span>
+  </button>
+  <a class="brand" href="/ai-edu/"><img src="/ai-edu/logo.svg" alt="" width="28" height="28">AI Education</a>
+</header>
+<aside id="sidebar" class="sidebar">
+  <a class="brand" href="/ai-edu/"><img src="/ai-edu/logo.svg" alt="" width="36" height="36"><span>AI Education</span><small>A TK–12 guide to teaching AI</small></a>
+  <nav aria-label="Guide"><details class="nav-section" open><summary><h2>Start here</h2></summary><ul><li><a href="/ai-edu/">Welcome</a></li><li><a href="/ai-edu/roadmap/">Roadmap</a></li></ul></details><details class="nav-section"><summary><h2>Phase 1 · CTE Pathway</h2></summary><ul><li><a href="/ai-edu/cte/">Pathway overview</a></li><li><a href="/ai-edu/cte-admin-brief/">Administrator brief</a></li><li><a href="/ai-edu/cte-graduate-profile/">Graduate profile</a></li><li><a href="/ai-edu/cte-ap-csp/">AP CSP targets</a></li><li><a href="/ai-edu/cte-ap-networking/">AP Networking targets</a></li><li><a href="/ai-edu/cte-ap-cybersecurity/">AP Cybersecurity targets</a></li><li><a href="/ai-edu/cte-scope-and-sequence/">Scope and sequence</a></li><li><a href="/ai-edu/cte-ai-tool-access/">AI tool access</a></li><li><a href="/ai-edu/cte-rationale/">Rationale</a></li></ul></details><details class="nav-section"><summary><h2>Phase 2 · High School</h2></summary><ul><li><a href="/ai-edu/admin-brief/">Administrator brief</a></li><li><a href="/ai-edu/family-guide/">Family guide</a></li><li><a href="/ai-edu/student-guide/">Student guide</a></li><li><a href="/ai-edu/graduate-profile/">General graduate profile</a></li><li><a href="/ai-edu/milestones/">Grade 9–12 milestones</a></li><li><a href="/ai-edu/rationale/">Rationale</a></li><li><a href="/ai-edu/rubrics-general/">Rubrics</a></li><li><a href="/ai-edu/integrated-math-1/">Integrated Math 1 targets</a></li><li><a href="/ai-edu/rubrics-integrated-math-1/">Integrated Math 1 rubrics</a></li></ul></details><details class="nav-section"><summary><h2>Phase 3 · Grades 8 to TK</h2></summary><ul><li><a href="/ai-edu/milestones-6-8/">Grade 6–8 milestones</a></li><li><a href="/ai-edu/rubrics-6-8/">Grade 6–8 rubrics</a></li></ul></details><details class="nav-section"><summary><h2>AP CSP Course</h2></summary><ul><li><a href="/ai-edu/ap-csp-course/">Course overview</a></li><li><details class="nav-sub"><summary>Course guide</summary><ul><li><a href="/ai-edu/ap-csp-course/course-guide/ai-in-this-course/">AI in This Course</a></li><li><a href="/ai-edu/ap-csp-course/course-guide/cb-resources/">College Board Resources</a></li><li><a href="/ai-edu/ap-csp-course/course-guide/pacing/">Pacing — AP CSP, 2027–28</a></li><li><a href="/ai-edu/ap-csp-course/course-guide/standards-map/">Standards Map</a></li></ul></details></li><li><a href="/ai-edu/ap-csp-course/units/01-purposeful-apps/">Unit 1 · Creating Purposeful Apps and Programs</a></li><li><a href="/ai-edu/ap-csp-course/units/02-selection-and-iteration/">Unit 2 · Building Solutions Using Selection and Iteration</a></li><li><a href="/ai-edu/ap-csp-course/units/03-lists-and-procedures/">Unit 3 · Developing with Abstraction Using Lists and Procedures</a></li><li><a href="/ai-edu/ap-csp-course/units/04-internet-data-and-ai/">Unit 4 · Making Data-Driven Decisions Using the Internet and AI</a></li><li><a href="/ai-edu/ap-csp-course/units/05-computing-technologies/">Unit 5 · Exploring Computing Technologies (optional, after the AP Exam)</a></li><li><a href="/ai-edu/ap-csp-course/projects/ai-create-project/">AI Create Project</a></li><li><a href="/ai-edu/ap-csp-course/projects/bot-builder/">Project · Bot Builder (team build with a Kanban board)</a></li></ul></details><details class="nav-section"><summary><h2>AP Networking Course</h2></summary><ul><li><a href="/ai-edu/ap-networking-course/">Course overview</a></li><li><details class="nav-sub"><summary>Course guide</summary><ul><li><a href="/ai-edu/ap-networking-course/course-guide/ai-in-this-course/">AI in This Course</a></li><li><a href="/ai-edu/ap-networking-course/course-guide/cb-resources/">College Board Resources</a></li><li><a href="/ai-edu/ap-networking-course/course-guide/lab-safety-and-setup/">Lab Safety and Setup</a></li><li><a href="/ai-edu/ap-networking-course/course-guide/pacing/">Pacing — AP Networking, 2027–28</a></li><li><a href="/ai-edu/ap-networking-course/course-guide/skip-check/">Skip Check: NET-1 to NET-5</a></li><li><a href="/ai-edu/ap-networking-course/course-guide/standards-map/">Standards Map</a></li></ul></details></li><li><a href="/ai-edu/ap-networking-course/units/01-my-connections/">Unit 1 · Managing My Connections</a></li><li><a href="/ai-edu/ap-networking-course/units/02-my-shared-connections/">Unit 2 · Managing My Shared Connections</a></li><li><a href="/ai-edu/ap-networking-course/units/03-many-connections/">Unit 3 · Managing Many Connections</a></li><li><a href="/ai-edu/ap-networking-course/units/04-global-connections/">Unit 4 · Managing Our Global Connections</a></li></ul></details><details class="nav-section"><summary><h2>AP Cybersecurity Course</h2></summary><ul><li><a href="/ai-edu/ap-cybersecurity-course/">Course overview</a></li><li><details class="nav-sub"><summary>Course guide</summary><ul><li><a href="/ai-edu/ap-cybersecurity-course/course-guide/ai-in-this-course/">AI in This Course</a></li><li><a href="/ai-edu/ap-cybersecurity-course/course-guide/attack-lab-safety/">Attack-Lab Safety</a></li><li><a href="/ai-edu/ap-cybersecurity-course/course-guide/cb-resources/">College Board Resources</a></li><li><a href="/ai-edu/ap-cybersecurity-course/course-guide/lab-company/">The Lab Companies: Snapgram and WorstBuy</a></li><li><a href="/ai-edu/ap-cybersecurity-course/course-guide/lab-platform/">Lab Platform: The Isolated Cyber Lab</a></li><li><a href="/ai-edu/ap-cybersecurity-course/course-guide/pacing/">Pacing — AP Cybersecurity, 2027–28</a></li><li><a href="/ai-edu/ap-cybersecurity-course/course-guide/standards-map/">Standards Map</a></li></ul></details></li><li><a href="/ai-edu/ap-cybersecurity-course/units/01-introduction-to-security/">Unit 1 · Introduction to Security</a></li><li><a href="/ai-edu/ap-cybersecurity-course/units/02-securing-spaces/">Unit 2 · Securing Spaces</a></li><li><a href="/ai-edu/ap-cybersecurity-course/units/03-securing-networks/">Unit 3 · Securing Networks</a></li><li><a href="/ai-edu/ap-cybersecurity-course/units/04-securing-devices/">Unit 4 · Securing Devices</a></li><li><a href="/ai-edu/ap-cybersecurity-course/units/05-securing-applications-and-data/">Unit 5 · Securing Applications and Data</a></li><li><a href="/ai-edu/ap-cybersecurity-course/units/06-after-the-exam/">Unit 6 · After the Exam</a></li></ul></details><details class="nav-section"><summary><h2>Integrated Math 1 Course</h2></summary><ul><li><a href="/ai-edu/integrated-math-1-course/">Course overview</a></li><li><details class="nav-sub"><summary>Course guide</summary><ul><li><a href="/ai-edu/integrated-math-1-course/course-guide/ai-in-this-course/">AI in This Course</a></li><li><a href="/ai-edu/integrated-math-1-course/course-guide/assessment/">Assessment</a></li><li><a href="/ai-edu/integrated-math-1-course/course-guide/pacing/">Pacing — Integrated Math 1</a></li><li><a href="/ai-edu/integrated-math-1-course/course-guide/standards-map/">Standards Map</a></li></ul></details></li><li><a href="/ai-edu/integrated-math-1-course/units/01-relationships-between-quantities/">Unit 1 · Relationships Between Quantities</a></li><li><a href="/ai-edu/integrated-math-1-course/units/02-linear-and-exponential-relationships/">Unit 2 · Linear and Exponential Relationships</a></li><li><a href="/ai-edu/integrated-math-1-course/units/03-reasoning-with-equations/">Unit 3 · Reasoning with Equations</a></li><li><a href="/ai-edu/integrated-math-1-course/units/04-descriptive-statistics/">Unit 4 · Descriptive Statistics</a></li><li><a href="/ai-edu/integrated-math-1-course/units/05-congruence-proof-constructions/">Unit 5 · Congruence, Proof and Constructions</a></li><li><a href="/ai-edu/integrated-math-1-course/units/06-coordinates-algebra-and-geometry/">Unit 6 · Connecting Algebra and Geometry Through Coordinates</a></li></ul></details><details class="nav-section"><summary><h2>Resources</h2></summary><ul><li><a href="/ai-edu/glossary/">Glossary</a></li><li><a href="/ai-edu/ai-tools/">AI tools by purpose</a></li><li><a href="/ai-edu/sources/">Source library</a></li><li><a href="/ai-edu/rubrics-ap-csp/">Rubrics: AP CSP</a></li><li><a href="/ai-edu/rubrics-ap-networking/">Rubrics: AP Networking</a></li><li><a href="/ai-edu/rubrics-ap-cybersecurity/">Rubrics: AP Cybersecurity</a></li></ul></details><details class="nav-section" open><summary><h2>About the project</h2></summary><ul><li><a href="/ai-edu/spec/" aria-current="page">Project spec</a></li></ul></details></nav>
+  <p class="side-foot"><a href="/">Parallax Labs</a> · <a href="https://github.com/parallax-labs-hq/ai-edu">Source on GitHub</a> · MIT License</p>
+</aside>
+<div class="scrim" hidden></div>
+<main id="main">
+  <article>
+    <p class="kicker">About the project</p>
+    <h1>Project Specification</h1>
+    <p class="subtitle">The goals, scope and decisions behind this guide.</p>
+    <p class="meta">44 min read</p>
+    
+    <div class="prose"><p><strong>Status:</strong> v0.44 — Phase 3 resumed; grade 7 wheel and ECS redesigned as an intern-to-startup pathway (outlines next); Lab Sheet and Handout styles wait for a later side phase (<code>handoffs/phase-ux-3.md</code>)
+<strong>Last updated:</strong> 2026-12-10</p>
+<h2 id="1-purpose">1. Purpose</h2>
+<p>Build a vertically aligned TK–12 AI curriculum guide. Every grade level builds on the one before it, and each step is easy to trace from transitional kindergarten (TK) through graduation.</p>
+<p>The guide must be readable and useful to <strong>every stakeholder</strong>: teachers, administrators, students, parents and families, and community/industry partners.</p>
+<h2 id="2-design-approach-backward-design-12--tk">2. Design approach: backward design (12 → TK)</h2>
+<p>We start at graduation and plan backward:</p>
+<ol>
+<li><strong>Define the graduate.</strong> What does an AI-literate graduate know, do and value at the end of grade 12?</li>
+<li><strong>Set band milestones.</strong> Working down from grade 12: what must be true at the end of grades 8, 5 and 2 for students to reach that graduate profile?</li>
+<li><strong>Map the progression.</strong> Lay out a scope and sequence showing how each strand develops band by band.</li>
+<li><strong>Then write units.</strong> Lessons are written only after the profiles and scope are agreed (a later phase).</li>
+</ol>
+<h3 id="grade-bands">Grade bands</h3>
+<table>
+<thead>
+<tr>
+<th>Band</th>
+<th>Grades</th>
+<th>Emphasis</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Early</td>
+<td>TK–2</td>
+<td>Unplugged, play-based. Noticing AI, patterns, people vs. machines</td>
+</tr>
+<tr>
+<td>Elementary</td>
+<td>3–5</td>
+<td>Simple data and rules, how machines &quot;learn&quot;, fairness basics</td>
+</tr>
+<tr>
+<td>Middle</td>
+<td>6–8</td>
+<td>Training data, bias, building simple models, media and deepfakes</td>
+</tr>
+<tr>
+<td>High</td>
+<td>9–12</td>
+<td>How modern AI works, responsible use, designing AI solutions, careers</td>
+</tr>
+</tbody></table>
+<h2 id="3-two-graduate-profiles">3. Two graduate profiles</h2>
+<p>The guide defines <strong>two separate exit profiles</strong>. The CTE profile is its own track of workforce-focused learning targets, not a layer on top of the general profile, so the two can be built independently.</p>
+<h3 id="3a-general-graduate-profile-all-students">3a. General graduate profile (all students)</h3>
+<p>Every graduate can understand, use and question AI as a citizen, learner and consumer. This covers how AI works at a conceptual level, using AI tools honestly and effectively, checking AI output, recognizing bias and misinformation, protecting privacy, and judging AI&#39;s effects on society.</p>
+<p><strong>No overlap with the CTE profile.</strong> The general profile covers AI for every student as a learner and citizen, with no workplace targets. CTE students are students too, so they meet the general profile; the CTE profile adds only what future employees need to use AI in ICT careers. General students do not need the CTE targets.</p>
+<h3 id="3b-cte-graduate-profile-workforce-ready">3b. CTE graduate profile (workforce-ready)</h3>
+<p>For students in Career Technical Education pathways. These graduates can apply AI tools to real workplace tasks in their industry sector, meet professional and ethical standards for AI use on the job, evaluate AI tools for a workplace need, and explain how AI is changing roles in their field.</p>
+<p><strong>First sector: Information and Communication Technologies (ICT) → Digital Technology.</strong> California is updating its CTE Model Curriculum Standards to align with the Advance CTE National Career Clusters, and the ICT sector becomes the <strong>Digital Technology</strong> career cluster. The profile is written for Digital Technology and maps to the current ICT standards in the meantime. When the new Digital Technology standards are adopted, we update the mapping.</p>
+<p>Current ICT pathways for reference: Information Support and Services; Software and Systems Development; Games and Simulation; Networking.</p>
+<p><strong>Lead pathway: the combined Systems + Networking pathway.</strong> The guide is planned for this pathway as it will run starting next school year, since that is when the guide will first be used. (Before the merge, the school ran two pathways: Exploring CS → AP CSP, and AP Networking → AP Cybersecurity.)</p>
+<table>
+<thead>
+<tr>
+<th>Course</th>
+<th>Typical grade</th>
+<th>Window</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>AP Computer Science Principles</td>
+<td>9 or 10</td>
+<td>9–10</td>
+</tr>
+<tr>
+<td>AP Networking</td>
+<td>10 or 11</td>
+<td>10–11</td>
+</tr>
+<tr>
+<td>AP Cybersecurity</td>
+<td>11 or 12</td>
+<td>11–12</td>
+</tr>
+</tbody></table>
+<p><strong>Course sequence:</strong> the AI targets build from AP CSP to AP Networking to AP Cybersecurity. Exception: with the owner&#39;s approval, a student who has already shown the needed skills may skip AP Networking and go straight to AP Cybersecurity.</p>
+<p><strong>AI tool access:</strong> courses use AI tools the district approves and provisions; the school is currently piloting a chat assistant and a source-grounded notebook assistant with students. The guide names AI by type (chat, notebook, coding, agentic, open-weight, local), not by product, and states best practices for safe access.</p>
+<p><strong>Built-in flexibility:</strong> students can take each course in either of two grades. AP students carry a heavy junior year and handle it differently, so the pathway does not assume a fixed grade for any course. This shapes the design:</p>
+<ul>
+<li>AI outcomes for the CTE profile are tied to <strong>courses, not grade levels</strong>.</li>
+<li>CTE learning targets are <strong>self-contained</strong>. They don&#39;t assume any general AI literacy instruction, so the pathway works whether or not students have had it.</li>
+<li>Course outcomes stand on their own, so a student taking AP Networking in grade 10 or 11 gets the same experience.</li>
+</ul>
+<p>The CTE profile&#39;s &quot;I can…&quot; statements are mapped to these three courses, so each course has clear AI outcomes and the sequence builds toward the CTE profile. Exploring CS is kept in view as an on-ramp for the general profile. Other ICT pathways (Information Support and Services, Games and Simulation) may follow later.</p>
+<p>Other CTE sectors may follow in later versions.</p>
+<p>Both profiles are written as clear &quot;I can…&quot; statements. Each statement also gets a plain-language version for families.</p>
+<h2 id="4-frameworks-and-research-base">4. Frameworks and research base</h2>
+<p>The curriculum aligns primarily to <strong>AI4K12&#39;s Five Big Ideas</strong>. Current research and policy also inform it:</p>
+<ul>
+<li><strong>AI4K12 Five Big Ideas</strong> (primary alignment): Perception; Representation &amp; Reasoning; Learning; Natural Interaction; Societal Impact.</li>
+<li><strong>OECD / European Commission AILit Framework</strong> (final, June 2026): <em>Empowering Learners for the Age of AI</em>, an international reference for primary and secondary AI literacy. Four domains: Engage with AI, Create with AI, Manage AI, Shape AI (19 competences).</li>
+<li><strong>UNESCO AI Competency Framework for Students</strong> (2024): 12 competencies across four dimensions (human-centred mindset, ethics of AI, AI techniques and applications, AI system design) at three levels (Understand, Apply, Create).</li>
+<li><strong>CSTA PK–12 Computer Science Standards</strong> (2026 revision, released July 2026), which integrate AI, informed by the CSTA/AI4K12 <em>AI Learning Priorities for All K–12 Students</em> (2025).</li>
+<li><strong>College Board course frameworks</strong> (Phase 1): each course&#39;s AI targets are mapped to and taught within its College Board requirements: AP CSP (redesigned, effective fall 2027), AP Networking (national launch 2027–28) and AP Cybersecurity (effective fall 2026).</li>
+<li><strong>NIST cybersecurity workforce and AI sources</strong> (Phase 1): the NICE Workforce Framework&#39;s AI Security Competency Area and the draft NIST Cyber AI Profile (IR 8596).</li>
+<li><strong>California CTE standards:</strong> current ICT Model Curriculum Standards, and the Digital Technology career cluster standards now being developed by CDE.</li>
+<li><strong>California Common Core State Standards for Mathematics</strong> (Phase 2): the Integrated Math 1 content standards and the Standards for Mathematical Practice, for the integrated math AI lessons.</li>
+<li><strong>California context:</strong> AB 2876 (AI literacy in state curriculum frameworks), CDE AI guidance (Dec 2025), the CDE model AI policy (June 2026), AB 1159 (2026, limits on using student data to train AI) and SB 1119 (2026, &quot;Adam&#39;s Law&quot;, child safety for companion chatbots). Brookings&#39; <em>Redesigning California&#39;s education systems for an AI world</em> (Nov 2026) is registered for the Phase 2 rationale.</li>
+</ul>
+<p>Each framework claim in the guide cites its source and carries a &quot;last verified&quot; date. Every source is also recorded in the <strong>Source Library</strong> (<code>resources/sources/</code>): openly licensed documents are saved in the repo and every source gets a permanent web-archive snapshot, so decision makers can follow the paper trail.</p>
+<p><strong>Living research base.</strong> AI and the research on teaching it change quickly. The frameworks above are a starting point, not a fixed list:</p>
+<ul>
+<li>New research, frameworks or policy that would change an outcome is flagged to the owner and adopted if agreed.</li>
+<li>Sources are re-checked at the start of each phase, and &quot;last verified&quot; dates are updated.</li>
+<li>When research changes an outcome, the change and its source are recorded in the change log.</li>
+</ul>
+<h2 id="5-delivery-model-both-integrated-and-standalone">5. Delivery model: both integrated and standalone</h2>
+<ul>
+<li><strong>Integrated:</strong> short AI lessons embedded in ELA, math, science, history–social science and the arts, in every grade.</li>
+<li><strong>Standalone:</strong> dedicated AI units in upper grades, plus pathway-specific modules for CTE.</li>
+</ul>
+<p>The scope and sequence shows, for each milestone, where it is taught (which subject or standalone unit).</p>
+<h2 id="6-build-order-and-deliverables">6. Build order and deliverables</h2>
+<p>The design still runs backward from grade 12, and the build order follows the owner&#39;s teaching load, starting where the guide can be used first.</p>
+<h3 id="phase-0--foundation-and-website">Phase 0 — Foundation and website</h3>
+<p>Before any guide content is built, everything gets a home:</p>
+<ul>
+<li><strong>Website:</strong> every document is published to a public website hosted on Spacefast at <a href="https://parallax-labs.org/ai-edu/">https://parallax-labs.org/ai-edu/</a>.</li>
+<li><strong>Status: complete (2026-12-05).</strong> Repo, website, custom domain, theme and logo are in place; see <code>handoffs/phase-1.md</code> for the handoff.</li>
+<li><strong>Style:</strong> Medium-style article pages (clean, readable, single column) with a left navigation panel that groups pages by phase. On phones, the panel opens from a menu button.</li>
+<li><strong>Single source:</strong> the markdown files in this repo are the source for the site. <code>site/build.mjs</code> turns them into web pages, and <code>site/nav.json</code> sets the order of the left panel. Adding a page means writing markdown and adding one line to <code>nav.json</code>.</li>
+</ul>
+<h3 id="phase-1--cte-pathway-ai-guide-first-priority">Phase 1 — CTE pathway AI guide (first priority)</h3>
+<p>The AI guide for the combined Digital Technology pathway: AP CSP → AP Networking → AP Cybersecurity.</p>
+<p><strong>Order of work:</strong> (1) outline the CTE graduate profile and per-course AI targets for the owner to review, (2) write them in full with rationale and rubrics, (3) write the administrator approval brief that summarizes them.</p>
+<p><strong>Course repositories:</strong> the owner&#39;s course repos (<code>parallax-labs-hq/apcsp-course-repo</code>, <code>parallax-labs-hq/apnet-course-repo</code>, <code>parallax-labs-hq/apsec-course-repo</code>) are available to Claude. Phase 1 sets the AI targets only; the courses themselves are overhauled in Phase 1B. <strong>What vs. how:</strong> this repo (<code>ai-edu</code>) holds what is taught, why and how it is assessed (profile, targets, rationale, rubrics, scope and sequence). The course repos hold how it is taught.</p>
+<p><strong>Status: complete (2026-12-05).</strong> 8 graduate profile statements (P1–P8) and 20 course targets (CSP-1–7, NET-1–6, SEC-1–7), each mapped to its College Board framework and labeled CB (required) or EXT (pathway extension): 16 draw on College Board requirements, 4 are extensions. All published on the website.</p>
+<table>
+<thead>
+<tr>
+<th>Deliverable</th>
+<th>Location</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>CTE graduate profile</td>
+<td><code>curriculum/cte/graduate-profile-cte.md</code></td>
+</tr>
+<tr>
+<td>AI targets per course</td>
+<td><code>curriculum/cte/ap-csp.md</code>, <code>ap-networking.md</code>, <code>ap-cybersecurity.md</code></td>
+</tr>
+<tr>
+<td>Pathway scope and sequence</td>
+<td><code>curriculum/cte/scope-and-sequence.md</code></td>
+</tr>
+<tr>
+<td>Rationale with citations</td>
+<td><code>curriculum/cte/rationale.md</code></td>
+</tr>
+<tr>
+<td>Rubrics (four levels per target)</td>
+<td><code>resources/rubrics/cte/</code></td>
+</tr>
+<tr>
+<td>AI tool access best practices</td>
+<td><code>curriculum/cte/ai-tool-access.md</code></td>
+</tr>
+<tr>
+<td>Administrator approval brief</td>
+<td><code>resources/stakeholders/admin-brief-cte.md</code></td>
+</tr>
+<tr>
+<td>Glossary (started)</td>
+<td><code>resources/glossary.md</code></td>
+</tr>
+<tr>
+<td>Source Library</td>
+<td><code>resources/sources/</code> (register, saved copies, snapshots)</td>
+</tr>
+<tr>
+<td>Approved outline (archived)</td>
+<td><code>archive/phase-1/outline-cte-targets.md</code></td>
+</tr>
+</tbody></table>
+<h3 id="phase-1b--course-curriculum-overhaul">Phase 1B — Course curriculum overhaul</h3>
+<p>Runs right after Phase 1, once the AI targets and rubrics are approved. Each course repo gets a <strong>full course overhaul</strong>: every unit, AI and non-AI, with the Phase 1 AI targets woven in.</p>
+<table>
+<thead>
+<tr>
+<th>Repo</th>
+<th>Holds</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>ai-edu</code></td>
+<td>What is taught, why and how it is assessed: CTE profile, course targets, rationale, rubrics, scope and sequence</td>
+</tr>
+<tr>
+<td><code>parallax-labs-hq/apcsp-course-repo</code></td>
+<td>The full AP CSP course: units, lessons, labs, projects, handouts</td>
+</tr>
+<tr>
+<td><code>parallax-labs-hq/apnet-course-repo</code></td>
+<td>The full AP Networking course</td>
+</tr>
+<tr>
+<td><code>parallax-labs-hq/apsec-course-repo</code></td>
+<td>The full AP Cybersecurity course</td>
+</tr>
+</tbody></table>
+<p>Lessons in the course repos tag the AI target IDs they teach and link back to the target and rubric in <code>ai-edu</code>, rather than copying them.</p>
+<p><strong>Status: complete (2026-12-06).</strong> All three courses were rebuilt in full and approved by the owner. Every College Board topic and every AI target is mapped in each course&#39;s <code>course-guide/standards-map.md</code>. The courses are published on the website as course sections, built from the course repos.</p>
+<table>
+<thead>
+<tr>
+<th>Course</th>
+<th>Repo</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>AP CSP</td>
+<td><code>parallax-labs-hq/apcsp-course-repo</code></td>
+<td>Units 1–5 (Unit 5 after the AP Exam), the AI Create Project, course guide (pacing, standards map, College Board resources, AI in this course, templates); Python; about 171 days</td>
+</tr>
+<tr>
+<td>AP Networking</td>
+<td><code>parallax-labs-hq/apnet-course-repo</code></td>
+<td>Units 1–4, lab safety and setup, the skip check (NET-1 to NET-5), handouts (troubleshooting log, AI-use log, redaction checklist); MikroTik and RouterOS labs; about 175 days</td>
+</tr>
+<tr>
+<td>AP Cybersecurity</td>
+<td><code>parallax-labs-hq/apsec-course-repo</code></td>
+<td>Units 1–5, Unit 6 after the AP Exam (SEC-6, SEC-7, capstone), attack-lab safety, lab platform, handouts; tested Python lab tools, including a mock vulnerable AI app for the SEC-3 prompt-injection lab; about 169 days plus buffer</td>
+</tr>
+<tr>
+<td>Approved outlines (archived)</td>
+<td><code>ai-edu</code></td>
+<td><code>archive/phase-1b/outline-apcsp-course.md</code>, <code>outline-apnet-course.md</code>, <code>outline-apsec-course.md</code></td>
+</tr>
+</tbody></table>
+<h3 id="phase-2--high-school-ai-education-second-priority">Phase 2 — High school AI education (second priority)</h3>
+<p>AI literacy for all 9–12 students, with math as the first subject for integrated lessons.</p>
+<p><strong>Order of work:</strong> (1) outline the general graduate profile for the owner to review, (2) write and approve the profile, (3) derive the grade 9–12 milestones from it, (4) write the integrated math lessons.</p>
+<p><strong>First math course: Integrated Math 1.</strong> It is the course nearly every 9th grader takes, so the lessons reach every student. The lessons map to the CA CCSS for Mathematics (Integrated Math 1 content standards and the Standards for Mathematical Practice) alongside AI4K12, AILit and UNESCO. Following the Phase 1B split, <code>ai-edu</code> holds what is taught, why and how it is assessed (the math AI targets, rationale and rubrics), and the new course repo <code>parallax-labs-hq/math1-course-repo</code> holds the lessons. The course is published on the website as a course section, like the AP courses.</p>
+<table>
+<thead>
+<tr>
+<th>Deliverable</th>
+<th>Location</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>General graduate profile</td>
+<td><code>curriculum/graduate-profile-general.md</code></td>
+</tr>
+<tr>
+<td>Grade 9–12 milestones</td>
+<td><code>curriculum/milestones.md</code></td>
+</tr>
+<tr>
+<td>Integrated Math 1 AI targets, rationale and rubrics</td>
+<td><code>curriculum/9-12/math/</code>, <code>resources/rubrics/9-12/math/</code></td>
+</tr>
+<tr>
+<td>The full Integrated Math 1 course, with AI lessons woven in</td>
+<td><code>parallax-labs-hq/math1-course-repo</code></td>
+</tr>
+<tr>
+<td>Administrator brief (with the four purposes for AI in a school), family guide, student guide</td>
+<td><code>resources/stakeholders/admin-brief-general.md</code>, <code>family-guide-general.md</code>, <code>student-guide-general.md</code></td>
+</tr>
+<tr>
+<td>AI tools by purpose and use-case</td>
+<td><code>resources/ai-tools.md</code></td>
+</tr>
+</tbody></table>
+<p><strong>General graduate profile: approved and published (2026-12-06).</strong> Eight statements, G1–G8, mapped to AI4K12, all 19 AILit competences and UNESCO&#39;s student competencies. G6 includes healthy chatbot use; deepfakes are taught as detection and harms only. Approved outline archived in <code>archive/phase-2/outline-graduate-profile-general.md</code>. Rationale (<code>curriculum/rationale-general.md</code>) and four-level rubrics (<code>resources/rubrics/general.md</code>) published 2026-12-06; the rationale records that AI literacy is integrated into subjects, not a separate course.</p>
+<p><strong>Grade 9–12 milestones: published (2026-12-06).</strong> 24 milestones in <code>curriculum/milestones.md</code>: three checkpoints per statement (end of grades 9, 10 and 12; grades 11–12 share one), with the end-of-grade-12 milestone matching Proficient in the rubric. Integrated Math 1, 2 and 3 carry the high school milestones, including G6; other subjects are listed as suggested homes. Approved outline archived in <code>archive/phase-2/outline-milestones.md</code>.</p>
+<p><strong>Status: complete (2026-12-06).</strong> All Phase 2 deliverables are published and approved by the owner. Integrated Math 1 is written in full (six units, about 157 days; every Mathematics I standard and M1 target mapped; assessment blueprints for Omega Assessment). Integrated Math 2 and 3, which carry the grade 10 and grade 12 milestones, are not yet built (§ 9 item 8).</p>
+<h3 id="phase-3--grades-8-down-to-tk">Phase 3 — Grades 8 down to TK</h3>
+<p>Work backward band by band: 6–8, then 3–5, then TK–2. Each band gets milestones and a scope and sequence that lead into the band above.</p>
+<p><strong>Setup (settled 2026-12-07).</strong></p>
+<ul>
+<li><strong>Band order:</strong> 6–8, then 3–5, then TK–2. Each band&#39;s milestones are approved by the owner before its lessons are written, as in Phase 2.</li>
+<li><strong>Grades 6–8 have two routes,</strong> because middle schools in the district may use either one:<ul>
+<li><strong>Math 6, 7 and 8</strong> carry the milestones in every school, including schools that offer ECS. Their AI lessons live in this repo under <code>curriculum/6-8/</code> and slot into any adopted math program; there is no full-course rewrite.</li>
+<li><strong>Exploring Computer Science (ECS)</strong>, a grade 8 elective, in its own course repo <code>parallax-labs-hq/ecs-course-repo</code>, built like the other course repos (whole course, AI and non-AI). It carries all eight end-of-grade-8 milestones and goes deeper. ECS is moving out of the district&#39;s high schools, so the course is an AI-integrated version of the owner&#39;s own ECS course, adapted over eight years of teaching it. The original course hub was archived there on 2026-12-07.</li>
+<li><strong>Checkpoints:</strong> end of grades 6, 7 and 8. The end-of-grade-8 milestone matches Proficient on one grade 6–8 rubric per statement, the same rubric whether a student got there through three years of math or the one-year ECS elective.</li>
+<li><strong>Model training:</strong> a teacher demonstration in math. In ECS, students may train small models in a no-account browser tool that trains on the device, using objects, drawings or sounds, never students&#39; faces or voices.</li>
+<li>Privacy, safety and healthy chatbot use (G6 topics) stay in advisory or health time.</li>
+</ul>
+</li>
+<li><strong>Students under 13:</strong> every AI activity works as an unplugged activity or a teacher demonstration. Students use AI hands-on only with tools the district provisions for under-13 use under COPPA, and every such activity has a no-AI alternative.</li>
+<li><strong>Standards:</strong> Phase 3 milestones and lessons map to specific CSTA 2026 standard IDs, alongside AI4K12, AILit and UNESCO. Grades 9–12 stay at the framework level for now.</li>
+<li><strong>Open source first (owner, 2026-12-10):</strong> courses use open-source tools whenever a comparable one exists (for example, Inkscape for vector design and GIMP for image editing), within the under-13 rules.</li>
+</ul>
+<p><strong>Grade 6–8 milestones: approved and published (2026-12-07).</strong> 24 milestones in <code>curriculum/6-8/milestones.md</code> (three checkpoints per statement), mapped to CSTA 2026 middle school standard IDs and the CA CCSS for Mathematics, grades 6–8. One four-level rubric per statement in <code>resources/rubrics/6-8/general.md</code>, Proficient at the end of grade 8. Approved outline archived in <code>archive/phase-3/outline-milestones-6-8.md</code>.</p>
+<p><strong>ECS course and AI Unit: outlined and approved (2026-12-07); ECS redesign approved 2026-12-10 (see &quot;Grade 7 wheel and ECS redesign&quot; below).</strong> The ECS parts of this outline are being replaced; the AI Unit (Teach an AI) stays. The outline is archived in <code>archive/phase-3/outline-ecs-and-ai-unit.md</code>. Its robot is Jank (Phase UX-1a); its art and the unit name, <strong>Teach an AI</strong>, were settled in Phase UX-1b (2026-12-08).</p>
+<ul>
+<li><strong>ECS follows the owner&#39;s project-based course</strong> and the owner&#39;s ECS pacing guide (topics and hours; the guide itself is not copied into any repo). It is written for a middle school teacher who may be new to these tools: step-by-step teacher guides, a first-time setup guide for each tool, and printable materials.</li>
+<li><strong>Order (about 170 hours):</strong> Semester 1: (1) Portfolio Website, (2) PC Hardware and Productivity (three spreadsheet builds; Build 3 is a graphic designer&#39;s $5,000 workstation presented with slides), (3) Cybersecurity, Cyber Hygiene and CyberPatriot. Semester 2: (4) Python (an image-filter app), (5) the AI Unit, (6) Robotics with Barobo robots and RoboBlocky for the district&#39;s CSTEM Challenge. The pacing guide&#39;s Problem Solving and Data Analysis units are not separate units; their AI-related ideas move into Python, the PC builds and the AI Unit.</li>
+<li><strong>Tools:</strong> Google Sites for the portfolio (GitHub requires users to be 13 or older); CodeHS for HTML/CSS and Python, for ease of use; the district&#39;s office suite; RoboBlocky.</li>
+<li><strong>Cybersecurity and CyberPatriot:</strong> an in-class introduction, with an optional Middle School Division team. The unit carries a note that the owner added it to align with the high school Digital Technology pathway, not as a research-based recommendation.</li>
+<li><strong>The AI Unit</strong> is a three-week (about 15 sessions), project-based unit in <code>curriculum/6-8/ai-unit/</code>, course-neutral, so it works as ECS Unit 5 and as a stand-alone wheel elective for mixed grades 6–8. It is designed for students under 13 and can run with one teacher computer and a projector, or fully unplugged. Students train, test and retrain a small model with objects, drawings or sounds, write a model card, decide whether the school should use it, and present. Robotics gives up about a week and a half in ECS to make room for it.</li>
+<li><strong>Theme:</strong> a robot-pet character that students &quot;teach,&quot; kept clearly a machine (no feelings, no chatting, no friend role) so it supports, rather than blurs, the G6 lesson that a chatbot is not a friend. The unit is named &quot;Teach an AI&quot; and its robot is Jank (art approved in Phase UX-1b).</li>
+<li><strong>Lab companies (owner, 2026-12-08):</strong> ECS&#39;s cybersecurity unit uses the same made-up companies as AP Cybersecurity, <strong>Snapgram</strong> and, for brick-and-mortar store cases, <strong>WorstBuy</strong> (rules in <code>apsec-course-repo/course-guide/lab-company.md</code>), so students meet them before high school.</li>
+</ul>
+<p><strong>Grade 7 wheel (added 2026-12-08).</strong> Phase 3 builds two middle school CTE courses: the year-long <strong>ECS</strong> elective (above) and a new <strong>12-week wheel course for grade 7</strong>. The wheel is one of three spokes 7th graders rotate through (the others are woodshop and animatronics), and the owner has a free hand with its content.</p>
+<ul>
+<li><strong>Goal:</strong> AI-related and very fun: hands-on, engaging, and a good preparation for ECS.</li>
+<li><strong>Home:</strong> its own course repo, named by the owner after discussion. Built like the other course repos and published as its own course section.</li>
+<li><strong>Process:</strong> start by brainstorming many ideas with the owner, then narrow them by age (most 7th graders are 12, so the under-13 rules apply: unplugged activities, teacher demonstrations, and hands-on AI only with district tools provisioned for under-13 use, always with a no-AI alternative), by resources (equipment, budget, room, devices), and by the limits the owner calls the &quot;walls&quot; (district policy, safety, privacy). The narrowed list becomes an outline the owner approves before any lessons are written.</li>
+<li><strong>Fit:</strong> it carries grade 7 milestones (<code>curriculum/6-8/milestones.md</code>) and leads into ECS. How it relates to the Teach an AI unit (shared activities or entirely separate) is decided during the brainstorm.</li>
+</ul>
+<p><strong>Grade 7 wheel and ECS redesign (approved by the owner, 2026-12-10).</strong> The brainstorm led to one pathway from grade 7 to AP CSP. The owner may redo parts or all of ECS so that grade 7 → grade 8 ECS → AP CSP lines up. New outlines for both courses come to the owner for approval before any lessons are written.</p>
+<ul>
+<li><strong>The wheel is a feeder.</strong> It is a 12-week elective rotation (the school&#39;s wheel lets students take three electives a year instead of two). About 90 students a year come through in three rotations of about 30; the goal is about 30 choosing grade 8 ECS, then AP CSP. All three rotations are designed the same.</li>
+<li><strong>Grade 7: interns.</strong> Students intern at an established robot company, rotating through its departments (engineering, software, AI, security, design) and earning certifications. Working design, &quot;the Factory,&quot; built on the owner&#39;s Barobo Linkbots (30+) and RoboBlocky, with Arduino as a stretch: Unbox → Kernel (shell and rule-based moves) → Game brain (a cups-and-beads learner against a rule-coded strategy) → Sorting brain (decision trees) → Safety check (Snapgram) → Challenge prep (RoboPlay-style missions with graphed test data) → Model card and showcase page → Challenge day, showcase and retirement (export, then wipe). Every stage has a floor (template and starter code), a Proficient target and a stretch, with scaffolds as needed, and every stage previews an ECS unit. Teach an AI is not reused in the wheel.</li>
+<li><strong>Grade 8 ECS: founders.</strong> Each group launches its own robot company, and every unit builds toward launch day: brand and website (from templates), parts design (graphic design), equip the studio (PC hardware; Build 3 is the design department&#39;s $5,000 workstation), the generator (a custom Bot Builder per group in Python; the image-filter app makes product imagery), security review (cybersecurity and CyberPatriot, with the Snapgram and WorstBuy rules), the product&#39;s brain (Teach an AI; the model card is the product spec sheet), prototype (robotics and Arduino), and launch day (a pitch to a panel, with an AI disclosure). Students use industry vocabulary (objectives, specs, functions, deliverables, project guides, sprints, Kanban) and departments rather than &quot;CEO&quot; roles. Each unit&#39;s deliverable carries its CS or AI standard, roles rotate, and every student is scored individually.</li>
+<li><strong>The grade 6–8 robot becomes the platform.</strong> Companies build on one reference robot and name and brand their own products, so the band&#39;s robot is renamed to suit a solid base to build on (§ 9).</li>
+<li><strong>Recommended limits (&quot;walls&quot;), for the owner to confirm with the charter&#39;s director:</strong> no class license until the vendor signs a California Student Data Privacy Agreement (Ed Code 49073.1); school-authorized accounts only, never student-created ones (COPPA); a written vendor promise of no AI training on student data (AB 1159, from January 1, 2027); the principal&#39;s written consent for any tool that uses a microphone or camera (Ed Code 51512), and never faces or voices; no student chatbots or image generators, only teacher demonstrations; ANSI eye protection and a hazard sheet on build days (Ed Code 32030–32034), no opening batteries, and e-waste through facilities; a family letter each rotation listing the tools and the data they keep. The charter follows the same laws as a district; its own board adopts the policies.</li>
+</ul>
+<h3 id="phase-ux-1a--character-design-and-document-style-side-phase-complete-2026-12-08">Phase UX-1a — Character design and document style (side phase, complete 2026-12-08)</h3>
+<p>Phase 3 pauses after the ECS and AI Unit outlines so the guide&#39;s learning-robot character can be designed in its own chat, then Phase 3 resumes. Started 2026-12-07 as &quot;Phase X&quot; and renamed Phase UX-1 on 2026-12-08, when it took on a uniform document style (Student Guides first, then rules for all documents). Handoff in <code>handoffs/phase-ux-1.md</code>, re-entry note in <code>handoffs/phase-3-resume.md</code>. <strong>Closed 2026-12-08 as Phase UX-1a;</strong> the remaining character work moved to Phase UX-1b and the document conversion to Phase UX-2 (below).</p>
+<ul>
+<li><strong>Deliverables:</strong> the character&#39;s name; personality rules (a machine that learns from examples, never a friend or companion); the look and a style that fits the site theme and prints well in black and white; a reference sheet (views, a few poses such as learning, confused, sorting and retrained) simple enough for teachers and students to draw; versions for TK–2 through grade 8; the AI Unit&#39;s final name; where the character appears (classroom materials only, or also the website, which would be an exception to the no-illustrations rule); and how far it reaches (TK–8 with a high school callback was suggested, not decided).</li>
+<li><strong>Art:</strong> concept sketches may be explored by the owner in an image generator (Midjourney&#39;s terms require users to be 13 or older, so students don&#39;t use it). Under current U.S. Copyright Office guidance, purely AI-generated images generally can&#39;t be copyrighted, which is why original vector art was planned. <strong>Changed 2026-12-07:</strong> the owner chose to build the final art from their own image-generator pictures instead (background removed, split into parts and posed; see below). Check the guidance again when the art is final.</li>
+<li>&quot;Cog,&quot; a gear-themed name, was considered and set aside because the owner wants a richer design than a gear.</li>
+</ul>
+<p><strong>Decisions so far (2026-12-07)</strong></p>
+<ul>
+<li><strong>Reach: TK–12, as a core thread.</strong> Not a single mascot: a family of learning robots, one per grade band, named for the band and numbered by grade: <strong>Blip</strong> (TK–2), <strong>Ping</strong> (3–5), <strong>Jank</strong> (6–8), <strong>Proto</strong> (9–12). Names get more playful-to-technical with age. Jank is always written with its number (Jank 6); never &quot;Janky,&quot; and prompts and materials never reference other characters, brands or artists. &quot;Glitch&quot; was set aside because an existing kids&#39; coding app uses it for a character.</li>
+<li><strong>A new robot every year.</strong> Each grade gets a new &quot;kernel&quot; with more built-in features; the teacher&#39;s demo robot is the same kernel plus a few additions. Students keep a bot about as long as a phone, so attachment has nowhere to build. What carries forward is the student&#39;s own work: their instructions, best examples and notes, kept in one portable file (a picture card in TK–2, a model card in 6–8, a config file in a repo in 9–12). Upgrade day is a lesson in moving instructions to a new model and comparing models.</li>
+<li><strong>End-of-year retirement</strong> (grade 3 and up): students export their file, then wipe the bot, so deleting data is a deliberate step.</li>
+<li><strong>High school:</strong> students start from a small open-weight model and add to it (base plus layers, like forking a repo or a container image), up to small bots that scan lab machines for vulnerabilities in AP Cybersecurity, inside the existing attack-lab rules. Adding this to the finished AP courses is a later, separate pass.</li>
+<li><strong>Look: one family, growing up.</strong> Every robot is a screen-faced machine with a cyan rim light on one side and magenta on the other. Blip is a basic monitor on peg legs with one antenna; Proto is the same body plan with every input and output upgraded (sensor array, mic grilles, ports, hover instead of legs). Ping and Jank sit between them. <strong>Faces:</strong> only Proto shows eyes on its screen; Blip, Ping and Jank show icons only.</li>
+<li><strong>Art:</strong> built from the owner&#39;s image-generator pictures, cut into parts and posed so every pose is the same robot. Blip (confused, learning, sorting, retrained) and Proto (ready, scanning, error, upgraded) are approved and saved in <code>resources/brand/character/</code>. Ping and Jank are next.</li>
+<li><strong>Document style (Student Guides, 2026-12-08):</strong> written in markdown and generated as PDFs with <code>resources/brand/documents/tools/md2pdf.py</code>; rules in <code>resources/brand/documents/style-guide.md</code>, with a template. Screen-first US Letter with 0.375 in side margins; a Night title bar with the logo tile, an Orbitron title and the band&#39;s robot; a cyan mission box first; Lexend headings with a gradient heading rule; 12 pt Atkinson Hyperlegible body, nothing below 9 pt; JetBrains Mono code; lavender tips, pink heads-ups; tables with striped rows; scoring tables with a cyan-to-purple header and the guide&#39;s levels (Beginning, Developing, Proficient, Advanced); fillable reflection boxes. A Student Guide states goals, rules, checkpoints and scoring and never walks through steps; the teacher guide holds the walkthrough. The fonts are the official open-license files. The gradient logo mark&#39;s crossbar fix was approved the same day.</li>
+<li><strong>Bot Builder:</strong> a set of 24 Proto parts (heads, bodies, bases) and a 3-period team project built from them, in <code>parallax-labs-hq/apcsp-course-repo</code> (<code>projects/bot-builder/</code>). The owner will first teach it to ECS students learning Kanban.</li>
+</ul>
+<h3 id="phase-ux-1b--finish-the-learning-robots-side-phase-complete-2026-12-08">Phase UX-1b — Finish the learning robots (side phase, complete 2026-12-08)</h3>
+<p>Ping and Jank art (from the owner&#39;s image-generator pictures, cut and posed like Blip and Proto), their marks in the document title bar, the character guide and reference sheet, Blip&#39;s TK and K version labels, the AI Unit&#39;s final name, and whether the robots appear on the website. Handoff: <code>handoffs/phase-ux-1b.md</code>. Phase 3 resumes after it.</p>
+<p><strong>Decisions (2026-12-08)</strong></p>
+<ul>
+<li><strong>Ping (3–5)</strong> approved: cut from the owner&#39;s image and posed as ping, learning, sorting and retrained, with dark screen icons like Blip&#39;s. <strong>Jank (6–8)</strong> approved from the owner&#39;s working image: v1 (a wrong guess with a low-confidence label), listening, testing and v2, with light icons on its blue screen. Jank&#39;s working image has a whip antenna and no dish; more Jank art comes in later phases. Art in <code>resources/brand/character/</code>.</li>
+<li><strong>Same brain, different shells:</strong> within a band, each grade&#39;s robot has a slightly different shell (Ping 3, 4 and 5 differ a little), while the brain (what the student taught it: instructions, examples, later the model card) carries into the new shell. The owner&#39;s modular sprite sheets draw the shell, sensors and legs or treads as separate parts, each grade adding or swapping one, and each robot gets the same 8 screen states (icons for Blip, Ping and Jank; faces for Proto only). Parts are saved with their version in the name (<code>ping-4-shell.png</code>) with connection points, as Bot Builder&#39;s are.</li>
+<li><strong>Blip&#39;s versions:</strong> Blip TK, Blip K, Blip 1, Blip 2.</li>
+<li><strong>Titles on paper:</strong> a document&#39;s title bar shows the band&#39;s robot with only the grade band under it (&quot;GRADES 6–8&quot;), never its name; names are used in labs and documentation where needed. Ping and Jank added to the PDF tool.</li>
+<li><strong>AI Unit name:</strong> Teach an AI.</li>
+<li><strong>Website:</strong> the robots appear on the home page (the family) and in each grade band page&#39;s header, an exception to the no-illustrations rule.</li>
+<li><strong>Character guide</strong> (<code>resources/brand/character/README.md</code>) and <strong>reference sheet</strong> approved: personality rules (a machine that learns from examples, never a friend; &quot;Does it know you?&quot; is always no), do&#39;s and don&#39;ts, how lessons talk about each robot, the 8 screen states, parts and file naming, and a whiteboard drawing guide. The owner may revise them in a later pass.</li>
+<li>Still open, carried to Phase UX-2 (§ 9 item 7): styles for other document types and whether the website adopts the document fonts.</li>
+</ul>
+<h3 id="phase-ux-2--convert-course-documents-to-the-new-style-side-phase-complete-2026-12-08">Phase UX-2 — Convert course documents to the new style (side phase, complete 2026-12-08)</h3>
+<p>Student documents, always shared as PDFs, for the course scenarios and projects, one course at a time with owner review. Student versions state goals and limits; steps stay in the teacher versions. Handoff: <code>handoffs/phase-ux-2.md</code>.</p>
+<p><strong>Converted (2026-12-08)</strong></p>
+<ul>
+<li><strong>AP Networking, 4 Scenarios:</strong> S1A - The Sluggish Laptop, S2A - Lab Down Mid-Class, S3A - Game Day Network (with made-up event details), S4A - Grocery Downtime. Each has a made-up organization.</li>
+<li><strong>AP Cybersecurity, 4 Scenarios and the capstone:</strong> S2A - Snapgram Labs; S3, S4 and S5, each one document listing its College Board cases with made-up organizations; the capstone as a Project (&quot;Secure It, End to End&quot;). Attack-lab safety rules are in a Heads up box in each.</li>
+<li><strong>AP CSP, 4 Projects:</strong> the Unit 1 mini app, the Unit 2 paired build, the Unit 3 practice project, and the AI Create Project&#39;s student guide, restyled as a Project and checked against its README and teacher notes (the earlier guide is in the course repo&#39;s <code>archive/</code>).</li>
+<li><strong>Integrated Math 1, 1 Project:</strong> the data and AI project.</li>
+</ul>
+<p><strong>Decisions (2026-12-08)</strong></p>
+<ul>
+<li><strong>Naming:</strong> a student version sits next to its teacher file as <code>name-student.md</code> and <code>.pdf</code>; scenarios use a short prefix (<code>s1a-…-student</code>); a project in its own folder uses <code>student-guide.md</code>. The teacher file gains a Student version line linking the PDF.</li>
+<li><strong>Titles:</strong> scenario titles start with their code (&quot;S1A - The Sluggish Laptop&quot;); titles are kept to about 22 characters by hand so they clear the robot (no automatic shrinking).</li>
+<li><strong>Scoring:</strong> each student document has a full four-level scoring table; rows that score an AI target follow that target&#39;s rubric.</li>
+<li><strong>Lab companies (AP Cybersecurity):</strong> <strong>Snapgram</strong>, a made-up photo- and video-sharing company, is the default for scenarios, projects and labs; <strong>WorstBuy</strong>, a made-up electronics store chain, is used for brick-and-mortar store cases. College Board cases that neither fits keep their setting with a made-up name. Rules and the name check are in <code>apsec-course-repo/course-guide/lab-company.md</code>. Names rejected for conflicts: Evil Corp (a fictional TV brand and a real sanctioned cybercrime group), ClipClop (an existing trademark for educational materials), MeTube (a real video platform and app), FaceTube (a real adult face-swap app).</li>
+<li><strong>Choose-one scenarios:</strong> AP Cybersecurity Scenarios 3–5 are one student document per unit; each case keeps its own setting with a made-up name.</li>
+<li><strong>Capstone:</strong> teams secure Snapgram, or WorstBuy if they want a store (this replaces choosing an organization from Lesson 6.2).</li>
+<li><strong>Website fonts:</strong> the site&#39;s headings changed from Space Grotesk to Lexend, so the site and the PDFs share Lexend and Atkinson Hyperlegible; Orbitron stays in the PDFs.</li>
+</ul>
+<p><strong>Left for later:</strong> a Lab Sheet type (labs and math activities: numbered steps, safety notes, a results table; some labs are tools or teacher setup and need no student version) and a Handout type (logs, checklists, reference cards), each agreed with the owner and added to the style guide with a template before converting (handoff <code>handoffs/phase-ux-3.md</code>). Possible extras the owner has not asked for yet: a made-up evidence packet for AP Networking S4A, and Snapgram versions of the College Board materials teachers hand out.</p>
+<h3 id="built-alongside-every-phase">Built alongside every phase</h3>
+<p>These are produced with each phase, not saved for the end:</p>
+<ul>
+<li><strong>Rationale:</strong> why each outcome is included, with citations to research and policy.</li>
+<li><strong>Rubrics:</strong> for assessing each outcome. They live in <code>resources/rubrics/</code>.</li>
+<li><strong>Stakeholder documents:</strong> an administrator approval brief first, then short, cited documents for administrators, families and students. They explain what is being taught, why, and how AI is used safely. They live in <code>resources/stakeholders/</code>.</li>
+<li><strong>Glossary:</strong> <code>resources/glossary.md</code>, grown as terms are introduced.</li>
+</ul>
+<p><strong>Not in scope for now:</strong> teacher PD materials.</p>
+<h2 id="7-accessibility-for-all-stakeholders">7. Accessibility for all stakeholders</h2>
+<p><strong>First audience: the CTE administrator.</strong> She approves the guide before it is adopted, so each phase starts with an administrator-facing approval brief: what is being taught, why (with citations), how it is assessed, and how student safety and privacy are protected. Documents for teachers, students and families follow.</p>
+<ul>
+<li>Plain language first; technical terms link to the glossary.</li>
+<li>Each major document opens with a short &quot;What this means for…&quot; summary for students, families and administrators.</li>
+<li>Works in print, on phones and with screen readers.</li>
+<li>Translation-ready (simple sentences, no idioms); Spanish is a likely first translation.</li>
+<li><strong>Open source:</strong> the guide is public and released under the MIT License (see <code>LICENSE</code>), so any school can use and adapt it.</li>
+</ul>
+<h2 id="8-success-criteria-for-v1">8. Success criteria for v1</h2>
+<ul>
+<li>A parent can read the general graduate profile and understand what their child will learn.</li>
+<li>A teacher can find their grade and see what students should already know, what to teach now, and what comes next.</li>
+<li>Every grade 12 outcome traces back to TK–2 foundations in the scope and sequence (once Phase 3 is complete).</li>
+<li>Every outcome has a written rationale with citations and a rubric.</li>
+<li>Every outcome maps to at least one AI4K12 Big Idea.</li>
+</ul>
+<h2 id="9-open-questions">9. Open questions</h2>
+<ol>
+<li><strong>Administrator approval (owner action):</strong> the owner presents the approval briefs: the CTE brief (<code>resources/stakeholders/admin-brief-cte.md</code>) and the Phase 2 brief (<code>resources/stakeholders/admin-brief-general.md</code>). Neither presented yet (checked 2026-12-07). Any changes requested are made in the targets first, then carried into the course lessons.</li>
+<li><strong>Final AP CSP Course and Exam Description (spring 2027):</strong> re-verify CSP topic and practice codes against the final CED, and read the required AI labs and AI Create Project rules, which the fall 2027 preview did not include. The approved text-based language list is due summer 2027. Also check CSP-1&#39;s College Board codes: it cites LO 1.3.A, which in the preview covers the human decisions behind AI tools, while the target&#39;s rule-based vs. trained and probabilistic content matches 4.5.A/4.5.B and practice 5.E. Course lessons follow the preview&#39;s exam pseudocode (zero-based lists, <code>=</code> assignment, lowercase <code>and</code>/<code>or</code>/<code>not</code>, <code>procedure</code>, <code>return</code>, <code>random(a, b)</code>); recheck it against the final reference sheet.</li>
+<li><strong>Saving California documents:</strong> CDE documents are linked and archived, not saved as copies, because their reuse terms were not confirmed. The owner may decide to save copies.</li>
+<li><strong>Source Library gaps:</strong> some newer sources (CSTA 2026 standards and AI priorities, NICE v2.1.0 changes, the NIST AI workforce post, MikroTik CHR licensing) have no Wayback snapshot yet; check the next <code>fetch-sources</code> run.</li>
+<li><strong>Watch list:</strong> the final NIST Cyber AI Profile (still a preliminary draft as of 2026-12-07); California Digital Technology standards (Phase Three, State Board approval proposed November 2027 per CDE&#39;s page last reviewed 2026-09-22), which will need a new mapping; any revision of the California mathematics framework under AB 2876 (none started as of 2026-12-07); SB 1119 (in force January 1, 2027, most requirements July 1, 2027); follow-up to CDE&#39;s AI legislative report, which was posted in November 2026 with six recommendations to the Legislature, including statewide K–12 AI literacy standards and stronger student data privacy protections. Its Recommendation 4 asks the CDE to develop statewide K–12 AI literacy standards and grade-span learning progressions (how AI works, data and algorithms, bias and fairness, privacy, academic integrity, responsible use, human judgment, workforce implications, societal impacts); G1–G8 already cover each area. If the state adopts them, map the guide to them.</li>
+<li><strong>Instructional materials adoption (watch):</strong> the district is adopting new math materials for next year. Once a program is chosen, add its sections by topic to the Integrated Math 1 lessons and check the unit order.</li>
+<li><strong>Document styles (later side phase):</strong> Lab Sheet and Handout styles, then teacher guides and family and administrator documents. Agree each style with the owner before converting (<code>handoffs/phase-ux-3.md</code>). The website-fonts part was settled in Phase UX-2.</li>
+<li><strong>Grade 7 wheel and ECS (Phase 3):</strong> the wheel&#39;s course and repo names; the grade 6–8 robot&#39;s new name (Kern recommended, Rig as runner-up; trademark check after the pick; renaming updates the character guide, art file names, the PDF tool and this spec); whether the 80-minute blocks meet daily or every other day; an ECS preview day, since elective sign-ups come late in the year; whether RoboBlocky accounts for students under 13 are covered by a privacy agreement; overlap with the animatronics spoke; and whether the mixed grade 6–8 Teach an AI wheel is still wanted.</li>
+</ol>
+<h3 id="resolved">Resolved</h3>
+<ul>
+<li><p><strong>Course document conversion and website fonts (Phase UX-2):</strong> the course scenarios and projects have student PDFs (naming <code>name-student.md</code>/<code>.pdf</code>, scenario codes in titles, full scoring tables); AP Cybersecurity&#39;s lab companies are Snapgram and WorstBuy; the website&#39;s headings use Lexend, like the PDFs. (2026-12-08)</p>
+</li>
+<li><p><strong>Learning robots (Phase UX-1b):</strong> Ping and Jank art and poses approved; Blip&#39;s versions are Blip TK, Blip K, Blip 1 and Blip 2; the AI Unit keeps the name <strong>Teach an AI</strong>; the robots appear on the website&#39;s home page and on each grade band&#39;s page (an exception to the no-illustrations rule, recorded in <code>CLAUDE.md</code>); titles on paper show only the grade band, never the robot&#39;s name; the character guide, reference sheet and 8 screen states are approved, open to a later pass by the owner. (2026-12-08)</p>
+</li>
+<li><p><strong>Phase 3 setup:</strong> band order 6–8, then 3–5, then TK–2, with each band&#39;s milestones approved before its lessons. Grades 6–8 have two routes: AI lessons for Math 6, 7 and 8 in <code>curriculum/6-8/</code>, and the Exploring Computer Science elective in <code>parallax-labs-hq/ecs-course-repo</code>, rebuilt from existing ECS curricula with AI integrated. Students under 13 get unplugged activities and teacher demonstrations; hands-on use only with district-provisioned tools built for under-13 use under COPPA, always with a no-AI alternative. G6 topics stay in advisory or health time. (2026-12-07)</p>
+</li>
+<li><p><strong>CSTA 2026 standard IDs:</strong> Phase 3 milestones and lessons map to specific CSTA 2026 standard IDs; grades 9–12 stay at the framework level for now. (2026-12-07)</p>
+</li>
+<li><p><strong>Integrated Math 2 and 3:</strong> built after Phase 3, as the next phase. (2026-12-07)</p>
+</li>
+<li><p><strong>AI tools page upkeep:</strong> <code>resources/ai-tools.md</code> is re-verified at the start of each phase and each semester. (2026-12-07)</p>
+</li>
+<li><p><strong>Integrated Math 1 course decisions:</strong> the district is in an instructional-materials adoption cycle, so the course is program-neutral (original problems; the adopted program&#39;s sections are added by topic after adoption) and keeps the common Mathematics I unit order: 1 Relationships Between Quantities (<del>25 days), 2 Linear and Exponential Relationships (</del>35), 3 Reasoning with Equations (<del>18), 4 Descriptive Statistics (</del>32), 5 Congruence, Proof and Constructions (<del>32), 6 Connecting Algebra and Geometry Through Coordinates (</del>15). Unit assessments are built by the teacher in Omega Assessment from a blueprint in each unit. Tools are named by type. The course is published as a course section. (2026-12-06)</p>
+</li>
+<li><p><strong>AI tools page:</strong> a new guide page, <code>resources/ai-tools.md</code>, lists real AI products grouped by the four purposes and then by use-case, each with a last-verified date, age terms and free or offline options. It is the one exception to the tool-neutral rule; lessons stay tool-neutral and link to it. (2026-12-06)</p>
+</li>
+<li><p><strong>Integrated Math 1:</strong> eight AI targets (M1-1 to M1-8), one per grade 9 milestone, built on Math I standards. <code>parallax-labs-hq/math1-course-repo</code> holds the entire course (every unit, AI and non-AI), like the AP course repos. AI lessons take about 12–15 class days, mostly inside regular lessons. Model training is a teacher demonstration, with notes for adapting to student training. Later courses use M2-x and M3-x. Approved outline archived in <code>archive/phase-2/outline-integrated-math-1-targets.md</code>. (2026-12-06)</p>
+</li>
+<li><p><strong>Grade 9–12 milestones:</strong> three checkpoints per statement (9, 10, 11–12). Math is the high school home for all eight statements, including G6 (math teachers in the owner&#39;s setting also teach basic CS); other subjects are suggested homes until their lessons are written. For TK–8, G6 topics (privacy, safety, healthy chatbot use) are planned for advisory or health time (carry into Phase 3). The guide is written as one complete TK–12 plan for administrator review, so grade 9 milestones assume the grade 6–8 foundations rather than no prior instruction. (2026-12-06)</p>
+</li>
+<li><p><strong>Four purposes for AI in a school:</strong> the Phase 2 administrator brief opens with the four purposes (running the school, teaching, learning, specialized learning) and the pitfalls of one tool or policy for all of them. A district&#39;s general-purpose assistant should be the floor for every class; CTE, AP and advanced electives may need specialized tools of their field. Purposes 1 and 2 are described only; teacher PD and district policy stay out of scope. Written before the G1–G8 rationale and rubrics, which come before the milestones. (2026-12-06)</p>
+</li>
+<li><p><strong>General graduate profile:</strong> eight statements (G1–G8) approved. No separate design statement for every student (design is at the evaluate-and-improve level in G7). G6 includes healthy chatbot use (emotional reliance and companionship, turning to trusted adults). Deepfakes: detection and harms only, no student creation. AI and jobs is in G8 for all students. The general and CTE profiles do not overlap (§ 3a). (2026-12-06)</p>
+</li>
+<li><p><strong>Phase 2 setup:</strong> Integrated Math 1 gets integrated AI lessons first. The lessons live in a new course repo, <code>parallax-labs-hq/math1-course-repo</code>, published on the website as a course section; <code>ai-edu</code> keeps the math AI targets, rationale and rubrics. They map to the CA CCSS for Mathematics alongside AI4K12, AILit and UNESCO. The general graduate profile is approved before the grade 9–12 milestones are drafted. (2026-12-06)</p>
+</li>
+<li><p><strong>Phase 1B close:</strong> all three courses approved by the owner. Course pages are published on the website as regular course sections (no draft labels). The site rebuilds only on pushes to <code>main</code>; no scheduled rebuilds. (2026-12-06)</p>
+</li>
+<li><p><strong>AP Cybersecurity course decisions:</strong> labs use MikroTik equipment and an isolated virtual lab (Linux and RouterOS virtual machines and target containers, reset from snapshots); Raspberry Pis are for small projects. Attack labs follow authorization, isolation and consent rules on a lab network with no route to the school network. The prompt-injection lab uses a small open-weight model on a teacher-managed lab server, with a mock fallback. SEC-6, SEC-7 and a capstone come after the AP Exam (Unit 6). Pacing about 16 / 24 / 34 / 30 / 40 days, plus about 15 after the exam. Approved outline archived in <code>archive/phase-1b/outline-apsec-course.md</code>. (2026-12-06)</p>
+</li>
+<li><p><strong>AP Networking course decisions:</strong> labs use MikroTik equipment running RouterOS, plus RouterOS in virtual machines; Raspberry Pis are used for small servers and projects. The practical check of NET-1 to NET-5 for students who skip AP Networking lives in the AP Networking course repo. Unit pacing is about 30 / 45 / 50 / 40 days. The course follows the College Board&#39;s 2026–27 pilot framework, checked against the owner&#39;s pilot copy (February 2026). Approved outline archived in <code>archive/phase-1b/outline-apnet-course.md</code>. (2026-12-06)</p>
+</li>
+<li><p><strong>AP CSP course decisions:</strong> Python is the course language (check it against the College Board&#39;s approved list, due summer 2027); optional Unit 5 is taught after the AP Exam; the AI Create Project runs mid March to April 30; deepfakes and voice cloning are taught as detection and harms only, with no student creation. Approved outline archived in <code>archive/phase-1b/outline-apcsp-course.md</code>. (2026-12-05)</p>
+</li>
+<li><p><strong>Phase 1B setup:</strong> courses are rebuilt in pathway order, AP CSP → AP Networking → AP Cybersecurity. Each course repo has a folder per unit (<code>units/NN-name/</code>) with a unit README (header, College Board topics, AI target IDs), one file per lesson, and <code>labs/</code>, <code>projects/</code> and <code>handouts/</code> folders. College Board resources (AP Classroom topic questions, Progress Checks, the AP CSP AI labs) are used as published: lessons name the resource to use by topic without copying it, and new lessons cover the rest. (2026-12-05)</p>
+</li>
+<li><p><strong>Student AI accounts:</strong> students use district-approved, district-provisioned AI tools; the guide names AI by type, not product, and states best practices. Safeguards and warnings go in lesson plans. (2026-12-05)</p>
+</li>
+<li><p><strong>Course sequence:</strong> AI targets build course to course; AP Networking may be skipped with owner approval when a student has shown the needed skills. (2026-12-05)</p>
+</li>
+<li><p><strong>Sensitive topics in AP courses:</strong> deepfakes, voice cloning and AI&#39;s effect on jobs are in scope for these AP courses; safeguards live in lessons and projects. (2026-12-05)</p>
+</li>
+<li><p><strong>College Board alignment:</strong> each course&#39;s AI targets map to its College Board framework and are taught within it. (2026-12-05)</p>
+</li>
+<li><p><strong>Course curriculum overhaul:</strong> its own phase (Phase 1B), right after Phase 1. Each course repo holds the whole course, AI and non-AI. <code>ai-edu</code> holds what, why and how assessed; course repos hold how taught, linking back by target ID. (2026-12-05)</p>
+</li>
+<li><p><strong>Auto-deploy:</strong> the Spacefast Space is connected to <code>parallax-labs-hq/ai-edu</code>; every push to <code>main</code> publishes <code>site/dist/</code>. (2026-12-05)</p>
+</li>
+<li><p><strong>Phase 1 order:</strong> outline the CTE graduate profile and course targets first; the admin approval brief comes after and summarizes them. (2026-12-05)</p>
+</li>
+<li><p><strong>Working in phases:</strong> each phase runs in its own chat and ends with a handoff (see <code>CLAUDE.md</code>). (2026-12-05)</p>
+</li>
+<li><p><strong>Research base:</strong> start with AI4K12, AILit and UNESCO; stay open to new research and update outcomes as it emerges. (2026-12-05)</p>
+</li>
+<li><p><strong>Audience priority:</strong> the CTE administrator comes first, since she approves adoption. (2026-12-05)</p>
+</li>
+<li><p><strong>Sharing and licensing:</strong> fully open source and public, under the MIT License. (2026-12-05)</p>
+</li>
+<li><p><strong>TK or K?</strong> The guide starts at TK. Planning still runs backward from grade 12. (2026-12-05)</p>
+</li>
+<li><p><strong>First CTE sector:</strong> ICT, which is transitioning to the Digital Technology career cluster. (2026-12-05)</p>
+</li>
+<li><p><strong>Lead pathway:</strong> the combined AP CSP → AP Networking → AP Cybersecurity pathway, planned as it runs starting next school year. (2026-12-05)</p>
+</li>
+<li><p><strong>Website:</strong> Phase 0 publishes everything to a Spacefast-hosted site with Medium-style articles and a left nav, live at parallax-labs.org/ai-edu. (2026-12-05)</p>
+</li>
+<li><p><strong>CTE independence:</strong> CTE learning targets are a separate track from the general guide, so Phase 1 (CTE) goes first without waiting for the general profile. (2026-12-05)</p>
+</li>
+<li><p><strong>Build order:</strong> Phase 1 CTE pathway, Phase 2 high school (math first), Phase 3 grades 8 down to TK; rationale, rubrics and stakeholder docs built alongside. (2026-12-05)</p>
+</li>
+<li><p><strong>Course grade windows:</strong> AP CSP 9–10, AP Networking 10–11, AP Cybersecurity 11–12; outcomes tied to courses, not grades. (2026-12-05)</p>
+</li>
+</ul>
+<h2 id="10-change-log">10. Change log</h2>
+<ul>
+<li>2026-12-05 — v0.1 initial draft from kickoff conversation.</li>
+<li>2026-12-05 — v0.2 guide starts at TK; first CTE profile targets ICT → Digital Technology.</li>
+<li>2026-12-05 — v0.3 CTE profile leads with the combined AP CSP → AP Networking → AP Cybersecurity pathway.</li>
+<li>2026-12-05 — v0.4 planned for next year&#39;s combined pathway; flexible two-grade window per course.</li>
+<li>2026-12-05 — v0.5 phased build order; rationale, rubrics and stakeholder docs now in scope.</li>
+<li>2026-12-05 — v0.6 CTE profile is a self-contained track, separate from the general profile.</li>
+<li>2026-12-05 — v0.7 resolved open questions: living research base, admin-first audience, MIT License.</li>
+<li>2026-12-05 — v0.8 added Phase 0: website on Spacefast built from repo markdown.</li>
+<li>2026-12-05 — v0.9 Phase 0 complete: website live at parallax-labs.org/ai-edu with dashboard theme and logo; Phase 1 order set; course repos noted.</li>
+<li>2026-12-05 — v0.10 Phase 1 started. Settled open question 1: course overhaul is Phase 1B (whole course per repo); what-vs-how split between <code>ai-edu</code> and course repos.</li>
+<li>2026-12-05 — v0.11 Sources re-checked: added CSTA 2026 standards, College Board course frameworks, NICE AI Security and NIST Cyber AI Profile; AILit domains updated to final names. Course sequence builds (AP Networking skippable with owner approval). Students use district-provisioned AI tools, named by type.</li>
+<li>2026-12-05 — v0.12 Added the Source Library: cited sources are saved in the repo when licensing allows, and archived as snapshots otherwise.</li>
+<li>2026-12-05 — v0.13 Phase 1 complete: CTE graduate profile, 20 course targets mapped to College Board frameworks, scope and sequence, rationale, rubrics, AI tool access, administrator brief and Source Library published. Open questions for Phase 1B recorded.</li>
+<li>2026-12-05 — v0.14 Phase 1B started. Settled the Phase 1B setup question: build order (CSP → Networking → Cybersecurity), folder-per-unit lesson template, and use of College Board resources. Source Library archiver can now try backup download links.</li>
+<li>2026-12-05 — v0.15 AP CSP course outline approved and course repo set up; Unit 1 drafted for owner review.</li>
+<li>2026-12-06 — v0.16 AP CSP course drafted in full (Units 1–5 and the AI Create Project) in <code>parallax-labs-hq/apcsp-course-repo</code>, and published as draft pages on the website. Added the BLS Occupational Outlook Handbook to the Source Library.</li>
+<li>2026-12-06 — v0.17 AP Networking course drafted in full (Units 1–4, lab safety and setup, skip check) in <code>parallax-labs-hq/apnet-course-repo</code>, and published as draft pages on the website. Added MikroTik&#39;s CHR licensing page to the Source Library.</li>
+<li>2026-12-06 — v0.18 AP Cybersecurity course drafted in full (Units 1–6, attack-lab safety, lab platform, tested Python lab tools including a mock vulnerable AI app for the SEC-3 prompt-injection lab) in <code>parallax-labs-hq/apsec-course-repo</code>, and published as draft pages on the website. All 24 College Board topics and SEC-1 to SEC-7 are mapped. SEC-6 and SEC-7 &quot;Where taught&quot; now point to Unit 6 (after the AP Exam), as approved in the outline.</li>
+<li>2026-12-06 — v0.19 Phase 1B complete: all three courses approved and published as course sections on the website. Open questions for Phase 2 recorded (§ 9 items 5 and 7).</li>
+<li>2026-12-06 — v0.20 Saved the final AILit Framework PDF (CC BY 4.0, from the owner) to the Source Library, with the framework site&#39;s download link added. The left navigation now folds into collapsible sections.</li>
+<li>2026-12-06 — v0.21 Phase 2 started. Settled the Phase 2 setup: Integrated Math 1 first, lessons in a new course repo (<code>parallax-labs-hq/math1-course-repo</code>) published as a course section, mapped to the CA CCSS for Mathematics; general graduate profile approved before the milestones.</li>
+<li>2026-12-06 — v0.22 Sources re-checked for Phase 2 (no changes to AI4K12, AILit, UNESCO or CSTA 2026; CDE&#39;s AI legislative report not yet posted). Added AB 1159, SB 1119, AB 2876, the Brookings California report and the CA CCSS for Mathematics to the Source Library. General graduate profile (G1–G8) approved and published; the general and CTE profiles do not overlap.</li>
+<li>2026-12-06 — v0.23 Started the Phase 2 administrator brief (<code>resources/stakeholders/admin-brief-general.md</code>) with &quot;Four purposes for AI in a school&quot; and the pitfalls of one solution for every purpose. Order set: G1–G8 rationale and rubrics before the milestones.</li>
+<li>2026-12-06 — v0.24 Published the rationale and four-level rubrics for G1–G8. Corrected the profile&#39;s AB 2876 wording: the law directs the commission to <em>consider</em> adding AI literacy when frameworks are next revised.</li>
+<li>2026-12-06 — v0.25 Published the grade 9–12 milestones (24, carried by Integrated Math 1–3). Recorded for Phase 3: G6 topics live in advisory or health time in TK–8.</li>
+<li>2026-12-06 — v0.26 Published the Integrated Math 1 AI targets (M1-1 to M1-8) and rubrics. The math course repo will hold the entire Integrated Math 1 course.</li>
+<li>2026-12-06 — v0.27 Set up <code>parallax-labs-hq/math1-course-repo</code> (course guide, templates, Unit 1 drafted) and published it as the Integrated Math 1 Course section. Added the AI tools page as the one exception to the tool-neutral rule (CLAUDE.md updated).</li>
+<li>2026-12-06 — v0.28 Published the AI tools page (<code>resources/ai-tools.md</code>): real products grouped by the four purposes and use-case, with age terms, school-account availability and free or offline options, all verified 2026-12-06. Published Integrated Math 1 Unit 2.</li>
+<li>2026-12-06 — v0.29 Integrated Math 1 course written in full in <code>parallax-labs-hq/math1-course-repo</code> (Units 1–6, about 157 days, every Mathematics I standard and M1 target mapped) and published as the Integrated Math 1 Course section. Units 1, 3 and 4 reviewed by the owner; Units 2, 5 and 6 drafted.</li>
+<li>2026-12-06 — v0.30 Phase 2 complete: administrator brief finished (request, outcomes, reasons, assessment, safety, what approval involves), family and student guides published, three glossary terms added. Open questions for Phase 3 recorded (§ 9 items 1, 3, 6, 8–10). Handoff written in <code>handoffs/phase-3.md</code>. Fixed two site-build link bugs: root-relative links (such as <code>/ap-csp-course/</code>) were sent to GitHub instead of the site page, and links to folders without a page (such as <code>handouts/</code>) went to missing files; they now point to the folder on GitHub.</li>
+<li>2026-12-07 — v0.31 Phase 3 started. Settled the Phase 3 setup: band order with approval per band; two routes for grades 6–8 (Math 6–8 AI lessons in this repo, and the Exploring Computer Science elective in <code>parallax-labs-hq/ecs-course-repo</code>); under-13 use limited to unplugged activities, teacher demonstrations and COPPA-compliant district tools; CSTA 2026 standard IDs for Phase 3; Integrated Math 2 and 3 after Phase 3; AI tools page re-verified each phase and semester. Archived the original ECS course hub in the ECS repo.</li>
+<li>2026-12-07 — v0.32 Phase 3 source check. No changes to AI4K12 (charts unchanged since 2024), AILit (final June 2026), UNESCO (2024) or the NIST Cyber AI Profile (still a draft). CDE&#39;s AI legislative report is now posted (watch list updated). CSTA 2026 &quot;AI in the Foundational Standards&quot; list added for Phase 3 standard IDs. COPPA&#39;s amended rule has applied since April 22, 2026. AI tools page age terms re-verified: the Gemini app and NotebookLM are open to all ages on Workspace for Education accounts, Copilot Student sign-ups reopened June 17, 2026, and a new note lists the tools that allow students under 13.</li>
+<li>2026-12-07 — v0.33 Grade 6–8 setup: three checkpoints (end of grades 6, 7 and 8) with one grade 6–8 rubric, Proficient at the end of grade 8 for both routes. Math 6–8 carries the milestones in every school; ECS is a grade 8 elective built from the owner&#39;s own ECS course, where students may train small models with no-account, on-device tools (no faces or voices).</li>
+<li>2026-12-07 — v0.34 Published the grade 6–8 milestones (24) and rubrics, with CSTA 2026 IDs confirmed against the full standards. Read CDE&#39;s AI legislative report (November 9, 2026): its K–12 AI literacy standards recommendation covers the same areas as G1–G8, and it urges protecting younger students&#39; relational learning, which supports the unplugged-first approach. Added &quot;classification&quot; and &quot;phishing&quot; to the glossary.</li>
+<li>2026-12-07 — v0.35 ECS course and AI Unit outlined and approved, pending the character: ECS follows the owner&#39;s project-based course (portfolio, PC builds, cybersecurity and CyberPatriot, Python, the AI Unit, robotics for the CSTEM Challenge) with Google Sites and CodeHS; the three-week AI Unit lives in <code>curriculum/6-8/ai-unit/</code> and also runs as a wheel elective for grades 6–8. Phase 3 paused for Phase UX-1, a side phase to design the guide&#39;s learning-robot character. Fixed a misplaced paragraph in the Phase 3 setup list.</li>
+<li>2026-12-07 — v0.36 Phase UX-1 decisions so far: a TK–12 family of learning robots (Blip, Ping, Jank, Proto), a new robot each year with students carrying their own instructions forward, end-of-year export and wipe, faces for Proto only, and art built from the owner&#39;s image-generator pictures (Blip and Proto approved). Added the Bot Builder team project and its 24 parts to the AP CSP course.</li>
+<li>2026-12-08 — v0.37 Renamed Phase X to Phase UX-1 and added a uniform document style to its scope, starting with Student Guides.</li>
+<li>2026-12-08 — v0.38 Settled the Student Guide document style (style guide, template, fonts and PDF tool in <code>resources/brand/documents/</code>) and rebuilt the Bot Builder student guide with it. Fixed the gradient logo mark so its crossbar renders. CLAUDE.md now points documents to the style guide.</li>
+<li>2026-12-08 — v0.39 Added Scenario and Project templates to the document style (a story box for scenarios; requirements, milestones and an AI-use box for projects). Students always get the PDF.</li>
+<li>2026-12-08 — v0.40 Closed Phase UX-1a (robot family, Blip and Proto, Student Guide, Scenario and Project styles). Split the rest into Phase UX-1b (finish the robots) and Phase UX-2 (convert course documents), each with a handoff; Phase 3 resumes after UX-1b.</li>
+<li>2026-12-08 — v0.41 Closed Phase UX-1b: Ping and Jank art and poses, both added to the document title bar, which now shows only the grade band under each robot; the character guide and reference sheet with 8 screen states; &quot;same brain, different shells&quot; and modular sprite sheets; Blip TK and Blip K; the AI Unit keeps the name Teach an AI; the robots appear on the website home page and grade band pages. Phase 3 resumes; Phase UX-2 can run before or after it.</li>
+<li>2026-12-08 — v0.42 Closed Phase UX-2: student PDFs for AP Networking&#39;s 4 scenarios, AP Cybersecurity&#39;s 4 scenarios and capstone, AP CSP&#39;s 3 unit projects and the AI Create Project, and the Integrated Math 1 data project; naming and title rules added to the style guide; Snapgram and WorstBuy named as AP Cybersecurity&#39;s lab companies; the website&#39;s headings now use Lexend. Lab Sheet and Handout styles wait for Phase UX-3; Phase 3 resumes.</li>
+<li>2026-12-08 — v0.43 Phase 3 scope: ECS&#39;s cybersecurity unit uses the Snapgram and WorstBuy lab companies; Phase 3 also builds a 12-week grade 7 wheel course (one of three spokes, with woodshop and animatronics), AI-related, hands-on and a preparation for ECS, in its own repo named later, starting with a brainstorm narrowed by age, resources and limits.</li>
+<li>2026-12-10 — v0.44 Phase 3 resumed. Grade 7 wheel and ECS redesigned as one pathway: the wheel is a 12-week feeder (about 90 students a year, goal of about 30 into ECS) where students intern at a robot company, built on the owner&#39;s Linkbots (&quot;the Factory&quot;); ECS becomes a year in which groups launch their own robot companies; the grade 6–8 robot becomes the platform they build on and will be renamed. Open source first for course tools. Recommended limits recorded for the charter&#39;s director. New outlines for both courses come next.</li>
+</ul>
+</div>
+  </article>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="/ai-edu/rubrics-ap-cybersecurity/"><span>Previous</span>Rubrics: AP Cybersecurity</a><span></span></nav>
+  <footer class="page-foot">
+    <a href="https://github.com/parallax-labs-hq/ai-edu/blob/main/SPEC.md">View or edit this page on GitHub</a>
+  </footer>
+</main>
+</body>
+</html>

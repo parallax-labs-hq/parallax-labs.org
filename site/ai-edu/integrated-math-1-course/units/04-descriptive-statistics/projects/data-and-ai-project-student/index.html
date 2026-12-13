@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data and AI Project · AI Education</title>
+<meta name="description" content="Unit 4 project · build a model, then check it">
+<meta property="og:title" content="Data and AI Project">
+<meta property="og:description" content="Unit 4 project · build a model, then check it">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#0f1020">
+<link rel="icon" href="/ai-edu/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/ai-edu/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/ai-edu/apple-touch-icon.png">
+<meta property="og:image" content="https://parallax-labs.org/ai-edu/logo-512.png">
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link rel="stylesheet" href="https://fonts.bunny.net/css?family=atkinson-hyperlegible:400,400i,700,700i|lexend:500,600,700&display=swap">
+<link rel="stylesheet" href="/ai-edu/styles.css">
+<script src="/ai-edu/app.js" defer></script>
+</head>
+<body class="page-integrated-math-1-course/units/04-descriptive-statistics/projects/data-and-ai-project-student">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="menu" type="button" aria-expanded="false" aria-controls="sidebar">
+    <span class="bars" aria-hidden="true"></span><span class="sr">Menu</span>
+  </button>
+  <a class="brand" href="/ai-edu/"><img src="/ai-edu/logo.svg" alt="" width="28" height="28">AI Education</a>
+</header>
+<aside id="sidebar" class="sidebar">
+  <a class="brand" href="/ai-edu/"><img src="/ai-edu/logo.svg" alt="" width="36" height="36"><span>AI Education</span><small>A TK–12 guide to teaching AI</small></a>
+  <nav aria-label="Guide"><details class="nav-section" open><summary><h2>Start here</h2></summary><ul><li><a href="/ai-edu/">Welcome</a></li><li><a href="/ai-edu/roadmap/">Roadmap</a></li></ul></details><details class="nav-section"><summary><h2>Phase 1 · CTE Pathway</h2></summary><ul><li><a href="/ai-edu/cte/">Pathway overview</a></li><li><a href="/ai-edu/cte-admin-brief/">Administrator brief</a></li><li><a href="/ai-edu/cte-graduate-profile/">Graduate profile</a></li><li><a href="/ai-edu/cte-ap-csp/">AP CSP targets</a></li><li><a href="/ai-edu/cte-ap-networking/">AP Networking targets</a></li><li><a href="/ai-edu/cte-ap-cybersecurity/">AP Cybersecurity targets</a></li><li><a href="/ai-edu/cte-scope-and-sequence/">Scope and sequence</a></li><li><a href="/ai-edu/cte-ai-tool-access/">AI tool access</a></li><li><a href="/ai-edu/cte-rationale/">Rationale</a></li></ul></details><details class="nav-section"><summary><h2>Phase 2 · High School</h2></summary><ul><li><a href="/ai-edu/admin-brief/">Administrator brief</a></li><li><a href="/ai-edu/family-guide/">Family guide</a></li><li><a href="/ai-edu/student-guide/">Student guide</a></li><li><a href="/ai-edu/graduate-profile/">General graduate profile</a></li><li><a href="/ai-edu/milestones/">Grade 9–12 milestones</a></li><li><a href="/ai-edu/rationale/">Rationale</a></li><li><a href="/ai-edu/rubrics-general/">Rubrics</a></li><li><a href="/ai-edu/integrated-math-1/">Integrated Math 1 targets</a></li><li><a href="/ai-edu/rubrics-integrated-math-1/">Integrated Math 1 rubrics</a></li></ul></details><details class="nav-section"><summary><h2>Phase 3 · Grades 8 to TK</h2></summary><ul><li><a href="/ai-edu/milestones-6-8/">Grade 6–8 milestones</a></li><li><a href="/ai-edu/rubrics-6-8/">Grade 6–8 rubrics</a></li></ul></details><details class="nav-section"><summary><h2>AP CSP Course</h2></summary><ul><li><a href="/ai-edu/ap-csp-course/">Course overview</a></li><li><details class="nav-sub"><summary>Course guide</summary><ul><li><a href="/ai-edu/ap-csp-course/course-guide/ai-in-this-course/">AI in This Course</a></li><li><a href="/ai-edu/ap-csp-course/course-guide/cb-resources/">College Board Resources</a></li><li><a href="/ai-edu/ap-csp-course/course-guide/pacing/">Pacing — AP CSP, 2027–28</a></li><li><a href="/ai-edu/ap-csp-course/course-guide/standards-map/">Standards Map</a></li></ul></details></li><li><a href="/ai-edu/ap-csp-course/units/01-purposeful-apps/">Unit 1 · Creating Purposeful Apps and Programs</a></li><li><a href="/ai-edu/ap-csp-course/units/02-selection-and-iteration/">Unit 2 · Building Solutions Using Selection and Iteration</a></li><li><a href="/ai-edu/ap-csp-course/units/03-lists-and-procedures/">Unit 3 · Developing with Abstraction Using Lists and Procedures</a></li><li><a href="/ai-edu/ap-csp-course/units/04-internet-data-and-ai/">Unit 4 · Making Data-Driven Decisions Using the Internet and AI</a></li><li><a href="/ai-edu/ap-csp-course/units/05-computing-technologies/">Unit 5 · Exploring Computing Technologies (optional, after the AP Exam)</a></li><li><a href="/ai-edu/ap-csp-course/projects/ai-create-project/">AI Create Project</a></li><li><a href="/ai-edu/ap-csp-course/projects/bot-builder/">Project · Bot Builder (team build with a Kanban board)</a></li></ul></details><details class="nav-section"><summary><h2>AP Networking Course</h2></summary><ul><li><a href="/ai-edu/ap-networking-course/">Course overview</a></li><li><details class="nav-sub"><summary>Course guide</summary><ul><li><a href="/ai-edu/ap-networking-course/course-guide/ai-in-this-course/">AI in This Course</a></li><li><a href="/ai-edu/ap-networking-course/course-guide/cb-resources/">College Board Resources</a></li><li><a href="/ai-edu/ap-networking-course/course-guide/lab-safety-and-setup/">Lab Safety and Setup</a></li><li><a href="/ai-edu/ap-networking-course/course-guide/pacing/">Pacing — AP Networking, 2027–28</a></li><li><a href="/ai-edu/ap-networking-course/course-guide/skip-check/">Skip Check: NET-1 to NET-5</a></li><li><a href="/ai-edu/ap-networking-course/course-guide/standards-map/">Standards Map</a></li></ul></details></li><li><a href="/ai-edu/ap-networking-course/units/01-my-connections/">Unit 1 · Managing My Connections</a></li><li><a href="/ai-edu/ap-networking-course/units/02-my-shared-connections/">Unit 2 · Managing My Shared Connections</a></li><li><a href="/ai-edu/ap-networking-course/units/03-many-connections/">Unit 3 · Managing Many Connections</a></li><li><a href="/ai-edu/ap-networking-course/units/04-global-connections/">Unit 4 · Managing Our Global Connections</a></li></ul></details><details class="nav-section"><summary><h2>AP Cybersecurity Course</h2></summary><ul><li><a href="/ai-edu/ap-cybersecurity-course/">Course overview</a></li><li><details class="nav-sub"><summary>Course guide</summary><ul><li><a href="/ai-edu/ap-cybersecurity-course/course-guide/ai-in-this-course/">AI in This Course</a></li><li><a href="/ai-edu/ap-cybersecurity-course/course-guide/attack-lab-safety/">Attack-Lab Safety</a></li><li><a href="/ai-edu/ap-cybersecurity-course/course-guide/cb-resources/">College Board Resources</a></li><li><a href="/ai-edu/ap-cybersecurity-course/course-guide/lab-company/">The Lab Companies: Snapgram and WorstBuy</a></li><li><a href="/ai-edu/ap-cybersecurity-course/course-guide/lab-platform/">Lab Platform: The Isolated Cyber Lab</a></li><li><a href="/ai-edu/ap-cybersecurity-course/course-guide/pacing/">Pacing — AP Cybersecurity, 2027–28</a></li><li><a href="/ai-edu/ap-cybersecurity-course/course-guide/standards-map/">Standards Map</a></li></ul></details></li><li><a href="/ai-edu/ap-cybersecurity-course/units/01-introduction-to-security/">Unit 1 · Introduction to Security</a></li><li><a href="/ai-edu/ap-cybersecurity-course/units/02-securing-spaces/">Unit 2 · Securing Spaces</a></li><li><a href="/ai-edu/ap-cybersecurity-course/units/03-securing-networks/">Unit 3 · Securing Networks</a></li><li><a href="/ai-edu/ap-cybersecurity-course/units/04-securing-devices/">Unit 4 · Securing Devices</a></li><li><a href="/ai-edu/ap-cybersecurity-course/units/05-securing-applications-and-data/">Unit 5 · Securing Applications and Data</a></li><li><a href="/ai-edu/ap-cybersecurity-course/units/06-after-the-exam/">Unit 6 · After the Exam</a></li></ul></details><details class="nav-section" open><summary><h2>Integrated Math 1 Course</h2></summary><ul><li><a href="/ai-edu/integrated-math-1-course/">Course overview</a></li><li><details class="nav-sub"><summary>Course guide</summary><ul><li><a href="/ai-edu/integrated-math-1-course/course-guide/ai-in-this-course/">AI in This Course</a></li><li><a href="/ai-edu/integrated-math-1-course/course-guide/assessment/">Assessment</a></li><li><a href="/ai-edu/integrated-math-1-course/course-guide/pacing/">Pacing — Integrated Math 1</a></li><li><a href="/ai-edu/integrated-math-1-course/course-guide/standards-map/">Standards Map</a></li></ul></details></li><li><a href="/ai-edu/integrated-math-1-course/units/01-relationships-between-quantities/">Unit 1 · Relationships Between Quantities</a></li><li><a href="/ai-edu/integrated-math-1-course/units/02-linear-and-exponential-relationships/">Unit 2 · Linear and Exponential Relationships</a></li><li><a href="/ai-edu/integrated-math-1-course/units/03-reasoning-with-equations/">Unit 3 · Reasoning with Equations</a></li><li><a href="/ai-edu/integrated-math-1-course/units/04-descriptive-statistics/" aria-current="page">Unit 4 · Descriptive Statistics</a></li><li><a href="/ai-edu/integrated-math-1-course/units/05-congruence-proof-constructions/">Unit 5 · Congruence, Proof and Constructions</a></li><li><a href="/ai-edu/integrated-math-1-course/units/06-coordinates-algebra-and-geometry/">Unit 6 · Connecting Algebra and Geometry Through Coordinates</a></li></ul></details><details class="nav-section"><summary><h2>Resources</h2></summary><ul><li><a href="/ai-edu/glossary/">Glossary</a></li><li><a href="/ai-edu/ai-tools/">AI tools by purpose</a></li><li><a href="/ai-edu/sources/">Source library</a></li><li><a href="/ai-edu/rubrics-ap-csp/">Rubrics: AP CSP</a></li><li><a href="/ai-edu/rubrics-ap-networking/">Rubrics: AP Networking</a></li><li><a href="/ai-edu/rubrics-ap-cybersecurity/">Rubrics: AP Cybersecurity</a></li></ul></details><details class="nav-section"><summary><h2>About the project</h2></summary><ul><li><a href="/ai-edu/spec/">Project spec</a></li></ul></details></nav>
+  <p class="side-foot"><a href="/">Parallax Labs</a> · <a href="https://github.com/parallax-labs-hq/ai-edu">Source on GitHub</a> · MIT License</p>
+</aside>
+<div class="scrim" hidden></div>
+<main id="main">
+  <article>
+    <p class="kicker">Integrated Math 1 Course</p>
+    <h1>Data and AI Project</h1>
+    <p class="subtitle">Unit 4 project · build a model, then check it</p>
+    <p class="meta">Updated Dec 8, 2026 · 5 min read</p>
+    <p class="course-note">This page is published from the <a href="https://github.com/parallax-labs-hq/math1-course-repo">course repository</a>, which is the source of truth.</p>
+    <div class="prose"><blockquote>
+<p><strong>Your mission</strong></p>
+<p>Companies build AI models from data. You will build one too: a <strong>linear model</strong> that makes predictions from a data set. Then check it the way a careful engineer would: how big its errors are, whom it might serve badly, and what it can&#39;t tell us.</p>
+<p>You hand in a <strong>model report</strong> that someone could use to decide whether to trust your model.</p>
+</blockquote>
+<h2 id="what-youll-make">What you&#39;ll make</h2>
+<p>A <strong>model report</strong>, one or two pages or a five-slide presentation, with these eight sections:</p>
+<ol>
+<li><strong>The data:</strong> where it came from, what each variable means (with units), and who or what is missing from it.</li>
+<li><strong>The model:</strong> a scatter plot, the line of best fit, r, and the slope and intercept explained in context.</li>
+<li><strong>The error:</strong> residuals, a residual plot, and a typical error size.</li>
+<li><strong>A prediction:</strong> one prediction with an error range, at sensible accuracy, and one prediction you would <strong>not</strong> trust, with the reason.</li>
+<li><strong>A fairness check:</strong> split the data by its group column and compare the model&#39;s errors for each group, using center and spread. Which group does the model serve worse?</li>
+<li><strong>A caution:</strong> one way the model could mislead someone, including correlation and causation.</li>
+<li><strong>How it learned:</strong> two or three sentences on how the computer found your line.</li>
+<li><strong>AI-use disclosure,</strong> if you used AI to explain a concept.</li>
+</ol>
+<h2 id="requirements">Requirements</h2>
+<p>Every report must have these:</p>
+<ul>
+<li><input disabled="" type="checkbox"> <strong>All eight sections</strong> (section 8 only if you used AI).</li>
+<li><input disabled="" type="checkbox"> <strong>Units and sensible accuracy</strong> on every number.</li>
+<li><input disabled="" type="checkbox"> <strong>Labeled graphs:</strong> every graph has a title and labeled axes.</li>
+<li><input disabled="" type="checkbox"> <strong>Your own analysis.</strong> The model, the numbers and the writing are yours.</li>
+</ul>
+<h2 id="your-choices">Your choices</h2>
+<table>
+<thead>
+<tr>
+<th>You choose</th>
+<th>Options</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Your data set</td>
+<td><strong><a href="https://github.com/parallax-labs-hq/math1-course-repo/blob/main/units/04-descriptive-statistics/projects/data/bike-share-rides.csv">Bike-share rides</a>:</strong> ride distance (km) and ride time (min); groups &quot;regular bike&quot; and &quot;e-bike.&quot; <strong><a href="https://github.com/parallax-labs-hq/math1-course-repo/blob/main/units/04-descriptive-statistics/projects/data/plant-growth.csv">Plant growth</a>:</strong> hours of light per day and growth per week (cm); groups &quot;greenhouse A&quot; and &quot;greenhouse B.&quot; <strong><a href="https://github.com/parallax-labs-hq/math1-course-repo/blob/main/units/04-descriptive-statistics/projects/data/phone-batteries.csv">Phone batteries</a>:</strong> screen-on time (h) and battery used (%); groups &quot;phone model X&quot; and &quot;phone model Y.&quot;</td>
+</tr>
+<tr>
+<td>Report format</td>
+<td>One or two pages, or five slides</td>
+</tr>
+<tr>
+<td>If you finish early</td>
+<td>A published, public data set your teacher approves</td>
+</tr>
+</tbody></table>
+<p>All three data sets are made up and anonymous, and open in any spreadsheet.</p>
+<h2 id="milestones">Milestones</h2>
+<table>
+<thead>
+<tr>
+<th>Milestone</th>
+<th>Due</th>
+<th>What&#39;s done by then</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1 · The data</td>
+<td>Day 1</td>
+<td>Data set chosen; variables described; who or what is missing (section 1)</td>
+</tr>
+<tr>
+<td>2 · The model</td>
+<td>Day 2</td>
+<td>Scatter plot, line, r, slope and intercept (section 2)</td>
+</tr>
+<tr>
+<td>3 · Error and prediction</td>
+<td>Day 3</td>
+<td>Residuals and prediction with error range, plus one prediction you wouldn&#39;t trust (sections 3–4)</td>
+</tr>
+<tr>
+<td>4 · Fairness and caution</td>
+<td>Day 4</td>
+<td>Fairness check, caution and how it learned (sections 5–7)</td>
+</tr>
+<tr>
+<td>5 · Final report</td>
+<td>Day 5</td>
+<td>Report finished; short gallery walk</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p><strong>AI use</strong></p>
+<p>This project needs no AI. You may use your district-provisioned chat assistant only to explain a concept you&#39;re stuck on, such as what a residual means. AI may not do the analysis or write any part of the report. Disclose any use with the class <a href="https://github.com/parallax-labs-hq/math1-course-repo/blob/main/units/01-relationships-between-quantities/handouts/ai-use-disclosure.md">AI-use disclosure</a>.</p>
+</blockquote>
+<h2 id="questions-to-plan-with">Questions to plan with</h2>
+<ol>
+<li>What does one row of your data set describe, and who or what is not in it?</li>
+<li>Does a straight line fit your scatter plot well? How can you tell?</li>
+<li>Where does your model make its biggest errors?</li>
+<li>Would you trust a prediction far outside your data? Why or why not?</li>
+<li>If one group in the data is small, what might that mean for the model&#39;s errors for that group?</li>
+</ol>
+<h2 id="toolbox">Toolbox</h2>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>What it&#39;s for</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A spreadsheet&#39;s scatter chart and trendline</td>
+<td>Your plot and line of best fit</td>
+</tr>
+<tr>
+<td><code>SLOPE</code>, <code>INTERCEPT</code> and <code>CORREL</code></td>
+<td>The line&#39;s numbers and r</td>
+</tr>
+<tr>
+<td>A residual column: actual minus predicted</td>
+<td>Your errors and residual plot</td>
+</tr>
+<tr>
+<td><code>AVERAGE</code>, <code>MEDIAN</code> and <code>STDEV</code> with a filter by group</td>
+<td>Comparing errors for each group</td>
+</tr>
+<tr>
+<td>Your notes from Lessons 4.5 to 4.10</td>
+<td>Fitting, residuals, correlation and lopsided data</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p><strong>Heads up</strong></p>
+<p>Use only the class data sets or a public data set your teacher approves. Never collect or use data about people in our class.</p>
+</blockquote>
+<h2 id="turn-in">Turn in</h2>
+<ul>
+<li><input disabled="" type="checkbox"> Your model report, with all its sections.</li>
+<li><input disabled="" type="checkbox"> Your spreadsheet.</li>
+<li><input disabled="" type="checkbox"> Your AI-use disclosure, if you used AI.</li>
+<li><input disabled="" type="checkbox"> Your reflection, typed in the boxes below.</li>
+</ul>
+<h2 id="reflection">Reflection</h2>
+<ol>
+<li>Would you let a company use your model to make decisions? For whom, and when not?</li>
+<li>What did the fairness check show, and what data would you add to fix it?</li>
+<li>How is the way your computer found the line like the way an AI model learns?</li>
+</ol>
+<h2 id="how-youll-be-scored">How you&#39;ll be scored</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Beginning</th>
+<th>Developing</th>
+<th>Proficient</th>
+<th>Advanced</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Model and error</td>
+<td>A prediction from a graph, with no model or no mention of error</td>
+<td>A line and a prediction, but slope, intercept, residuals or r misread, or correlation treated as causation</td>
+<td>A linear model with slope and intercept explained in context with units; error described with residuals and r; correlation is not causation</td>
+<td>Compares two models for the same data using residuals and says which one an AI system should use</td>
+</tr>
+<tr>
+<td>How it learned</td>
+<td>Treats the line as a given formula, or says AI &quot;knows&quot; the answer</td>
+<td>Says the line came from data, but can&#39;t explain what &quot;best&quot; fit means</td>
+<td>Explains learning as reducing error, and how the fit changes when data is added</td>
+<td>Predicts how a new data point will move the line, tests it and explains the result</td>
+</tr>
+<tr>
+<td>Fairness check</td>
+<td>No difference between groups found</td>
+<td>A difference noticed, not connected to the data</td>
+<td>Groups compared by center and spread; shows which group gets larger errors, who is affected, and what data to add</td>
+<td>Predicts how the added data would change the errors, and checks it</td>
+</tr>
+<tr>
+<td>Report quality</td>
+<td>Sections missing</td>
+<td>Most sections; units or labels missing</td>
+<td>All sections, with units, sensible accuracy and labeled graphs</td>
+<td>Clear enough for someone to decide whether to trust the model</td>
+</tr>
+</tbody></table>
+<p>Credits: the three data sets were made up for this course and are shared under the MIT License. Part of the AI Education guide · <a href="https://parallax-labs.org/ai-edu/">parallax-labs.org/ai-edu</a></p>
+</div>
+  </article>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="/ai-edu/integrated-math-1-course/units/04-descriptive-statistics/lesson-10-lopsided-data/"><span>Previous</span>Lesson 4.10 · Lopsided Data</a><a class="next" href="/ai-edu/integrated-math-1-course/units/04-descriptive-statistics/projects/data-and-ai-project/"><span>Next</span>Project · Data and AI: Build a Model, Then Check It</a></nav>
+  <footer class="page-foot">
+    <a href="https://github.com/parallax-labs-hq/math1-course-repo/blob/main/units/04-descriptive-statistics/projects/data-and-ai-project-student.md">View or edit this page on GitHub</a>
+  </footer>
+</main>
+</body>
+</html>

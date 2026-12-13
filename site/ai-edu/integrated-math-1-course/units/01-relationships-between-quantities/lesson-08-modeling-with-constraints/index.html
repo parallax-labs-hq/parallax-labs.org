@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 1.8 · Modeling with Equations and Constraints · AI Education</title>
+<meta name="description" content="An open-source, vertically aligned TK–12 curriculum guide for teaching artificial intelligence.">
+<meta property="og:title" content="Lesson 1.8 · Modeling with Equations and Constraints">
+<meta property="og:description" content="An open-source, vertically aligned TK–12 curriculum guide for teaching artificial intelligence.">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#0f1020">
+<link rel="icon" href="/ai-edu/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/ai-edu/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/ai-edu/apple-touch-icon.png">
+<meta property="og:image" content="https://parallax-labs.org/ai-edu/logo-512.png">
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link rel="stylesheet" href="https://fonts.bunny.net/css?family=atkinson-hyperlegible:400,400i,700,700i|lexend:500,600,700&display=swap">
+<link rel="stylesheet" href="/ai-edu/styles.css">
+<script src="/ai-edu/app.js" defer></script>
+</head>
+<body class="page-integrated-math-1-course/units/01-relationships-between-quantities/lesson-08-modeling-with-constraints">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="menu" type="button" aria-expanded="false" aria-controls="sidebar">
+    <span class="bars" aria-hidden="true"></span><span class="sr">Menu</span>
+  </button>
+  <a class="brand" href="/ai-edu/"><img src="/ai-edu/logo.svg" alt="" width="28" height="28">AI Education</a>
+</header>
+<aside id="sidebar" class="sidebar">
+  <a class="brand" href="/ai-edu/"><img src="/ai-edu/logo.svg" alt="" width="36" height="36"><span>AI Education</span><small>A TK–12 guide to teaching AI</small></a>
+  <nav aria-label="Guide"><details class="nav-section" open><summary><h2>Start here</h2></summary><ul><li><a href="/ai-edu/">Welcome</a></li><li><a href="/ai-edu/roadmap/">Roadmap</a></li></ul></details><details class="nav-section"><summary><h2>Phase 1 · CTE Pathway</h2></summary><ul><li><a href="/ai-edu/cte/">Pathway overview</a></li><li><a href="/ai-edu/cte-admin-brief/">Administrator brief</a></li><li><a href="/ai-edu/cte-graduate-profile/">Graduate profile</a></li><li><a href="/ai-edu/cte-ap-csp/">AP CSP targets</a></li><li><a href="/ai-edu/cte-ap-networking/">AP Networking targets</a></li><li><a href="/ai-edu/cte-ap-cybersecurity/">AP Cybersecurity targets</a></li><li><a href="/ai-edu/cte-scope-and-sequence/">Scope and sequence</a></li><li><a href="/ai-edu/cte-ai-tool-access/">AI tool access</a></li><li><a href="/ai-edu/cte-rationale/">Rationale</a></li></ul></details><details class="nav-section"><summary><h2>Phase 2 · High School</h2></summary><ul><li><a href="/ai-edu/admin-brief/">Administrator brief</a></li><li><a href="/ai-edu/family-guide/">Family guide</a></li><li><a href="/ai-edu/student-guide/">Student guide</a></li><li><a href="/ai-edu/graduate-profile/">General graduate profile</a></li><li><a href="/ai-edu/milestones/">Grade 9–12 milestones</a></li><li><a href="/ai-edu/rationale/">Rationale</a></li><li><a href="/ai-edu/rubrics-general/">Rubrics</a></li><li><a href="/ai-edu/integrated-math-1/">Integrated Math 1 targets</a></li><li><a href="/ai-edu/rubrics-integrated-math-1/">Integrated Math 1 rubrics</a></li></ul></details><details class="nav-section"><summary><h2>Phase 3 · Grades 8 to TK</h2></summary><ul><li><a href="/ai-edu/milestones-6-8/">Grade 6–8 milestones</a></li><li><a href="/ai-edu/rubrics-6-8/">Grade 6–8 rubrics</a></li></ul></details><details class="nav-section"><summary><h2>AP CSP Course</h2></summary><ul><li><a href="/ai-edu/ap-csp-course/">Course overview</a></li><li><details class="nav-sub"><summary>Course guide</summary><ul><li><a href="/ai-edu/ap-csp-course/course-guide/ai-in-this-course/">AI in This Course</a></li><li><a href="/ai-edu/ap-csp-course/course-guide/cb-resources/">College Board Resources</a></li><li><a href="/ai-edu/ap-csp-course/course-guide/pacing/">Pacing — AP CSP, 2027–28</a></li><li><a href="/ai-edu/ap-csp-course/course-guide/standards-map/">Standards Map</a></li></ul></details></li><li><a href="/ai-edu/ap-csp-course/units/01-purposeful-apps/">Unit 1 · Creating Purposeful Apps and Programs</a></li><li><a href="/ai-edu/ap-csp-course/units/02-selection-and-iteration/">Unit 2 · Building Solutions Using Selection and Iteration</a></li><li><a href="/ai-edu/ap-csp-course/units/03-lists-and-procedures/">Unit 3 · Developing with Abstraction Using Lists and Procedures</a></li><li><a href="/ai-edu/ap-csp-course/units/04-internet-data-and-ai/">Unit 4 · Making Data-Driven Decisions Using the Internet and AI</a></li><li><a href="/ai-edu/ap-csp-course/units/05-computing-technologies/">Unit 5 · Exploring Computing Technologies (optional, after the AP Exam)</a></li><li><a href="/ai-edu/ap-csp-course/projects/ai-create-project/">AI Create Project</a></li><li><a href="/ai-edu/ap-csp-course/projects/bot-builder/">Project · Bot Builder (team build with a Kanban board)</a></li></ul></details><details class="nav-section"><summary><h2>AP Networking Course</h2></summary><ul><li><a href="/ai-edu/ap-networking-course/">Course overview</a></li><li><details class="nav-sub"><summary>Course guide</summary><ul><li><a href="/ai-edu/ap-networking-course/course-guide/ai-in-this-course/">AI in This Course</a></li><li><a href="/ai-edu/ap-networking-course/course-guide/cb-resources/">College Board Resources</a></li><li><a href="/ai-edu/ap-networking-course/course-guide/lab-safety-and-setup/">Lab Safety and Setup</a></li><li><a href="/ai-edu/ap-networking-course/course-guide/pacing/">Pacing — AP Networking, 2027–28</a></li><li><a href="/ai-edu/ap-networking-course/course-guide/skip-check/">Skip Check: NET-1 to NET-5</a></li><li><a href="/ai-edu/ap-networking-course/course-guide/standards-map/">Standards Map</a></li></ul></details></li><li><a href="/ai-edu/ap-networking-course/units/01-my-connections/">Unit 1 · Managing My Connections</a></li><li><a href="/ai-edu/ap-networking-course/units/02-my-shared-connections/">Unit 2 · Managing My Shared Connections</a></li><li><a href="/ai-edu/ap-networking-course/units/03-many-connections/">Unit 3 · Managing Many Connections</a></li><li><a href="/ai-edu/ap-networking-course/units/04-global-connections/">Unit 4 · Managing Our Global Connections</a></li></ul></details><details class="nav-section"><summary><h2>AP Cybersecurity Course</h2></summary><ul><li><a href="/ai-edu/ap-cybersecurity-course/">Course overview</a></li><li><details class="nav-sub"><summary>Course guide</summary><ul><li><a href="/ai-edu/ap-cybersecurity-course/course-guide/ai-in-this-course/">AI in This Course</a></li><li><a href="/ai-edu/ap-cybersecurity-course/course-guide/attack-lab-safety/">Attack-Lab Safety</a></li><li><a href="/ai-edu/ap-cybersecurity-course/course-guide/cb-resources/">College Board Resources</a></li><li><a href="/ai-edu/ap-cybersecurity-course/course-guide/lab-company/">The Lab Companies: Snapgram and WorstBuy</a></li><li><a href="/ai-edu/ap-cybersecurity-course/course-guide/lab-platform/">Lab Platform: The Isolated Cyber Lab</a></li><li><a href="/ai-edu/ap-cybersecurity-course/course-guide/pacing/">Pacing — AP Cybersecurity, 2027–28</a></li><li><a href="/ai-edu/ap-cybersecurity-course/course-guide/standards-map/">Standards Map</a></li></ul></details></li><li><a href="/ai-edu/ap-cybersecurity-course/units/01-introduction-to-security/">Unit 1 · Introduction to Security</a></li><li><a href="/ai-edu/ap-cybersecurity-course/units/02-securing-spaces/">Unit 2 · Securing Spaces</a></li><li><a href="/ai-edu/ap-cybersecurity-course/units/03-securing-networks/">Unit 3 · Securing Networks</a></li><li><a href="/ai-edu/ap-cybersecurity-course/units/04-securing-devices/">Unit 4 · Securing Devices</a></li><li><a href="/ai-edu/ap-cybersecurity-course/units/05-securing-applications-and-data/">Unit 5 · Securing Applications and Data</a></li><li><a href="/ai-edu/ap-cybersecurity-course/units/06-after-the-exam/">Unit 6 · After the Exam</a></li></ul></details><details class="nav-section" open><summary><h2>Integrated Math 1 Course</h2></summary><ul><li><a href="/ai-edu/integrated-math-1-course/">Course overview</a></li><li><details class="nav-sub"><summary>Course guide</summary><ul><li><a href="/ai-edu/integrated-math-1-course/course-guide/ai-in-this-course/">AI in This Course</a></li><li><a href="/ai-edu/integrated-math-1-course/course-guide/assessment/">Assessment</a></li><li><a href="/ai-edu/integrated-math-1-course/course-guide/pacing/">Pacing — Integrated Math 1</a></li><li><a href="/ai-edu/integrated-math-1-course/course-guide/standards-map/">Standards Map</a></li></ul></details></li><li><a href="/ai-edu/integrated-math-1-course/units/01-relationships-between-quantities/" aria-current="page">Unit 1 · Relationships Between Quantities</a></li><li><a href="/ai-edu/integrated-math-1-course/units/02-linear-and-exponential-relationships/">Unit 2 · Linear and Exponential Relationships</a></li><li><a href="/ai-edu/integrated-math-1-course/units/03-reasoning-with-equations/">Unit 3 · Reasoning with Equations</a></li><li><a href="/ai-edu/integrated-math-1-course/units/04-descriptive-statistics/">Unit 4 · Descriptive Statistics</a></li><li><a href="/ai-edu/integrated-math-1-course/units/05-congruence-proof-constructions/">Unit 5 · Congruence, Proof and Constructions</a></li><li><a href="/ai-edu/integrated-math-1-course/units/06-coordinates-algebra-and-geometry/">Unit 6 · Connecting Algebra and Geometry Through Coordinates</a></li></ul></details><details class="nav-section"><summary><h2>Resources</h2></summary><ul><li><a href="/ai-edu/glossary/">Glossary</a></li><li><a href="/ai-edu/ai-tools/">AI tools by purpose</a></li><li><a href="/ai-edu/sources/">Source library</a></li><li><a href="/ai-edu/rubrics-ap-csp/">Rubrics: AP CSP</a></li><li><a href="/ai-edu/rubrics-ap-networking/">Rubrics: AP Networking</a></li><li><a href="/ai-edu/rubrics-ap-cybersecurity/">Rubrics: AP Cybersecurity</a></li></ul></details><details class="nav-section"><summary><h2>About the project</h2></summary><ul><li><a href="/ai-edu/spec/">Project spec</a></li></ul></details></nav>
+  <p class="side-foot"><a href="/">Parallax Labs</a> · <a href="https://github.com/parallax-labs-hq/ai-edu">Source on GitHub</a> · MIT License</p>
+</aside>
+<div class="scrim" hidden></div>
+<main id="main">
+  <article>
+    <p class="kicker">Integrated Math 1 Course</p>
+    <h1>Lesson 1.8 · Modeling with Equations and Constraints</h1>
+    
+    <p class="meta">3 min read</p>
+    <p class="course-note">This page is published from the <a href="https://github.com/parallax-labs-hq/math1-course-repo">course repository</a>, which is the source of truth.</p>
+    <div class="prose"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Unit</strong></td>
+<td>1 · Relationships Between Quantities</td>
+</tr>
+<tr>
+<td><strong>Duration</strong></td>
+<td>3 periods, 50 min</td>
+</tr>
+<tr>
+<td><strong>Math I standards</strong></td>
+<td>A-CED.1 (CA), A-CED.2, A-CED.3 (linear)</td>
+</tr>
+<tr>
+<td><strong>Practices</strong></td>
+<td>MP4</td>
+</tr>
+<tr>
+<td><strong>AI targets</strong></td>
+<td>None</td>
+</tr>
+<tr>
+<td><strong>AI type</strong></td>
+<td>None</td>
+</tr>
+<tr>
+<td><strong>No-AI alternative</strong></td>
+<td>Not needed</td>
+</tr>
+</tbody></table>
+<h2 id="objectives">Objectives</h2>
+<p>Students will be able to:</p>
+<ul>
+<li>create equations and inequalities in one variable to solve problems (A-CED.1)</li>
+<li>create equations in two variables and graph them on labeled, scaled axes (A-CED.2)</li>
+<li>represent constraints with equations or inequalities and decide whether a solution is viable in context (A-CED.3)</li>
+</ul>
+<h2 id="materials">Materials</h2>
+<ul>
+<li>Graph paper; graphing tool (optional)</li>
+<li>Practice problems below</li>
+</ul>
+<h2 id="sequence">Sequence</h2>
+<p><strong>Day 1 — From words to equations</strong></p>
+<table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>10 min</td>
+<td>Warm-up: &quot;Tickets cost $8 for students and $12 for adults.&quot; Write an expression for the total.</td>
+</tr>
+<tr>
+<td>15 min</td>
+<td>Instruction: define variables with units (from Lesson 1.2), write the equation, solve and interpret.</td>
+</tr>
+<tr>
+<td>20 min</td>
+<td>Problems 1–3.</td>
+</tr>
+<tr>
+<td>5 min</td>
+<td>Exit check: problem 2.</td>
+</tr>
+</tbody></table>
+<p><strong>Day 2 — Two variables and graphs</strong></p>
+<table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>10 min</td>
+<td>Warm-up: list three combinations of student and adult tickets that total $96.</td>
+</tr>
+<tr>
+<td>15 min</td>
+<td>Instruction: 8s + 12a = 96 as a line; intercepts; labeled, scaled axes.</td>
+</tr>
+<tr>
+<td>20 min</td>
+<td>Problems 4–5.</td>
+</tr>
+<tr>
+<td>5 min</td>
+<td>Exit check: problem 5(a).</td>
+</tr>
+</tbody></table>
+<p><strong>Day 3 — Constraints and viable solutions</strong></p>
+<table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>10 min</td>
+<td>Warm-up: can a club sell 4.5 tickets? Can it sell −2?</td>
+</tr>
+<tr>
+<td>15 min</td>
+<td>Instruction: constraints (whole numbers, nonnegative values, budgets, capacity); viable vs. non-viable solutions.</td>
+</tr>
+<tr>
+<td>20 min</td>
+<td>Problems 6–8.</td>
+</tr>
+<tr>
+<td>5 min</td>
+<td>Exit check: problem 7.</td>
+</tr>
+</tbody></table>
+<h2 id="practice-problems">Practice problems</h2>
+<ol>
+<li>A plumber charges $65 for a visit plus $48 per hour. A bill was $257. How many hours did the plumber work?</li>
+<li>Jamal has $120 and saves $15 a week. Write and solve an equation for when he will have $300.</li>
+<li>Two phone plans: Plan A is $40 a month; Plan B is $20 a month plus $2 per GB. For how many GB do they cost the same?</li>
+<li>Student tickets cost $8 and adult tickets $12. The class raised $96. Write an equation in two variables and graph it with labeled, scaled axes.</li>
+<li>(a) Find both intercepts of the graph in problem 4 and explain what each means. (b) Is (6, 4) a solution? Is (5, 4)?</li>
+<li>A bus holds at most 48 people. Each class trip needs 2 adults for every 15 students. Write an inequality for the number of students, <em>s</em>, when 4 adults go.</li>
+<li>A garden border needs at most 60 feet of fencing for a rectangle 12 feet long. Write and solve an inequality for the width <em>w</em>. Which solutions are viable?</li>
+<li>A food truck must sell at least 80 meals to cover its costs. Tacos cost $4 and bowls cost $9. Write a constraint for meals sold and one for revenue of at least $500, and test whether 50 tacos and 30 bowls meet both.</li>
+</ol>
+<p><strong>Answer key:</strong> 1. 65 + 48h = 257; h = 4 · 2. 120 + 15w = 300; w = 12 · 3. 40 = 20 + 2g; g = 10 · 4. 8s + 12a = 96 · 5(a). s-intercept 12 (12 student tickets, no adults); a-intercept 8 (8 adult tickets, no students). (b) (6, 4): 48 + 48 = 96, yes; (5, 4): 40 + 48 = 88, no · 6. s + 4 ≤ 48, so s ≤ 44 (and 4 adults allow up to 30 students under the 2-per-15 rule, so s ≤ 30 is the binding constraint) · 7. 2(12) + 2w ≤ 60; w ≤ 18; viable: 0 &lt; w ≤ 18 · 8. t + b ≥ 80 and 4t + 9b ≥ 500; 80 meals and 200 + 270 = $470, so the first constraint is met and the revenue constraint is not.</p>
+<h2 id="assessment">Assessment</h2>
+<p>Exit checks. A-CED.1–3 are on the Unit 1 assessment (<a href="/ai-edu/integrated-math-1-course/units/01-relationships-between-quantities/assessment-blueprint/">blueprint</a>).</p>
+<h2 id="accessibility-and-print">Accessibility and print</h2>
+<p>Provide a &quot;define, write, solve, interpret&quot; organizer. Graph paper with pre-drawn axes for students who need it.</p>
+<h2 id="teacher-notes">Teacher notes</h2>
+<ul>
+<li>Problem 6 has two constraints on purpose; ask which one limits the trip. This kind of reasoning about constraints returns when students judge whether an AI&#39;s model fits a real situation.</li>
+<li>Systems of two linear equations are formally taught in Unit 3; problem 3 can be solved here by setting the costs equal.</li>
+</ul>
+</div>
+  </article>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="/ai-edu/integrated-math-1-course/units/01-relationships-between-quantities/lesson-07-inequalities-and-absolute-value/"><span>Previous</span>Lesson 1.7 · Inequalities and Absolute Value</a><a class="next" href="/ai-edu/integrated-math-1-course/units/01-relationships-between-quantities/lesson-09-rearranging-formulas/"><span>Next</span>Lesson 1.9 · Rearranging Formulas</a></nav>
+  <footer class="page-foot">
+    <a href="https://github.com/parallax-labs-hq/math1-course-repo/blob/main/units/01-relationships-between-quantities/lesson-08-modeling-with-constraints.md">View or edit this page on GitHub</a>
+  </footer>
+</main>
+</body>
+</html>

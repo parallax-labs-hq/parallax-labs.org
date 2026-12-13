@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Classroom AI Module (`classroom_ai.py`) · AI Education</title>
+<meta name="description" content="An open-source, vertically aligned TK–12 curriculum guide for teaching artificial intelligence.">
+<meta property="og:title" content="The Classroom AI Module (`classroom_ai.py`)">
+<meta property="og:description" content="An open-source, vertically aligned TK–12 curriculum guide for teaching artificial intelligence.">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#0f1020">
+<link rel="icon" href="/ai-edu/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/ai-edu/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/ai-edu/apple-touch-icon.png">
+<meta property="og:image" content="https://parallax-labs.org/ai-edu/logo-512.png">
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link rel="stylesheet" href="https://fonts.bunny.net/css?family=atkinson-hyperlegible:400,400i,700,700i|lexend:500,600,700&display=swap">
+<link rel="stylesheet" href="/ai-edu/styles.css">
+<script src="/ai-edu/app.js" defer></script>
+</head>
+<body class="page-ap-csp-course/units/03-lists-and-procedures/labs/classroom-ai-module">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="menu" type="button" aria-expanded="false" aria-controls="sidebar">
+    <span class="bars" aria-hidden="true"></span><span class="sr">Menu</span>
+  </button>
+  <a class="brand" href="/ai-edu/"><img src="/ai-edu/logo.svg" alt="" width="28" height="28">AI Education</a>
+</header>
+<aside id="sidebar" class="sidebar">
+  <a class="brand" href="/ai-edu/"><img src="/ai-edu/logo.svg" alt="" width="36" height="36"><span>AI Education</span><small>A TK–12 guide to teaching AI</small></a>
+  <nav aria-label="Guide"><details class="nav-section" open><summary><h2>Start here</h2></summary><ul><li><a href="/ai-edu/">Welcome</a></li><li><a href="/ai-edu/roadmap/">Roadmap</a></li></ul></details><details class="nav-section"><summary><h2>Phase 1 · CTE Pathway</h2></summary><ul><li><a href="/ai-edu/cte/">Pathway overview</a></li><li><a href="/ai-edu/cte-admin-brief/">Administrator brief</a></li><li><a href="/ai-edu/cte-graduate-profile/">Graduate profile</a></li><li><a href="/ai-edu/cte-ap-csp/">AP CSP targets</a></li><li><a href="/ai-edu/cte-ap-networking/">AP Networking targets</a></li><li><a href="/ai-edu/cte-ap-cybersecurity/">AP Cybersecurity targets</a></li><li><a href="/ai-edu/cte-scope-and-sequence/">Scope and sequence</a></li><li><a href="/ai-edu/cte-ai-tool-access/">AI tool access</a></li><li><a href="/ai-edu/cte-rationale/">Rationale</a></li></ul></details><details class="nav-section"><summary><h2>Phase 2 · High School</h2></summary><ul><li><a href="/ai-edu/admin-brief/">Administrator brief</a></li><li><a href="/ai-edu/family-guide/">Family guide</a></li><li><a href="/ai-edu/student-guide/">Student guide</a></li><li><a href="/ai-edu/graduate-profile/">General graduate profile</a></li><li><a href="/ai-edu/milestones/">Grade 9–12 milestones</a></li><li><a href="/ai-edu/rationale/">Rationale</a></li><li><a href="/ai-edu/rubrics-general/">Rubrics</a></li><li><a href="/ai-edu/integrated-math-1/">Integrated Math 1 targets</a></li><li><a href="/ai-edu/rubrics-integrated-math-1/">Integrated Math 1 rubrics</a></li></ul></details><details class="nav-section"><summary><h2>Phase 3 · Grades 8 to TK</h2></summary><ul><li><a href="/ai-edu/milestones-6-8/">Grade 6–8 milestones</a></li><li><a href="/ai-edu/rubrics-6-8/">Grade 6–8 rubrics</a></li></ul></details><details class="nav-section" open><summary><h2>AP CSP Course</h2></summary><ul><li><a href="/ai-edu/ap-csp-course/">Course overview</a></li><li><details class="nav-sub"><summary>Course guide</summary><ul><li><a href="/ai-edu/ap-csp-course/course-guide/ai-in-this-course/">AI in This Course</a></li><li><a href="/ai-edu/ap-csp-course/course-guide/cb-resources/">College Board Resources</a></li><li><a href="/ai-edu/ap-csp-course/course-guide/pacing/">Pacing — AP CSP, 2027–28</a></li><li><a href="/ai-edu/ap-csp-course/course-guide/standards-map/">Standards Map</a></li></ul></details></li><li><a href="/ai-edu/ap-csp-course/units/01-purposeful-apps/">Unit 1 · Creating Purposeful Apps and Programs</a></li><li><a href="/ai-edu/ap-csp-course/units/02-selection-and-iteration/">Unit 2 · Building Solutions Using Selection and Iteration</a></li><li><a href="/ai-edu/ap-csp-course/units/03-lists-and-procedures/" aria-current="page">Unit 3 · Developing with Abstraction Using Lists and Procedures</a></li><li><a href="/ai-edu/ap-csp-course/units/04-internet-data-and-ai/">Unit 4 · Making Data-Driven Decisions Using the Internet and AI</a></li><li><a href="/ai-edu/ap-csp-course/units/05-computing-technologies/">Unit 5 · Exploring Computing Technologies (optional, after the AP Exam)</a></li><li><a href="/ai-edu/ap-csp-course/projects/ai-create-project/">AI Create Project</a></li><li><a href="/ai-edu/ap-csp-course/projects/bot-builder/">Project · Bot Builder (team build with a Kanban board)</a></li></ul></details><details class="nav-section"><summary><h2>AP Networking Course</h2></summary><ul><li><a href="/ai-edu/ap-networking-course/">Course overview</a></li><li><details class="nav-sub"><summary>Course guide</summary><ul><li><a href="/ai-edu/ap-networking-course/course-guide/ai-in-this-course/">AI in This Course</a></li><li><a href="/ai-edu/ap-networking-course/course-guide/cb-resources/">College Board Resources</a></li><li><a href="/ai-edu/ap-networking-course/course-guide/lab-safety-and-setup/">Lab Safety and Setup</a></li><li><a href="/ai-edu/ap-networking-course/course-guide/pacing/">Pacing — AP Networking, 2027–28</a></li><li><a href="/ai-edu/ap-networking-course/course-guide/skip-check/">Skip Check: NET-1 to NET-5</a></li><li><a href="/ai-edu/ap-networking-course/course-guide/standards-map/">Standards Map</a></li></ul></details></li><li><a href="/ai-edu/ap-networking-course/units/01-my-connections/">Unit 1 · Managing My Connections</a></li><li><a href="/ai-edu/ap-networking-course/units/02-my-shared-connections/">Unit 2 · Managing My Shared Connections</a></li><li><a href="/ai-edu/ap-networking-course/units/03-many-connections/">Unit 3 · Managing Many Connections</a></li><li><a href="/ai-edu/ap-networking-course/units/04-global-connections/">Unit 4 · Managing Our Global Connections</a></li></ul></details><details class="nav-section"><summary><h2>AP Cybersecurity Course</h2></summary><ul><li><a href="/ai-edu/ap-cybersecurity-course/">Course overview</a></li><li><details class="nav-sub"><summary>Course guide</summary><ul><li><a href="/ai-edu/ap-cybersecurity-course/course-guide/ai-in-this-course/">AI in This Course</a></li><li><a href="/ai-edu/ap-cybersecurity-course/course-guide/attack-lab-safety/">Attack-Lab Safety</a></li><li><a href="/ai-edu/ap-cybersecurity-course/course-guide/cb-resources/">College Board Resources</a></li><li><a href="/ai-edu/ap-cybersecurity-course/course-guide/lab-company/">The Lab Companies: Snapgram and WorstBuy</a></li><li><a href="/ai-edu/ap-cybersecurity-course/course-guide/lab-platform/">Lab Platform: The Isolated Cyber Lab</a></li><li><a href="/ai-edu/ap-cybersecurity-course/course-guide/pacing/">Pacing — AP Cybersecurity, 2027–28</a></li><li><a href="/ai-edu/ap-cybersecurity-course/course-guide/standards-map/">Standards Map</a></li></ul></details></li><li><a href="/ai-edu/ap-cybersecurity-course/units/01-introduction-to-security/">Unit 1 · Introduction to Security</a></li><li><a href="/ai-edu/ap-cybersecurity-course/units/02-securing-spaces/">Unit 2 · Securing Spaces</a></li><li><a href="/ai-edu/ap-cybersecurity-course/units/03-securing-networks/">Unit 3 · Securing Networks</a></li><li><a href="/ai-edu/ap-cybersecurity-course/units/04-securing-devices/">Unit 4 · Securing Devices</a></li><li><a href="/ai-edu/ap-cybersecurity-course/units/05-securing-applications-and-data/">Unit 5 · Securing Applications and Data</a></li><li><a href="/ai-edu/ap-cybersecurity-course/units/06-after-the-exam/">Unit 6 · After the Exam</a></li></ul></details><details class="nav-section"><summary><h2>Integrated Math 1 Course</h2></summary><ul><li><a href="/ai-edu/integrated-math-1-course/">Course overview</a></li><li><details class="nav-sub"><summary>Course guide</summary><ul><li><a href="/ai-edu/integrated-math-1-course/course-guide/ai-in-this-course/">AI in This Course</a></li><li><a href="/ai-edu/integrated-math-1-course/course-guide/assessment/">Assessment</a></li><li><a href="/ai-edu/integrated-math-1-course/course-guide/pacing/">Pacing — Integrated Math 1</a></li><li><a href="/ai-edu/integrated-math-1-course/course-guide/standards-map/">Standards Map</a></li></ul></details></li><li><a href="/ai-edu/integrated-math-1-course/units/01-relationships-between-quantities/">Unit 1 · Relationships Between Quantities</a></li><li><a href="/ai-edu/integrated-math-1-course/units/02-linear-and-exponential-relationships/">Unit 2 · Linear and Exponential Relationships</a></li><li><a href="/ai-edu/integrated-math-1-course/units/03-reasoning-with-equations/">Unit 3 · Reasoning with Equations</a></li><li><a href="/ai-edu/integrated-math-1-course/units/04-descriptive-statistics/">Unit 4 · Descriptive Statistics</a></li><li><a href="/ai-edu/integrated-math-1-course/units/05-congruence-proof-constructions/">Unit 5 · Congruence, Proof and Constructions</a></li><li><a href="/ai-edu/integrated-math-1-course/units/06-coordinates-algebra-and-geometry/">Unit 6 · Connecting Algebra and Geometry Through Coordinates</a></li></ul></details><details class="nav-section"><summary><h2>Resources</h2></summary><ul><li><a href="/ai-edu/glossary/">Glossary</a></li><li><a href="/ai-edu/ai-tools/">AI tools by purpose</a></li><li><a href="/ai-edu/sources/">Source library</a></li><li><a href="/ai-edu/rubrics-ap-csp/">Rubrics: AP CSP</a></li><li><a href="/ai-edu/rubrics-ap-networking/">Rubrics: AP Networking</a></li><li><a href="/ai-edu/rubrics-ap-cybersecurity/">Rubrics: AP Cybersecurity</a></li></ul></details><details class="nav-section"><summary><h2>About the project</h2></summary><ul><li><a href="/ai-edu/spec/">Project spec</a></li></ul></details></nav>
+  <p class="side-foot"><a href="/">Parallax Labs</a> · <a href="https://github.com/parallax-labs-hq/ai-edu">Source on GitHub</a> · MIT License</p>
+</aside>
+<div class="scrim" hidden></div>
+<main id="main">
+  <article>
+    <p class="kicker">AP CSP Course</p>
+    <h1>The Classroom AI Module (`classroom_ai.py`)</h1>
+    
+    <p class="meta">2 min read</p>
+    <p class="course-note">This page is published from the <a href="https://github.com/parallax-labs-hq/apcsp-course-repo">course repository</a>, which is the source of truth.</p>
+    <div class="prose"><p>Lab 3, the practice project and the AI Create Project all use one classroom procedure, <code>ask_ai()</code>. Students treat it like any library (Lesson 3.5): they read its API, call it, and test what comes back.</p>
+<h2 id="two-versions">Two versions</h2>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>When to use it</th>
+<th>What it needs</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Mock</strong> (below)</td>
+<td>Always available. Use it for the no-AI path, for testing, and when the AI service is down.</td>
+<td>Nothing. It returns saved replies, and nothing leaves the computer.</td>
+</tr>
+<tr>
+<td><strong>Live</strong></td>
+<td>Once the district has approved a way for student programs to reach an AI: a district-approved AI service that programs can call, or an open-weight model running on school hardware</td>
+<td>The teacher replaces the <strong>body</strong> of <code>ask_ai()</code> only. The name, inputs and return value stay the same, so student code doesn&#39;t change. That&#39;s procedural abstraction (Lesson 3.4) in action.</td>
+</tr>
+</tbody></table>
+<p><strong>Teacher setup:</strong> confirm with the district which live option is approved, if any, before Lab 3. Never put an access key in student files. If a key is needed, it stays on a teacher-managed server or in the local-model setup. If no live option is approved, the whole unit and the AI Create Project practice work with the mock.</p>
+<h2 id="mock-version">Mock version</h2>
+<p>Save this as <code>classroom_ai.py</code> in the same folder as the student&#39;s program.</p>
+<pre><code class="language-python">&quot;&quot;&quot;classroom_ai: the class&#39;s AI procedure (mock version).
+
+ask_ai(prompt, instructions=&quot;&quot;) -&gt; str
+    Sends a prompt to the classroom AI and returns its reply as a string.
+    Inputs:  prompt       - what the user asked (str)
+             instructions - rules the AI should follow, written by the app&#39;s builder (str)
+    Returns: the AI&#39;s reply (str). Replies can differ for the same prompt.
+    Side effects: in live mode, the prompt goes to the district-approved AI
+    service, which may store it. In mock mode, nothing leaves this computer.
+
+This mock version returns saved replies and needs no AI account or internet.
+To go live, the teacher replaces only the body of ask_ai() with a call to the
+district-approved AI service or a local model. Student code doesn&#39;t change,
+because it depends only on the procedure&#39;s name, inputs and output.
+&quot;&quot;&quot;
+import random
+
+MODE = &quot;mock&quot;
+
+_SAVED = {
+    &quot;study&quot;: [
+        &quot;Try studying in 25-minute blocks with 5-minute breaks.&quot;,
+        &quot;Start with the hardest subject while you have the most energy.&quot;,
+        &quot;Quiz yourself instead of rereading your notes.&quot;,
+    ],
+    &quot;recycle&quot;: [
+        &quot;Rinse containers before recycling them.&quot;,
+        &quot;Check your city&#39;s rules: not every plastic is accepted.&quot;,
+    ],
+    &quot;math&quot;: [
+        &quot;17 x 23 = 391.&quot;,
+        &quot;17 x 23 = 381.&quot;,  # a deliberately wrong reply, for practicing output checks
+    ],
+}
+_FALLBACK = [
+    &quot;I&#39;m not sure. Can you ask in a different way?&quot;,
+    &quot;That&#39;s outside what I can help with in this class app.&quot;,
+]
+
+
+def ask_ai(prompt, instructions=&quot;&quot;):
+    &quot;&quot;&quot;Return a reply to prompt. See the module docstring for the full API.&quot;&quot;&quot;
+    if not isinstance(prompt, str) or prompt.strip() == &quot;&quot;:
+        return &quot;Please type a question.&quot;
+    text = prompt.lower()
+    for keyword, replies in _SAVED.items():
+        if keyword in text:
+            return random.choice(replies)
+    return random.choice(_FALLBACK)
+</code></pre>
+<h2 id="using-it">Using it</h2>
+<pre><code class="language-python">from classroom_ai import ask_ai
+
+reply = ask_ai(&quot;Give me one tip to study for a quiz.&quot;,
+               instructions=&quot;Answer in one sentence. Only give study tips.&quot;)
+print(reply)
+</code></pre>
+<p>The mock ignores <code>instructions</code>. A live version passes them to the AI as the app&#39;s rules. Either way, students still check the output in their own code, because an AI doesn&#39;t always follow its instructions.</p>
+</div>
+  </article>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="/ai-edu/ap-csp-course/units/03-lists-and-procedures/handouts/python-and-pseudocode-lists/"><span>Previous</span>Python and Exam Pseudocode: Lists</a><a class="next" href="/ai-edu/ap-csp-course/units/03-lists-and-procedures/labs/lab-03-calling-an-ai/"><span>Next</span>Lab 3 · Calling an AI</a></nav>
+  <footer class="page-foot">
+    <a href="https://github.com/parallax-labs-hq/apcsp-course-repo/blob/main/units/03-lists-and-procedures/labs/classroom-ai-module.md">View or edit this page on GitHub</a>
+  </footer>
+</main>
+</body>
+</html>

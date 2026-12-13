@@ -99,7 +99,7 @@ code { font-family: var(--font-mono); font-size: 0.9em; color: var(--cyan); }
 }
 .header-inner { display: flex; align-items: center; gap: 1.5rem; min-height: 60px; }
 .wordmark { display: flex; align-items: center; gap: 0.6rem; color: var(--text); text-decoration: none; font: 700 1.1rem var(--font-heading); }
-.mark { width: 28px; height: 28px; }
+.mark { width: 28px; height: 28px; flex: none; }
 .site-header nav { margin-left: auto; }
 .site-header ul { display: flex; gap: 1.4rem; list-style: none; margin: 0; padding: 0; align-items: center; }
 .site-header nav a { color: var(--muted); text-decoration: none; font: 500 0.95rem var(--font-heading); }
@@ -274,13 +274,16 @@ figure.screen figcaption { padding: 0.5rem 1.2rem 0.8rem; font: 0.75rem var(--fo
 .roadmap .is-current { background: rgba(244, 114, 208, 0.07); border-left: 3px solid var(--magenta); }
 .is-current .rm-num, .is-current .rm-state { color: var(--magenta); border-color: var(--magenta); }
 .roadmap .is-done .rm-state { color: var(--cyan); border-color: rgba(34, 211, 238, 0.6); }
+.roadmap-dated li { grid-template-columns: 4.5rem 13rem 1fr 8rem 6.5rem; }
+.rm-date { font: 500 0.82rem var(--font-mono); color: var(--text); white-space: nowrap; }
+.roadmap-note { margin: 0.8rem 0 0; }
 .roadmap-link { margin-top: 1rem; font-family: var(--font-mono); font-size: 0.9rem; }
 
 /* Labs: one screen per Lab 0 option */
 .labs { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
 .labs .screen-body { display: flex; flex-direction: column; height: calc(100% - 2.4rem); }
 .labs p { color: var(--muted); }
-.labs .lab-link { margin-top: auto; padding-top: 0.6rem; font: 600 0.9rem var(--font-mono); }
+.labs .lab-link, .course .lab-link { margin-top: auto; padding-top: 0.6rem; font: 600 0.9rem var(--font-mono); }
 .lab-planned { border-style: dashed; opacity: 0.85; }
 .lab-planned .screen-bar { border-top-color: var(--muted); }
 
@@ -313,11 +316,14 @@ figure.screen figcaption { padding: 0.5rem 1.2rem 0.8rem; font: 0.75rem var(--fo
   .steps, .labs { grid-template-columns: 1fr; }
   .roadmap li { grid-template-columns: 3.5rem 1fr auto; }
   .rm-text { grid-column: 2 / -1; grid-row: 2; }
+  .roadmap-dated li { grid-template-columns: 3.5rem 1fr auto auto; }
+  .roadmap-dated .rm-date { grid-row: 1; grid-column: 3; }
   .header-status { display: none; }
 }
 @media (max-width: 600px) {
   .site-header ul { gap: 0.9rem; }
-  .site-header li:nth-child(2), .site-header li:nth-child(3) { display: none; }
+  .site-header li:nth-child(1), .site-header li:nth-child(4) { display: none; }
+  .site-header nav a { white-space: nowrap; }
   .wordmark span { display: none; }
   .hero { padding-top: 3.5rem; }
   .hero-shade { background: linear-gradient(180deg, rgba(8, 8, 15, 0.55) 0%, rgba(8, 8, 15, 0.85) 45%, var(--room) 100%); }
@@ -373,7 +379,7 @@ figure.screen figcaption { padding: 0.5rem 1.2rem 0.8rem; font: 0.75rem var(--fo
 .pathway li:nth-child(3) a { border-top: 2px solid var(--magenta); }
 .pw-num { font: 600 0.8rem var(--font-mono); color: var(--muted); }
 /* Home: projects */
-.projects { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.projects { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; }
 .projects .screen-body { display: flex; flex-direction: column; height: calc(100% - 2.4rem); }
 .projects p { color: var(--muted); }
 .projects .lab-link { margin-top: auto; padding-top: 0.6rem; font: 600 0.9rem var(--font-mono); }
@@ -386,9 +392,6 @@ figure.screen figcaption { padding: 0.5rem 1.2rem 0.8rem; font: 0.75rem var(--fo
 @media (max-width: 600px) {
   .band-grid { grid-template-columns: 1fr; }
   .facts div { grid-template-columns: 1fr; gap: 0.1rem; }
-  .site-header nav a { white-space: nowrap; }
-  .subpage .site-header li:nth-child(3) { display: list-item; }
-  .subpage .site-header li:nth-child(1), .subpage .site-header li:nth-child(2), .subpage .site-header li:nth-child(5) { display: none; }
 }
 
 /* Wide and ultrawide screens: use the width, scale the type */

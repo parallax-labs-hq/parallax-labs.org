@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Source Library · AI Education</title>
+<meta name="description" content="Every source this guide relies on, with saved copies and permanent snapshots.">
+<meta property="og:title" content="Source Library">
+<meta property="og:description" content="Every source this guide relies on, with saved copies and permanent snapshots.">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#0f1020">
+<link rel="icon" href="/ai-edu/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/ai-edu/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/ai-edu/apple-touch-icon.png">
+<meta property="og:image" content="https://parallax-labs.org/ai-edu/logo-512.png">
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link rel="stylesheet" href="https://fonts.bunny.net/css?family=atkinson-hyperlegible:400,400i,700,700i|lexend:500,600,700&display=swap">
+<link rel="stylesheet" href="/ai-edu/styles.css">
+<script src="/ai-edu/app.js" defer></script>
+</head>
+<body class="page-sources">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="menu" type="button" aria-expanded="false" aria-controls="sidebar">
+    <span class="bars" aria-hidden="true"></span><span class="sr">Menu</span>
+  </button>
+  <a class="brand" href="/ai-edu/"><img src="/ai-edu/logo.svg" alt="" width="28" height="28">AI Education</a>
+</header>
+<aside id="sidebar" class="sidebar">
+  <a class="brand" href="/ai-edu/"><img src="/ai-edu/logo.svg" alt="" width="36" height="36"><span>AI Education</span><small>A TK–12 guide to teaching AI</small></a>
+  <nav aria-label="Guide"><details class="nav-section" open><summary><h2>Start here</h2></summary><ul><li><a href="/ai-edu/">Welcome</a></li><li><a href="/ai-edu/roadmap/">Roadmap</a></li></ul></details><details class="nav-section"><summary><h2>Phase 1 · CTE Pathway</h2></summary><ul><li><a href="/ai-edu/cte/">Pathway overview</a></li><li><a href="/ai-edu/cte-admin-brief/">Administrator brief</a></li><li><a href="/ai-edu/cte-graduate-profile/">Graduate profile</a></li><li><a href="/ai-edu/cte-ap-csp/">AP CSP targets</a></li><li><a href="/ai-edu/cte-ap-networking/">AP Networking targets</a></li><li><a href="/ai-edu/cte-ap-cybersecurity/">AP Cybersecurity targets</a></li><li><a href="/ai-edu/cte-scope-and-sequence/">Scope and sequence</a></li><li><a href="/ai-edu/cte-ai-tool-access/">AI tool access</a></li><li><a href="/ai-edu/cte-rationale/">Rationale</a></li></ul></details><details class="nav-section"><summary><h2>Phase 2 · High School</h2></summary><ul><li><a href="/ai-edu/admin-brief/">Administrator brief</a></li><li><a href="/ai-edu/family-guide/">Family guide</a></li><li><a href="/ai-edu/student-guide/">Student guide</a></li><li><a href="/ai-edu/graduate-profile/">General graduate profile</a></li><li><a href="/ai-edu/milestones/">Grade 9–12 milestones</a></li><li><a href="/ai-edu/rationale/">Rationale</a></li><li><a href="/ai-edu/rubrics-general/">Rubrics</a></li><li><a href="/ai-edu/integrated-math-1/">Integrated Math 1 targets</a></li><li><a href="/ai-edu/rubrics-integrated-math-1/">Integrated Math 1 rubrics</a></li></ul></details><details class="nav-section"><summary><h2>Phase 3 · Grades 8 to TK</h2></summary><ul><li><a href="/ai-edu/milestones-6-8/">Grade 6–8 milestones</a></li><li><a href="/ai-edu/rubrics-6-8/">Grade 6–8 rubrics</a></li></ul></details><details class="nav-section"><summary><h2>AP CSP Course</h2></summary><ul><li><a href="/ai-edu/ap-csp-course/">Course overview</a></li><li><details class="nav-sub"><summary>Course guide</summary><ul><li><a href="/ai-edu/ap-csp-course/course-guide/ai-in-this-course/">AI in This Course</a></li><li><a href="/ai-edu/ap-csp-course/course-guide/cb-resources/">College Board Resources</a></li><li><a href="/ai-edu/ap-csp-course/course-guide/pacing/">Pacing — AP CSP, 2027–28</a></li><li><a href="/ai-edu/ap-csp-course/course-guide/standards-map/">Standards Map</a></li></ul></details></li><li><a href="/ai-edu/ap-csp-course/units/01-purposeful-apps/">Unit 1 · Creating Purposeful Apps and Programs</a></li><li><a href="/ai-edu/ap-csp-course/units/02-selection-and-iteration/">Unit 2 · Building Solutions Using Selection and Iteration</a></li><li><a href="/ai-edu/ap-csp-course/units/03-lists-and-procedures/">Unit 3 · Developing with Abstraction Using Lists and Procedures</a></li><li><a href="/ai-edu/ap-csp-course/units/04-internet-data-and-ai/">Unit 4 · Making Data-Driven Decisions Using the Internet and AI</a></li><li><a href="/ai-edu/ap-csp-course/units/05-computing-technologies/">Unit 5 · Exploring Computing Technologies (optional, after the AP Exam)</a></li><li><a href="/ai-edu/ap-csp-course/projects/ai-create-project/">AI Create Project</a></li><li><a href="/ai-edu/ap-csp-course/projects/bot-builder/">Project · Bot Builder (team build with a Kanban board)</a></li></ul></details><details class="nav-section"><summary><h2>AP Networking Course</h2></summary><ul><li><a href="/ai-edu/ap-networking-course/">Course overview</a></li><li><details class="nav-sub"><summary>Course guide</summary><ul><li><a href="/ai-edu/ap-networking-course/course-guide/ai-in-this-course/">AI in This Course</a></li><li><a href="/ai-edu/ap-networking-course/course-guide/cb-resources/">College Board Resources</a></li><li><a href="/ai-edu/ap-networking-course/course-guide/lab-safety-and-setup/">Lab Safety and Setup</a></li><li><a href="/ai-edu/ap-networking-course/course-guide/pacing/">Pacing — AP Networking, 2027–28</a></li><li><a href="/ai-edu/ap-networking-course/course-guide/skip-check/">Skip Check: NET-1 to NET-5</a></li><li><a href="/ai-edu/ap-networking-course/course-guide/standards-map/">Standards Map</a></li></ul></details></li><li><a href="/ai-edu/ap-networking-course/units/01-my-connections/">Unit 1 · Managing My Connections</a></li><li><a href="/ai-edu/ap-networking-course/units/02-my-shared-connections/">Unit 2 · Managing My Shared Connections</a></li><li><a href="/ai-edu/ap-networking-course/units/03-many-connections/">Unit 3 · Managing Many Connections</a></li><li><a href="/ai-edu/ap-networking-course/units/04-global-connections/">Unit 4 · Managing Our Global Connections</a></li></ul></details><details class="nav-section"><summary><h2>AP Cybersecurity Course</h2></summary><ul><li><a href="/ai-edu/ap-cybersecurity-course/">Course overview</a></li><li><details class="nav-sub"><summary>Course guide</summary><ul><li><a href="/ai-edu/ap-cybersecurity-course/course-guide/ai-in-this-course/">AI in This Course</a></li><li><a href="/ai-edu/ap-cybersecurity-course/course-guide/attack-lab-safety/">Attack-Lab Safety</a></li><li><a href="/ai-edu/ap-cybersecurity-course/course-guide/cb-resources/">College Board Resources</a></li><li><a href="/ai-edu/ap-cybersecurity-course/course-guide/lab-company/">The Lab Companies: Snapgram and WorstBuy</a></li><li><a href="/ai-edu/ap-cybersecurity-course/course-guide/lab-platform/">Lab Platform: The Isolated Cyber Lab</a></li><li><a href="/ai-edu/ap-cybersecurity-course/course-guide/pacing/">Pacing — AP Cybersecurity, 2027–28</a></li><li><a href="/ai-edu/ap-cybersecurity-course/course-guide/standards-map/">Standards Map</a></li></ul></details></li><li><a href="/ai-edu/ap-cybersecurity-course/units/01-introduction-to-security/">Unit 1 · Introduction to Security</a></li><li><a href="/ai-edu/ap-cybersecurity-course/units/02-securing-spaces/">Unit 2 · Securing Spaces</a></li><li><a href="/ai-edu/ap-cybersecurity-course/units/03-securing-networks/">Unit 3 · Securing Networks</a></li><li><a href="/ai-edu/ap-cybersecurity-course/units/04-securing-devices/">Unit 4 · Securing Devices</a></li><li><a href="/ai-edu/ap-cybersecurity-course/units/05-securing-applications-and-data/">Unit 5 · Securing Applications and Data</a></li><li><a href="/ai-edu/ap-cybersecurity-course/units/06-after-the-exam/">Unit 6 · After the Exam</a></li></ul></details><details class="nav-section"><summary><h2>Integrated Math 1 Course</h2></summary><ul><li><a href="/ai-edu/integrated-math-1-course/">Course overview</a></li><li><details class="nav-sub"><summary>Course guide</summary><ul><li><a href="/ai-edu/integrated-math-1-course/course-guide/ai-in-this-course/">AI in This Course</a></li><li><a href="/ai-edu/integrated-math-1-course/course-guide/assessment/">Assessment</a></li><li><a href="/ai-edu/integrated-math-1-course/course-guide/pacing/">Pacing — Integrated Math 1</a></li><li><a href="/ai-edu/integrated-math-1-course/course-guide/standards-map/">Standards Map</a></li></ul></details></li><li><a href="/ai-edu/integrated-math-1-course/units/01-relationships-between-quantities/">Unit 1 · Relationships Between Quantities</a></li><li><a href="/ai-edu/integrated-math-1-course/units/02-linear-and-exponential-relationships/">Unit 2 · Linear and Exponential Relationships</a></li><li><a href="/ai-edu/integrated-math-1-course/units/03-reasoning-with-equations/">Unit 3 · Reasoning with Equations</a></li><li><a href="/ai-edu/integrated-math-1-course/units/04-descriptive-statistics/">Unit 4 · Descriptive Statistics</a></li><li><a href="/ai-edu/integrated-math-1-course/units/05-congruence-proof-constructions/">Unit 5 · Congruence, Proof and Constructions</a></li><li><a href="/ai-edu/integrated-math-1-course/units/06-coordinates-algebra-and-geometry/">Unit 6 · Connecting Algebra and Geometry Through Coordinates</a></li></ul></details><details class="nav-section" open><summary><h2>Resources</h2></summary><ul><li><a href="/ai-edu/glossary/">Glossary</a></li><li><a href="/ai-edu/ai-tools/">AI tools by purpose</a></li><li><a href="/ai-edu/sources/" aria-current="page">Source library</a></li><li><a href="/ai-edu/rubrics-ap-csp/">Rubrics: AP CSP</a></li><li><a href="/ai-edu/rubrics-ap-networking/">Rubrics: AP Networking</a></li><li><a href="/ai-edu/rubrics-ap-cybersecurity/">Rubrics: AP Cybersecurity</a></li></ul></details><details class="nav-section"><summary><h2>About the project</h2></summary><ul><li><a href="/ai-edu/spec/">Project spec</a></li></ul></details></nav>
+  <p class="side-foot"><a href="/">Parallax Labs</a> · <a href="https://github.com/parallax-labs-hq/ai-edu">Source on GitHub</a> · MIT License</p>
+</aside>
+<div class="scrim" hidden></div>
+<main id="main">
+  <article>
+    <p class="kicker">Resources</p>
+    <h1>Source Library</h1>
+    <p class="subtitle">Every source this guide relies on, with saved copies and permanent snapshots.</p>
+    <p class="meta">Updated Dec 10, 2026 · 9 min read</p>
+    
+    <div class="prose"><p>This is the paper trail for the guide. Each source has its original link, a permanent <a href="https://web.archive.org/">Wayback Machine</a> snapshot of the page as it stood when it was used, and the date it was last verified.</p>
+<ul>
+<li><strong>Saved copy:</strong> openly licensed or public-domain documents are stored in this repository, under their own licenses (not the guide&#39;s MIT License).</li>
+<li><strong>Link only:</strong> copyrighted documents (for example, College Board course frameworks) are not redistributed here; use the link or the snapshot.</li>
+</ul>
+<p>The list is kept in <code>resources/sources/sources.json</code>. A GitHub workflow downloads the copies and records the snapshots whenever the list changes.</p>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Publisher, date</th>
+<th>Original</th>
+<th>Copy</th>
+<th>Snapshot</th>
+<th>License</th>
+<th>Last verified</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Five Big Ideas in AI and grade-band progression charts</td>
+<td>AI4K12 Initiative (AAAI and CSTA), ongoing</td>
+<td><a href="https://ai4k12.org/">link</a></td>
+<td>link only</td>
+<td><a href="http://web.archive.org/web/20261206065016/https://ai4k12.org/">snapshot</a></td>
+<td>See site</td>
+<td>2026-12-07</td>
+</tr>
+<tr>
+<td>AI4K12 grade band progression charts</td>
+<td>AI4K12 Initiative, ongoing</td>
+<td><a href="https://ai4k12.org/gradeband-progression-charts/">link</a></td>
+<td>link only</td>
+<td><a href="http://web.archive.org/web/20261206065041/https://ai4k12.org/gradeband-progression-charts/">snapshot</a></td>
+<td>See site</td>
+<td>2026-12-07</td>
+</tr>
+<tr>
+<td>AI Learning Priorities for All K-12 Students</td>
+<td>CSTA and AI4K12, 2025</td>
+<td><a href="https://csteachers.org/AI-Priorities-for-All-K-12-Students-Report-from-CSTA-AI4K12">link</a></td>
+<td><a href="https://github.com/parallax-labs-hq/ai-edu/blob/main/resources/sources/files/csta-ai-priorities-2025.pdf">saved copy</a></td>
+<td>pending</td>
+<td>CC BY-NC-SA 4.0</td>
+<td>2026-12-06</td>
+</tr>
+<tr>
+<td>2026 CSTA PK-12 Computer Science Standards</td>
+<td>Computer Science Teachers Association, 2026-07</td>
+<td><a href="https://csteachers.org/2026-csta-pk-12-computer-science-standards/">link</a></td>
+<td><a href="https://github.com/parallax-labs-hq/ai-edu/blob/main/resources/sources/files/csta-standards-2026.pdf">saved copy</a></td>
+<td>pending</td>
+<td>CC BY-NC-SA 4.0</td>
+<td>2026-12-07</td>
+</tr>
+<tr>
+<td>Empowering learners for the age of AI: An AI literacy framework for primary and secondary education (AILit Framework)</td>
+<td>OECD / European Union, 2026</td>
+<td><a href="https://doi.org/10.1787/65cd27d4-en">link</a></td>
+<td><a href="https://github.com/parallax-labs-hq/ai-edu/blob/main/resources/sources/files/oecd-ec-ailit-2026.pdf">saved copy</a></td>
+<td>pending</td>
+<td>CC BY 4.0</td>
+<td>2026-12-07</td>
+</tr>
+<tr>
+<td>Interactive AILit Framework (competence list)</td>
+<td>OECD / European Commission / CodeAI, 2026</td>
+<td><a href="https://ailiteracyframework.org/frameworks/">link</a></td>
+<td>link only</td>
+<td><a href="http://web.archive.org/web/20261206065236/https://ailiteracyframework.org/frameworks/">snapshot</a></td>
+<td>See site</td>
+<td>2026-12-05</td>
+</tr>
+<tr>
+<td>AI competency framework for students</td>
+<td>UNESCO, 2024</td>
+<td><a href="https://unesdoc.unesco.org/ark:/48223/pf0000391105">link</a></td>
+<td><a href="https://github.com/parallax-labs-hq/ai-edu/blob/main/resources/sources/files/unesco-ai-cfs-2024.pdf">saved copy</a></td>
+<td><a href="http://web.archive.org/web/20261206072816/https://unesdoc.unesco.org/ark:/48223/pf0000391105">snapshot</a></td>
+<td>CC BY-SA 3.0 IGO</td>
+<td>2026-12-07</td>
+</tr>
+<tr>
+<td>AP Computer Science Principles redesign (effective fall 2027)</td>
+<td>College Board, 2026-11</td>
+<td><a href="https://apcentral.collegeboard.org/courses/ap-computer-science-principles/redesign">link</a></td>
+<td>link only</td>
+<td><a href="http://web.archive.org/web/20261120020940/https://apcentral.collegeboard.org/courses/ap-computer-science-principles/redesign">snapshot</a></td>
+<td>Copyright College Board; link and archive only</td>
+<td>2026-12-05</td>
+</tr>
+<tr>
+<td>AP Computer Science Principles Course Framework, effective fall 2027 (preview)</td>
+<td>College Board, 2026-11</td>
+<td><a href="https://apcentral.collegeboard.org/media/pdf/ap-computer-science-principles-course-framework-effective-fall-2027.pdf">link</a></td>
+<td>link only</td>
+<td><a href="http://web.archive.org/web/20261106172126/https://apcentral.collegeboard.org/media/pdf/ap-computer-science-principles-course-framework-effective-fall-2027.pdf">snapshot</a></td>
+<td>Copyright College Board; link and archive only</td>
+<td>2026-12-05</td>
+</tr>
+<tr>
+<td>AP Networking Course Framework</td>
+<td>College Board, 2025</td>
+<td><a href="https://apcentral.collegeboard.org/media/pdf/ap-networking-course-framework.pdf">link</a></td>
+<td>link only</td>
+<td><a href="http://web.archive.org/web/20260911160517/https://apcentral.collegeboard.org/media/pdf/ap-networking-course-framework.pdf">snapshot</a></td>
+<td>Copyright College Board; link and archive only</td>
+<td>2026-12-05</td>
+</tr>
+<tr>
+<td>About AP Networking (2027-28 national launch)</td>
+<td>College Board, 2026</td>
+<td><a href="https://apcentral.collegeboard.org/courses/ap-networking/about">link</a></td>
+<td>link only</td>
+<td><a href="http://web.archive.org/web/20260911160314/https://apcentral.collegeboard.org/courses/ap-networking/about">snapshot</a></td>
+<td>Copyright College Board; link and archive only</td>
+<td>2026-12-05</td>
+</tr>
+<tr>
+<td>AP Networking Credential</td>
+<td>College Board, 2026</td>
+<td><a href="https://apcentral.collegeboard.org/courses/ap-networking/credential">link</a></td>
+<td>link only</td>
+<td><a href="http://web.archive.org/web/20260213040804/https://apcentral.collegeboard.org/courses/ap-networking/credential">snapshot</a></td>
+<td>Copyright College Board; link and archive only</td>
+<td>2026-12-05</td>
+</tr>
+<tr>
+<td>AP Cybersecurity Course and Exam Description (effective fall 2026)</td>
+<td>College Board, 2026</td>
+<td><a href="https://apcentral.collegeboard.org/media/pdf/ap-cybersecurity-course-and-exam-description.pdf">link</a></td>
+<td>link only</td>
+<td><a href="http://web.archive.org/web/20261118195118/https://apcentral.collegeboard.org/media/pdf/ap-cybersecurity-course-and-exam-description.pdf">snapshot</a></td>
+<td>Copyright College Board; link and archive only</td>
+<td>2026-12-05</td>
+</tr>
+<tr>
+<td>AP Cybersecurity Credential</td>
+<td>College Board, 2026</td>
+<td><a href="https://apcentral.collegeboard.org/courses/ap-career-kickstart/credentials/ap-cybersecurity">link</a></td>
+<td>link only</td>
+<td><a href="http://web.archive.org/web/20261206065803/https://apcentral.collegeboard.org/courses/ap-career-kickstart/credentials/ap-cybersecurity">snapshot</a></td>
+<td>Copyright College Board; link and archive only</td>
+<td>2026-12-05</td>
+</tr>
+<tr>
+<td>NICE Framework latest updates (AI Security Competency Area NF-COM-002)</td>
+<td>NIST, 2025-2026</td>
+<td><a href="https://www.nist.gov/itl/applied-cybersecurity/nice/nice-framework-resource-center/nice-framework-latest-updates">link</a></td>
+<td>link only</td>
+<td><a href="http://web.archive.org/web/20241128215105/https://www.nist.gov/itl/applied-cybersecurity/nice/nice-framework-resource-center/nice-framework-latest-updates">snapshot</a></td>
+<td>US Government work (public domain)</td>
+<td>2026-12-05</td>
+</tr>
+<tr>
+<td>NICE Framework Components v2.1.0 summary of changes</td>
+<td>NIST, 2025-12</td>
+<td><a href="https://www.nist.gov/document/nfv210-summary-changes-508-compliantpdf">link</a></td>
+<td><a href="https://github.com/parallax-labs-hq/ai-edu/blob/main/resources/sources/files/nist-nice-v210-changes.pdf">saved copy</a></td>
+<td>pending</td>
+<td>US Government work (public domain)</td>
+<td>2026-12-05</td>
+</tr>
+<tr>
+<td>The Impact of Artificial Intelligence on the Cybersecurity Workforce</td>
+<td>NIST NICE, 2025-06-12</td>
+<td><a href="https://www.nist.gov/node/1883806">link</a></td>
+<td>link only</td>
+<td>pending</td>
+<td>US Government work (public domain)</td>
+<td>2026-12-05</td>
+</tr>
+<tr>
+<td>Cybersecurity Framework Profile for Artificial Intelligence (Cyber AI Profile), NIST IR 8596 preliminary draft</td>
+<td>NIST, 2025-12-16</td>
+<td><a href="https://csrc.nist.gov/pubs/ir/8596/iprd">link</a></td>
+<td><a href="https://github.com/parallax-labs-hq/ai-edu/blob/main/resources/sources/files/nist-ir-8596-iprd.pdf">saved copy</a></td>
+<td><a href="http://web.archive.org/web/20261029152220/https://nvlpubs.nist.gov/nistpubs/ir/2025/NIST.IR.8596.iprd.pdf">snapshot</a></td>
+<td>US Government work (public domain)</td>
+<td>2026-12-07</td>
+</tr>
+<tr>
+<td>CTE Model Curriculum Standards: Information and Communication Technologies</td>
+<td>California Department of Education, 2013</td>
+<td><a href="https://www.cde.ca.gov/ci/ct/sf/documents/infocomtech.pdf">link</a></td>
+<td>link only</td>
+<td><a href="http://web.archive.org/web/20261206070018/https://www.cde.ca.gov/ci/ct/sf/documents/infocomtech.pdf">snapshot</a></td>
+<td>California public document; archive only pending owner decision</td>
+<td>2026-12-05</td>
+</tr>
+<tr>
+<td>CTE Model Curriculum Standards/Framework Update (Digital Technology timeline)</td>
+<td>California Department of Education, 2026</td>
+<td><a href="https://www.cde.ca.gov/ci/ct/sf/ctemcsupdate.asp">link</a></td>
+<td>link only</td>
+<td><a href="http://web.archive.org/web/20261206070042/https://www.cde.ca.gov/ci/ct/sf/ctemcsupdate.asp">snapshot</a></td>
+<td>California public document; archive only</td>
+<td>2026-12-07</td>
+</tr>
+<tr>
+<td>Guidance for the Safe and Effective Use of Artificial Intelligence in California Public Schools</td>
+<td>California Department of Education, 2025</td>
+<td><a href="https://www.cde.ca.gov/ci/pl/aiincalifornia.asp">link</a></td>
+<td>link only</td>
+<td><a href="http://web.archive.org/web/20261203001017/https://www.cde.ca.gov/ci/pl/aiincalifornia.asp">snapshot</a></td>
+<td>California public document; archive only</td>
+<td>2026-12-06</td>
+</tr>
+<tr>
+<td>Model Policy: Artificial Intelligence in Education</td>
+<td>California Department of Education, 2026-06-25</td>
+<td><a href="https://www.cde.ca.gov/ci/pl/aipolicy.asp">link</a></td>
+<td>link only</td>
+<td><a href="http://web.archive.org/web/20261124151633/https://www.cde.ca.gov/ci/pl/aipolicy.asp">snapshot</a></td>
+<td>California public document; archive only</td>
+<td>2026-12-06</td>
+</tr>
+<tr>
+<td>California Education Code section 33328.5 (SB 1288, 2024)</td>
+<td>State of California, 2024</td>
+<td><a href="https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=33328.5.&lawCode=EDUC">link</a></td>
+<td>link only</td>
+<td><a href="http://web.archive.org/web/20261206072550/https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=33328.5.&lawCode=EDUC">snapshot</a></td>
+<td>Public law</td>
+<td>2026-12-05</td>
+</tr>
+<tr>
+<td>Occupational Outlook Handbook</td>
+<td>U.S. Bureau of Labor Statistics, ongoing</td>
+<td><a href="https://www.bls.gov/ooh/">link</a></td>
+<td>link only</td>
+<td><a href="http://web.archive.org/web/20261201175457/https://www.bls.gov/ooh/">snapshot</a></td>
+<td>US Government work (public domain)</td>
+<td>2026-12-06</td>
+</tr>
+<tr>
+<td>CHR licensing (Cloud Hosted Router license levels)</td>
+<td>MikroTik, ongoing</td>
+<td><a href="https://help.mikrotik.com/docs/x/1QEF">link</a></td>
+<td>link only</td>
+<td>pending</td>
+<td>Copyright MikroTik; link and archive only</td>
+<td>2026-12-06</td>
+</tr>
+<tr>
+<td>California Common Core State Standards: Mathematics</td>
+<td>California Department of Education, 2013</td>
+<td><a href="https://www.cde.ca.gov/be/st/ss/documents/ccssmathstandardaug2013.pdf">link</a></td>
+<td>link only</td>
+<td><a href="http://web.archive.org/web/20261120060329/https://www.cde.ca.gov/be/st/ss/documents/ccssmathstandardaug2013.pdf">snapshot</a></td>
+<td>California public document; archive only</td>
+<td>2026-12-07</td>
+</tr>
+<tr>
+<td>AB 2876 (2024): Pupil instruction: media literacy: artificial intelligence literacy: curriculum frameworks</td>
+<td>State of California, 2024</td>
+<td><a href="https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202320240AB2876">link</a></td>
+<td>link only</td>
+<td><a href="http://web.archive.org/web/20261207053905/https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202320240AB2876">snapshot</a></td>
+<td>Public law</td>
+<td>2026-12-07</td>
+</tr>
+<tr>
+<td>AB 1159 (2026): Student personal information (Chapter 182, Statutes of 2026)</td>
+<td>State of California, 2026-09-10</td>
+<td><a href="https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260AB1159">link</a></td>
+<td>link only</td>
+<td><a href="http://web.archive.org/web/20260226110806/https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260AB1159">snapshot</a></td>
+<td>Public law</td>
+<td>2026-12-06</td>
+</tr>
+<tr>
+<td>SB 1119 (2026): Companion chatbots: children&#39;s safety (Adam&#39;s Law)</td>
+<td>State of California, 2026-09-10</td>
+<td><a href="https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB1119">link</a></td>
+<td>link only</td>
+<td><a href="http://web.archive.org/web/20261207054128/https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB1119">snapshot</a></td>
+<td>Public law</td>
+<td>2026-12-07</td>
+</tr>
+<tr>
+<td>Redesigning California&#39;s education systems for an AI world</td>
+<td>Brookings Institution (Winthrop, Fullan, Escobari et al.), 2026-11</td>
+<td><a href="https://www.brookings.edu/wp-content/uploads/2026/11/REPORT_Redesigning-Californias-education-systems-for-an-AI-world_2026_11_25.pdf">link</a></td>
+<td>link only</td>
+<td><a href="http://web.archive.org/web/20261207054143/https://www.brookings.edu/wp-content/uploads/2026/11/REPORT_Redesigning-Californias-education-systems-for-an-AI-world_2026_11_25.pdf">snapshot</a></td>
+<td>Copyrighted; archive only</td>
+<td>2026-12-06</td>
+</tr>
+<tr>
+<td>Energy and AI</td>
+<td>International Energy Agency, 2025-04</td>
+<td><a href="https://www.iea.org/reports/energy-and-ai">link</a></td>
+<td>link only</td>
+<td><a href="http://web.archive.org/web/20261207073109/https://www.iea.org/reports/energy-and-ai">snapshot</a></td>
+<td>CC BY 4.0</td>
+<td>2026-12-06</td>
+</tr>
+<tr>
+<td>2024 United States Data Center Energy Usage Report (LBNL-2001637)</td>
+<td>Lawrence Berkeley National Laboratory (Shehabi et al.), 2024-12</td>
+<td><a href="https://eta-publications.lbl.gov/publications/2024-lbnl-data-center-energy-usage-report">link</a></td>
+<td>link only</td>
+<td><a href="http://web.archive.org/web/20261207073158/https://eta-publications.lbl.gov/publications/2024-lbnl-data-center-energy-usage-report">snapshot</a></td>
+<td>Prepared for the U.S. Department of Energy; archive only</td>
+<td>2026-12-06</td>
+</tr>
+<tr>
+<td>Control access to Google services by age (Workspace Admin Help)</td>
+<td>Google, 2026</td>
+<td><a href="https://support.google.com/a/answer/10651918">link</a></td>
+<td>link only</td>
+<td><a href="http://web.archive.org/web/20260312034634/https://support.google.com/a/answer/10651918">snapshot</a></td>
+<td>See site</td>
+<td>2026-12-07</td>
+</tr>
+<tr>
+<td>Gemini in Google Classroom is expanding to users of all ages</td>
+<td>Google Workspace Updates, 2026-08-04</td>
+<td><a href="https://workspaceupdates.googleblog.com/2026/08/gemini-in-google-classroom-is-expanding-to-users-of-all-ages-with-contextualized-Gemini-starter-prompts-for-students.html">link</a></td>
+<td>link only</td>
+<td><a href="http://web.archive.org/web/20261207073528/https://workspaceupdates.googleblog.com/2026/08/gemini-in-google-classroom-is-expanding-to-users-of-all-ages-with-contextualized-Gemini-starter-prompts-for-students.html">snapshot</a></td>
+<td>See site</td>
+<td>2026-12-07</td>
+</tr>
+<tr>
+<td>NotebookLM is now available to younger users</td>
+<td>Google, 2025</td>
+<td><a href="https://blog.google/feed/notebooklm-is-now-available-to-younger-users/">link</a></td>
+<td>link only</td>
+<td><a href="http://web.archive.org/web/20261207073605/https://blog.google/feed/notebooklm-is-now-available-to-younger-users/">snapshot</a></td>
+<td>See site</td>
+<td>2026-12-07</td>
+</tr>
+<tr>
+<td>Gemini API Additional Terms of Service</td>
+<td>Google, 2025</td>
+<td><a href="https://ai.google.dev/gemini-api/terms">link</a></td>
+<td>link only</td>
+<td><a href="http://web.archive.org/web/20261102111737/https://ai.google.dev/gemini-api/terms">snapshot</a></td>
+<td>See site</td>
+<td>2026-12-06</td>
+</tr>
+<tr>
+<td>Lock Copilot Chat to Study and Learn for students</td>
+<td>Microsoft Education Blog, 2026-11-23</td>
+<td><a href="https://techcommunity.microsoft.com/blog/educationblog/lock-copilot-chat-to-study-and-learn-for-students/4576011">link</a></td>
+<td>link only</td>
+<td>pending</td>
+<td>See site</td>
+<td>2026-12-07</td>
+</tr>
+<tr>
+<td>Copilot in education</td>
+<td>Microsoft, 2026</td>
+<td><a href="https://www.microsoft.com/education/products/copilot-in-education">link</a></td>
+<td>link only</td>
+<td>pending</td>
+<td>See site</td>
+<td>2026-12-07</td>
+</tr>
+<tr>
+<td>AI Product Age and Consent Requirements for K-12: A Dated Table (2026)</td>
+<td>Truemade AI, 2026</td>
+<td><a href="https://www.truemadeai.com/resources/ai-product-age-and-consent-requirements-k12">link</a></td>
+<td>link only</td>
+<td><a href="http://web.archive.org/web/20261207073754/https://www.truemadeai.com/resources/ai-product-age-and-consent-requirements-k12">snapshot</a></td>
+<td>See site</td>
+<td>2026-12-07</td>
+</tr>
+<tr>
+<td>Is ChatGPT safe for kids? What ChatGPT for Teens changes</td>
+<td>ESET, 2026</td>
+<td><a href="https://www.eset.com/blog/en/home-topics/family-safety-online/is-chatgpt-safe-for-kids/">link</a></td>
+<td>link only</td>
+<td><a href="http://web.archive.org/web/20261207073841/https://www.eset.com/blog/en/home-topics/family-safety-online/is-chatgpt-safe-for-kids/">snapshot</a></td>
+<td>See site</td>
+<td>2026-12-07</td>
+</tr>
+<tr>
+<td>Anthropic Claude for Teachers: A Complete Guide for K-12 Educators</td>
+<td>Edupetal, 2026-10-04</td>
+<td><a href="https://www.edupetal.com/2026/10/04/anthropic-claude-for-teachers-a-complete-guide-for-k-12-educators/">link</a></td>
+<td>link only</td>
+<td><a href="http://web.archive.org/web/20261207073906/https://www.edupetal.com/2026/10/04/anthropic-claude-for-teachers-a-complete-guide-for-k-12-educators/">snapshot</a></td>
+<td>See site</td>
+<td>2026-12-07</td>
+</tr>
+<tr>
+<td>Khanmigo</td>
+<td>Khan Academy, ongoing</td>
+<td><a href="https://www.khanmigo.ai/">link</a></td>
+<td>link only</td>
+<td><a href="http://web.archive.org/web/20261207073920/https://www.khanmigo.ai/">snapshot</a></td>
+<td>See site</td>
+<td>2026-12-07</td>
+</tr>
+<tr>
+<td>MagicSchool FAQ</td>
+<td>MagicSchool, 2026</td>
+<td><a href="https://magicschool.ai/faq">link</a></td>
+<td>link only</td>
+<td><a href="http://web.archive.org/web/20261207073954/https://www.magicschool.ai/faq">snapshot</a></td>
+<td>See site</td>
+<td>2026-12-07</td>
+</tr>
+<tr>
+<td>AI Tools With Student Privacy Protections</td>
+<td>SchoolAI, 2026-06-08</td>
+<td><a href="https://schoolai.com/blog/ai-tools-with-student-privacy-protections">link</a></td>
+<td>link only</td>
+<td><a href="http://web.archive.org/web/20261207074022/https://schoolai.com/blog/ai-tools-with-student-privacy-protections">snapshot</a></td>
+<td>See site</td>
+<td>2026-12-07</td>
+</tr>
+<tr>
+<td>New Adobe Express features for K-12 teachers and students</td>
+<td>Adobe, 2025</td>
+<td><a href="https://www.adobe.com/express/learn/blog/bts-k12-2025">link</a></td>
+<td>link only</td>
+<td><a href="http://web.archive.org/web/20260517193105/https://www.adobe.com/express/learn/blog/bts-k12-2025">snapshot</a></td>
+<td>See site</td>
+<td>2026-12-07</td>
+</tr>
+<tr>
+<td>Change access to Magic and AI features</td>
+<td>Canva, 2026</td>
+<td><a href="https://www.canva.com/help/magic-features-admin-controls/">link</a></td>
+<td>link only</td>
+<td><a href="http://web.archive.org/web/20261208050432/https://www.canva.com/help/magic-features-admin-controls/">snapshot</a></td>
+<td>See site</td>
+<td>2026-12-07</td>
+</tr>
+<tr>
+<td>eSafety Guide: Canva</td>
+<td>eSafety Commissioner (Australia), 2026</td>
+<td><a href="https://esafety.gov.au/key-topics/esafety-guide/canva">link</a></td>
+<td>link only</td>
+<td><a href="http://web.archive.org/web/20260312093202/https://www.esafety.gov.au/key-topics/esafety-guide/canva">snapshot</a></td>
+<td>See site</td>
+<td>2026-12-07</td>
+</tr>
+<tr>
+<td>Midjourney Terms of Service (effective May 27, 2026)</td>
+<td>Midjourney, 2026-05-27</td>
+<td><a href="https://docs.midjourney.com/docs/terms-of-service">link</a></td>
+<td>link only</td>
+<td><a href="http://web.archive.org/web/20250202114538/https://docs.midjourney.com/docs/terms-of-service">snapshot</a></td>
+<td>See site</td>
+<td>2026-12-07</td>
+</tr>
+<tr>
+<td>Access GitHub Copilot for free as a student</td>
+<td>GitHub, 2026</td>
+<td><a href="https://docs.github.com/en/copilot/how-tos/copilot-on-github/set-up-copilot/enable-copilot/set-up-for-students">link</a></td>
+<td>link only</td>
+<td><a href="http://web.archive.org/web/20261207074258/https://docs.github.com/en/copilot/how-tos/copilot-on-github/set-up-copilot/enable-copilot/set-up-for-students">snapshot</a></td>
+<td>See site</td>
+<td>2026-12-07</td>
+</tr>
+<tr>
+<td>Teachable Machine</td>
+<td>Google, ongoing</td>
+<td><a href="https://teachablemachine.withgoogle.com/">link</a></td>
+<td>link only</td>
+<td><a href="http://web.archive.org/web/20261201020403/https://teachablemachine.withgoogle.com/">snapshot</a></td>
+<td>See site</td>
+<td>2026-12-06</td>
+</tr>
+<tr>
+<td>LM Studio is free for use at work</td>
+<td>LM Studio, 2025-07-08</td>
+<td><a href="https://lmstudio.ai/blog/free-for-work">link</a></td>
+<td>link only</td>
+<td><a href="http://web.archive.org/web/20261207074407/https://lmstudio.ai/blog/free-for-work">snapshot</a></td>
+<td>See site</td>
+<td>2026-12-06</td>
+</tr>
+<tr>
+<td>Ollama</td>
+<td>Ollama, ongoing</td>
+<td><a href="https://ollama.com/">link</a></td>
+<td>link only</td>
+<td><a href="http://web.archive.org/web/20261206160830/https://ollama.com/">snapshot</a></td>
+<td>MIT (software)</td>
+<td>2026-12-06</td>
+</tr>
+<tr>
+<td>Wazuh</td>
+<td>Wazuh, ongoing</td>
+<td><a href="https://wazuh.com/">link</a></td>
+<td>link only</td>
+<td><a href="http://web.archive.org/web/20261201205837/https://wazuh.com/">snapshot</a></td>
+<td>Open source</td>
+<td>2026-12-06</td>
+</tr>
+<tr>
+<td>Security Onion</td>
+<td>Security Onion Solutions, ongoing</td>
+<td><a href="https://securityonionsolutions.com/">link</a></td>
+<td>link only</td>
+<td><a href="http://web.archive.org/web/20261207074546/https://securityonionsolutions.com/">snapshot</a></td>
+<td>See site</td>
+<td>2026-12-06</td>
+</tr>
+<tr>
+<td>Our translation difference</td>
+<td>TalkingPoints, 2026</td>
+<td><a href="https://talkingpts.org/translations/">link</a></td>
+<td>link only</td>
+<td><a href="http://web.archive.org/web/20261207074614/https://talkingpts.org/translations/">snapshot</a></td>
+<td>See site</td>
+<td>2026-12-06</td>
+</tr>
+<tr>
+<td>Talk, Trust, and Trade-Offs: How and Why Teens Use AI Companions</td>
+<td>Common Sense Media, 2025-07-16</td>
+<td><a href="https://www.commonsensemedia.org/research/talk-trust-and-trade-offs-how-and-why-teens-use-ai-companions">link</a></td>
+<td>link only</td>
+<td><a href="http://web.archive.org/web/20261027224452/https://www.commonsensemedia.org/research/talk-trust-and-trade-offs-how-and-why-teens-use-ai-companions">snapshot</a></td>
+<td>Copyright Common Sense Media; link and archive only</td>
+<td>2026-12-06</td>
+</tr>
+<tr>
+<td>72% of U.S. teens have used AI companions, study finds</td>
+<td>TechCrunch, 2025-07-21</td>
+<td><a href="https://techcrunch.com/2025/07/21/72-of-u-s-teens-have-used-ai-companions-study-finds/">link</a></td>
+<td>link only</td>
+<td><a href="http://web.archive.org/web/20261208050528/https://techcrunch.com/2025/07/21/72-of-u-s-teens-have-used-ai-companions-study-finds/">snapshot</a></td>
+<td>Copyrighted; link and archive only</td>
+<td>2026-12-06</td>
+</tr>
+<tr>
+<td>Artificial Intelligence Working Group: Policy and Funding Recommendations (Report to the Legislature)</td>
+<td>California Department of Education, 2026-11</td>
+<td><a href="https://www.cde.ca.gov/ci/pl/ailegreport.asp">link</a></td>
+<td>link only</td>
+<td><a href="http://web.archive.org/web/20261208050608/https://www.cde.ca.gov/ci/pl/ailegreport.asp">snapshot</a></td>
+<td>California public document; archive only</td>
+<td>2026-12-07</td>
+</tr>
+<tr>
+<td>2026 CSTA PK-12 Computer Science Standards: AI in the Foundational Standards</td>
+<td>Computer Science Teachers Association, 2026</td>
+<td><a href="https://csteachers.org/ai-in-the-foundational-standards/">link</a></td>
+<td>link only</td>
+<td>pending</td>
+<td>CC BY-NC-SA 4.0</td>
+<td>2026-12-07</td>
+</tr>
+<tr>
+<td>Children&#39;s Online Privacy Protection Rule, final amendments (16 CFR Part 312)</td>
+<td>Federal Trade Commission (Federal Register), 2025-04-22</td>
+<td><a href="https://www.federalregister.gov/documents/2025/04/22/2025-05904/childrens-online-privacy-protection-rule">link</a></td>
+<td>link only</td>
+<td><a href="http://web.archive.org/web/20261208050654/https://www.federalregister.gov/documents/2025/04/22/2025-05904/childrens-online-privacy-protection-rule">snapshot</a></td>
+<td>US Government work (public domain)</td>
+<td>2026-12-07</td>
+</tr>
+<tr>
+<td>The Gemini app is now available to all education users</td>
+<td>Google Workspace Updates, 2025-06-20</td>
+<td><a href="https://workspaceupdates.googleblog.com/2025/06/the-gemini-app-is-now-available-for-all-google-workspace-for-education-users.html">link</a></td>
+<td>link only</td>
+<td><a href="http://web.archive.org/web/20261208050725/https://workspaceupdates.googleblog.com/2025/06/the-gemini-app-is-now-available-for-all-google-workspace-for-education-users.html">snapshot</a></td>
+<td>See site</td>
+<td>2026-12-07</td>
+</tr>
+<tr>
+<td>Copilot individual plan sign-ups are reopening</td>
+<td>GitHub, 2026-06-17</td>
+<td><a href="https://github.blog/changelog/2026-06-17-copilot-individual-plan-sign-ups-are-reopening/">link</a></td>
+<td>link only</td>
+<td><a href="http://web.archive.org/web/20260714160847/https://github.blog/changelog/2026-06-17-copilot-individual-plan-sign-ups-are-reopening/">snapshot</a></td>
+<td>See site</td>
+<td>2026-12-07</td>
+</tr>
+<tr>
+<td>Claude for Teachers</td>
+<td>Anthropic, 2026-07-14</td>
+<td><a href="https://www.anthropic.com/news/claude-for-teachers">link</a></td>
+<td>link only</td>
+<td><a href="http://web.archive.org/web/20261208050824/https://www.anthropic.com/news/claude-for-teachers">snapshot</a></td>
+<td>See site</td>
+<td>2026-12-07</td>
+</tr>
+<tr>
+<td>Consumer Terms of Service (minimum age)</td>
+<td>Anthropic, 2025-10-08</td>
+<td><a href="https://www.anthropic.com/legal/consumer-terms">link</a></td>
+<td>link only</td>
+<td><a href="http://web.archive.org/web/20261208050855/https://www.anthropic.com/legal/consumer-terms">snapshot</a></td>
+<td>See site</td>
+<td>2026-12-07</td>
+</tr>
+<tr>
+<td>California Education Code section 49073.1: contracts with third parties for pupil records (AB 1584)</td>
+<td>State of California, ongoing</td>
+<td><a href="https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=49073.1.&lawCode=EDC">link</a></td>
+<td>link only</td>
+<td><a href="http://web.archive.org/web/20261210172730/https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=49073.1.&lawCode=EDC">snapshot</a></td>
+<td>Public law</td>
+<td>2026-12-10</td>
+</tr>
+<tr>
+<td>California Education Code section 51512: electronic listening or recording devices in classrooms</td>
+<td>State of California, ongoing</td>
+<td><a href="https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=51512.&lawCode=EDC">link</a></td>
+<td>link only</td>
+<td><a href="http://web.archive.org/web/20261210172748/https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=51512.&lawCode=EDC">snapshot</a></td>
+<td>Public law</td>
+<td>2026-12-10</td>
+</tr>
+<tr>
+<td>California Education Code sections 32030–32034: school eye safety</td>
+<td>State of California, ongoing</td>
+<td><a href="https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=32030.&lawCode=EDC">link</a></td>
+<td>link only</td>
+<td><a href="http://web.archive.org/web/20261210172806/https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=32030.&lawCode=EDC">snapshot</a></td>
+<td>Public law</td>
+<td>2026-12-10</td>
+</tr>
+</tbody></table>
+</div>
+  </article>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="/ai-edu/ai-tools/"><span>Previous</span>AI tools by purpose</a><a class="next" href="/ai-edu/rubrics-ap-csp/"><span>Next</span>Rubrics: AP CSP</a></nav>
+  <footer class="page-foot">
+    <a href="https://github.com/parallax-labs-hq/ai-edu/blob/main/resources/sources/README.md">View or edit this page on GitHub</a>
+  </footer>
+</main>
+</body>
+</html>

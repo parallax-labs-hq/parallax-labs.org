@@ -63,6 +63,8 @@
         blurb: "Every download, manual and update page, straight from the vendor." }
     ] },
     { label: "Vela runbooks", guides: [
+      { slug: "roadmap", nav: "Roadmap and dates", repo: "parallax-labs-hq/vela", path: "docs/roadmap.md",
+        blurb: "Where every phase and lab stands, with estimated completion windows." },
       { slug: "phase-1-bring-up", nav: "Bring up sen-N1 and arx", repo: "parallax-labs-hq/vela", path: "docs/runbooks/phase-1-bring-up.md",
         blurb: "From a blank Pi and a spare PC to Vela in TEST mode, then the benchmarks." },
       { slug: "reference-lab", nav: "Reference lab", repo: "parallax-labs-hq/vela", path: "docs/reference-lab.md",
