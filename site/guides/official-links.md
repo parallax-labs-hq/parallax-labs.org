@@ -34,7 +34,7 @@ Bookmark this page and skip search results.
 | What | Download | Docs and updates |
 |---|---|---|
 | Raspberry Pi OS Lite (64-bit), for each Raspberry Pi | Pick it inside Raspberry Pi Imager, or [all images](https://www.raspberrypi.com/software/operating-systems/) | [Raspberry Pi OS docs, incl. updating](https://www.raspberrypi.com/documentation/computers/os.html) |
-| Debian 13 netinst, for `arx` | [Debian netinst](https://www.debian.org/distrib/netinst) · [all downloads](https://www.debian.org/download) | [Installation guide](https://www.debian.org/releases/stable/installmanual) · [security updates](https://www.debian.org/security/) |
+| Debian 13 netinst, for arx | [Debian netinst](https://www.debian.org/distrib/netinst) · [all downloads](https://www.debian.org/download) | [Installation guide](https://www.debian.org/releases/stable/installmanual) · [security updates](https://www.debian.org/security/) |
 | Debian 13 DVD-1 image, for the offline install USB | [DVD images (amd64)](https://cdimage.debian.org/debian-cd/current/amd64/iso-dvd/) · [check an image](https://www.debian.org/CD/verify) | [Debian firmware](https://wiki.debian.org/Firmware) · [firmware packages](https://deb.debian.org/debian/dists/trixie/non-free-firmware/) |
 | Kali Linux (RED team machine, later phases) | [kali.org/get-kali](https://www.kali.org/get-kali/) | [Kali docs](https://www.kali.org/docs/) |
 
@@ -45,6 +45,7 @@ Bookmark this page and skip search results.
 | Raspberry Pi 5 | [Raspberry Pi 5](https://www.raspberrypi.com/products/raspberry-pi-5/) | [Pi 5 docs, incl. bootloader updates](https://www.raspberrypi.com/documentation/computers/raspberry-pi.html) |
 | Active Cooler | [Active Cooler](https://www.raspberrypi.com/products/active-cooler/) | |
 | 27 W USB-C power supply | [27W power supply](https://www.raspberrypi.com/products/27w-power-supply/) | |
+| RTC battery (keeps the Pi 5's clock with the power off) | [RTC battery](https://www.raspberrypi.com/products/rtc-battery/) | [Real-time clock docs](https://www.raspberrypi.com/documentation/computers/raspberry-pi.html#real-time-clock-rtc) |
 | M.2 HAT+ (NVMe SSD) | [M.2 HAT+](https://www.raspberrypi.com/products/m2-hat-plus/) | [M.2 HAT+ docs](https://www.raspberrypi.com/documentation/accessories/m2-hat-plus.html) |
 | Where to buy | [Approved resellers](https://www.raspberrypi.com/resellers/) | |
 
@@ -56,7 +57,7 @@ Bookmark this page and skip search results.
 | Router, budget: hEX S | [hEX S](https://mikrotik.com/product/hex_s) | [User manual](https://help.mikrotik.com/docs/spaces/UM/pages/18350173/hEX+S) |
 | Switch, reference: CRS326-24G-2S+IN | [CRS326-24G-2S+IN](https://mikrotik.com/product/crs326_24g_2s_in) | [Manual](https://manual.mikrotik.com/hardware/crs326-24g-2s-plus-in/) |
 | Switch, budget: CSS610-8G-2S+IN | [CSS610-8G-2S+IN](https://mikrotik.com/product/css610_8g_2s_in) | [Manual](https://manual.mikrotik.com/hardware/css610-8g-2s-plus-in/) |
-| Lab 1 router + switch (rsw-01): RB5009UPr+S+IN | [RB5009UPr+S+IN](https://mikrotik.com/product/rb5009upr_s_in) | [User manual](https://help.mikrotik.com/docs/spaces/UM/pages/141197359/RB5009UPr+S+IN) |
+| Router + switch (rsw-01): RB5009UPr+S+IN | [RB5009UPr+S+IN](https://mikrotik.com/product/rb5009upr_s_in) | [User manual](https://help.mikrotik.com/docs/spaces/UM/pages/141197359/RB5009UPr+S+IN) |
 | Router + switch with Wi-Fi: hAP ax³ | [hAP ax³](https://mikrotik.com/product/hap_ax3) | [User manual](https://help.mikrotik.com/docs/spaces/UM/pages/150601820/hAP+ax%C2%B3) |
 | Lab Wi-Fi (optional): cAP ax | [cAP ax](https://mikrotik.com/product/cap_ax) | [User manual](https://help.mikrotik.com/docs/spaces/UM/pages/183369729/cAP+ax) |
 | WinBox (Windows app to configure MikroTik) | [Download WinBox](https://mikrotik.com/download/winbox) | [How to install WinBox](https://help.mikrotik.com/docs/spaces/RKB/pages/6488069/How+to+install+WinBox) |
@@ -83,7 +84,7 @@ them by hand; the links are for reading the docs and checking for updates.
 |---|---|---|
 | Zeek | [Get Zeek](https://zeek.org/get-zeek/) | [Zeek docs](https://docs.zeek.org/) |
 | Wazuh | [Installation guide](https://documentation.wazuh.com/current/installation-guide/index.html) | [Wazuh docs](https://documentation.wazuh.com/current/index.html) |
-| osquery (Animus) | [osquery.io/downloads](https://osquery.io/downloads) | [osquery docs](https://osquery.readthedocs.io/) |
+| osquery (Animus; installed on every endpoint) | [osquery.io/downloads](https://osquery.io/downloads) · [GitHub releases](https://github.com/osquery/osquery/releases) | [osquery docs](https://osquery.readthedocs.io/) |
 | Sysmon (Animus, Windows) | [Sysmon on Microsoft Learn](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon) | |
 | OpenSearch | [opensearch.org/downloads](https://opensearch.org/downloads/) | [OpenSearch docs](https://docs.opensearch.org/) |
 | Arkime | [arkime.com/downloads](https://arkime.com/downloads) | [Arkime docs](https://arkime.com/learn) |
