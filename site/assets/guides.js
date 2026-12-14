@@ -78,25 +78,41 @@
       { slug: "names-to-confirm", nav: "Names to confirm", repo: "parallax-labs-hq/vela", path: "docs/names-to-confirm.md",
         blurb: "Names picked on build night that still need your yes." }
     ] },
-    { label: "Admin guides", guides: [
-      { slug: "existing-network", nav: "Vela on an existing network", repo: "parallax-labs-hq/vela", path: "docs/existing-network.md",
-        blurb: "Deploy Vela on an established production network: authorization, data sources, sensor placement." },
-      { slug: "admin-console-windows", nav: "Provision adm-01 (Windows 11)", repo: "parallax-labs-hq/vela", path: "docs/admin-console-windows.md",
+    { label: "Provision devices", guides: [
+      { slug: "admin-console-windows", nav: "Provision adm-01 (Windows 11)", repo: "parallax-labs-hq/vela", path: "docs/setup/provision-adm-01.md",
         blurb: "Turn a Windows 11 Home or Pro laptop into the admin console: local account, updates, lab address, firewall, tools, plus setup and check scripts." },
+      { slug: "provision-ep-01", nav: "Provision ep-01 (Pi endpoint)", repo: "parallax-labs-hq/vela", path: "docs/setup/provision-ep-01.md",
+        blurb: "Build the Raspberry Pi endpoint once for every station: name, lab address, tools and Animus, with setup and check scripts." },
+      { slug: "provision-sen-n1", nav: "Provision sen-N1 (Pi sensor)", repo: "parallax-labs-hq/vela", path: "docs/setup/provision-sen-n1.md",
+        blurb: "Build the Raspberry Pi network sensor once: lab address, capture adapter, Vela in TEST mode, with setup and check scripts." },
+      { slug: "provision-rsw-01", nav: "Provision rsw-01 (MikroTik)", repo: "parallax-labs-hq/vela", path: "docs/setup/provision-rsw-01.md",
+        blurb: "Set up the RB5009 router-and-switch once for every station with a RouterOS setup script and check script." },
       { slug: "pi-kit", nav: "Pi kits and PCs", repo: "parallax-labs-hq/vela", path: "docs/pi-kit.md",
-        blurb: "What a Pi 2GB, 4GB or 8GB kit and a PC include. Labs count only Ethernet cables." },
-      { slug: "lab-0a", nav: "Lab 0A: Hello, Vela! (Minerva build)", repo: "parallax-labs-hq/vela", path: "docs/lab-kits/lab-0a.md",
-        blurb: "Fastest start: one Raspberry Pi runs the whole Vela stack (a Minerva build) in TEST mode, viewed from your PC." },
-      { slug: "lab-0b", nav: "Lab 0B: Hello, Vela! (reference station)", repo: "parallax-labs-hq/vela", path: "docs/lab-kits/lab-0b.md",
-        blurb: "One job per box: endpoint, sensor, router-and-switch, arx and admin console on a closed lab network." },
-      { slug: "lab-0c", nav: "Lab 0C: Hello, Vela! (Animus)", repo: "parallax-labs-hq/vela", path: "docs/lab-kits/lab-0c.md",
-        blurb: "A suspect Pi watched from the inside in ANIMUS mode with osquery, investigated from your admin console. No network capture." },
+        blurb: "What a Pi 2GB, 4GB or 8GB kit and a PC include. Guides count only Ethernet cables." },
       { slug: "offline-debian-usb", nav: "Offline Debian install USB", repo: "parallax-labs-hq/vela", path: "docs/offline-debian-usb.md",
         blurb: "One USB drive that installs Debian 13 with no network, plus every Wi-Fi firmware package and Docker." },
       { slug: "closed-lab-updates", nav: "Getting software into a closed lab", repo: "parallax-labs-hq/vela", path: "docs/closed-lab-updates.md",
-        blurb: "Update paths for a closed lab: temporary Wi-Fi, USB offline bundle, firmware through adm-01, local mirror." },
-      { slug: "lab-kits", nav: "All labs", repo: "parallax-labs-hq/vela", path: "docs/lab-kits.md",
-        blurb: "The numbered lab progression: what each lab adds and why." },
+        blurb: "Update paths for a closed lab: temporary Wi-Fi, USB offline bundle, firmware through adm-01, local mirror." }
+    ] },
+    { label: "Build a station", guides: [
+      { slug: "station-builds", nav: "Station builds", repo: "parallax-labs-hq/vela", path: "docs/station-builds.md",
+        blurb: "How a station is built and grown: provisioning, builds, expansions and the lab address plan." },
+      { slug: "minerva-station", nav: "Build a Minerva station", repo: "parallax-labs-hq/vela", path: "docs/setup/minerva-station.md",
+        blurb: "Fastest start: one Raspberry Pi runs the whole Vela stack (a Minerva build) in TEST mode, viewed from the admin console." },
+      { slug: "reference-station", nav: "Build the reference station", repo: "parallax-labs-hq/vela", path: "docs/setup/reference-station.md",
+        blurb: "One job per box: endpoint, sensor, router-and-switch, arx and admin console on a closed lab network." },
+      { slug: "animus-endpoint", nav: "Set up Animus on an endpoint", repo: "parallax-labs-hq/vela", path: "docs/setup/animus-endpoint.md",
+        blurb: "Watch one machine from the inside in ANIMUS mode with osquery, investigated from the admin console. No network capture." }
+    ] },
+    { label: "Student labs", guides: [
+      { slug: "student-labs", nav: "Student labs", repo: "parallax-labs-hq/vela", path: "docs/student-labs.md",
+        blurb: "Labs are for students, on a station that is already running. The progression and the rules every lab follows." },
+      { slug: "lab-01-hello-vela", nav: "Lab 1: Hello, Vela! (outline)", repo: "parallax-labs-hq/vela", path: "docs/labs/lab-01-hello-vela.md",
+        blurb: "Students open a working station and read a practice attack like an analyst. Draft outline." }
+    ] },
+    { label: "Admin guides", guides: [
+      { slug: "existing-network", nav: "Vela on an existing network", repo: "parallax-labs-hq/vela", path: "docs/existing-network.md",
+        blurb: "Deploy Vela on an established production network: authorization, data sources, sensor placement." },
       { slug: "external-networks", nav: "External networks (design)", repo: "parallax-labs-hq/vela", path: "docs/external-networks.md",
         blurb: "Technical design: discovery, telemetry and Volenti-authorized testing on networks Vela did not build." }
     ] },
@@ -124,7 +140,7 @@
   var ALL = [];
   GROUPS.forEach(function (g) { g.guides.forEach(function (x) { x.group = g.label; ALL.push(x); }); });
   // Old links keep working after a guide is renamed.
-  var OLD_SLUGS = { statio: "lab-0b" };
+  var OLD_SLUGS = { statio: "reference-station", "lab-0a": "minerva-station", "lab-0b": "reference-station", "lab-0c": "animus-endpoint", "lab-kits": "station-builds" };
   function bySlug(slug) { for (var i = 0; i < ALL.length; i++) if (ALL[i].slug === slug) return ALL[i]; return null; }
   function byRepoPath(repo, path) {
     for (var i = 0; i < ALL.length; i++) {
