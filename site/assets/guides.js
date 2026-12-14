@@ -154,6 +154,92 @@
   function rawUrl(g) { return g.repo ? RAW + g.repo + "/main/" + g.path : "/" + g.path; }
   function blobUrl(g) { return BLOB + srcRepo(g) + "/blob/main/" + srcPath(g); }
 
+  // ---------- Student lab tags (docs/labs/labs.json + ui/learn/standards.js) ----------
+  // One source of truth: each lab's tags are keys of Vela.standards.items.
+  var LABS_URL = RAW + "parallax-labs-hq/vela/main/docs/labs/labs.json";
+  var STD_URL = RAW + "parallax-labs-hq/vela/main/ui/learn/standards.js";
+  var labData = null;
+  function loadLabs() {
+    if (labData) return labData;
+    labData = Promise.all([
+      fetch(LABS_URL, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }),
+      fetch(STD_URL, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+    ]).then(function (res) {
+      var win = {};
+      new Function("window", res[1])(win);   // standards.js only defines data on window.Vela
+      var std = win.Vela.standards, fw = {};
+      std.frameworks.forEach(function (f) { fw[f.id] = f; });
+      return { labs: res[0].labs || [], std: std, fw: fw };
+    }).catch(function () { labData = null; return null; });
+    return labData;
+  }
+  function tagChip(d, t) {
+    var id = t.split(":")[0], code = t.split(":")[1] || "", f = d.fw[id];
+    if (!f || !d.std.items[t]) return "";
+    return '<span class="lab-tag tag-' + esc(id) + '" title="' + esc(f.name + " " + f.version + ": " + d.std.items[t]) + '">' +
+      '<b>' + esc(f.short) + "</b> " + esc(code.replace("skill-", "Skill ")) + ' <span class="lab-tag-title">' + esc(d.std.items[t]) + "</span></span>";
+  }
+  function tagBlock(d, lab) {
+    var by = {};
+    lab.tags.forEach(function (t) { var id = t.split(":")[0]; (by[id] = by[id] || []).push(t); });
+    var rows = d.std.frameworks.filter(function (f) { return by[f.id]; }).map(function (f) {
+      return '<div class="lab-tag-row"><a class="lab-fw" href="' + esc(f.src) + '" target="_blank" rel="noopener">' + esc(f.name) + " · " + esc(f.version) + "</a>" +
+        by[f.id].map(function (t) { return tagChip(d, t); }).join("") + "</div>";
+    }).join("");
+    return '<section class="lab-tags" aria-label="Course and certification objectives"><p class="lab-tags-head">Objectives this lab meets</p>' + rows + "</section>";
+  }
+  function labCatalog(d) {
+    var on = {};
+    var html = '<section class="lab-catalog" aria-label="All student labs"><p class="lab-tags-head">Filter labs by course or certification</p>' +
+      '<div class="lab-filter" role="group">' + d.std.frameworks.map(function (f) {
+        return '<button type="button" class="lab-filter-btn tag-' + esc(f.id) + '" data-fw="' + esc(f.id) + '" aria-pressed="false">' + esc(f.short) + "</button>";
+      }).join("") + '<input type="search" class="lab-filter-q" placeholder="Objective, code or title" aria-label="Search objectives"></div>' +
+      '<div class="lab-list"></div></section>';
+    return { html: html, wire: function (root) {
+      var list = root.querySelector(".lab-list"), q = root.querySelector(".lab-filter-q");
+      function draw() {
+        var fws = Object.keys(on).filter(function (k) { return on[k]; }), text = q.value.trim().toLowerCase();
+        var hits = d.labs.filter(function (lab) {
+          return lab.tags.some(function (t) {
+            var okFw = !fws.length || fws.indexOf(t.split(":")[0]) >= 0;
+            var okQ = !text || (t + " " + (d.std.items[t] || "")).toLowerCase().indexOf(text) >= 0;
+            return okFw && okQ;
+          }) || (!fws.length && !text);
+        });
+        list.innerHTML = hits.length ? hits.map(function (lab) {
+          var shown = lab.tags.filter(function (t) { return !fws.length || fws.indexOf(t.split(":")[0]) >= 0; });
+          return '<article class="lab-card"><h3><a href="#' + esc(lab.slug) + '">' + esc(lab.title) + "</a></h3>" +
+            '<p class="lab-meta">' + esc(lab.status) + " · " + esc(String(lab.minutes)) + " min · " + esc(lab.mode) + " mode</p>" +
+            '<div class="lab-tag-row">' + shown.map(function (t) { return tagChip(d, t); }).join("") + "</div></article>";
+        }).join("") : '<p class="dim">No lab meets that filter yet.</p>';
+      }
+      root.addEventListener("click", function (e) {
+        var b = e.target.closest(".lab-filter-btn"); if (!b) return;
+        on[b.getAttribute("data-fw")] = !on[b.getAttribute("data-fw")];
+        b.setAttribute("aria-pressed", on[b.getAttribute("data-fw")] ? "true" : "false");
+        draw();
+      });
+      q.addEventListener("input", draw);
+      draw();
+    } };
+  }
+  function decorateLab(g) {
+    var lab0 = /^lab-\d/.test(g.slug), cat = g.slug === "student-labs";
+    if (!lab0 && !cat) return;
+    loadLabs().then(function (d) {
+      if (!d || current !== g) return;
+      var src = article.querySelector(".source"); if (!src) return;
+      var holder = document.createElement("div");
+      if (cat) {
+        var c = labCatalog(d); holder.innerHTML = c.html; src.parentNode.insertBefore(holder, src.nextSibling); c.wire(holder);
+      } else {
+        var lab = d.labs.filter(function (l) { return l.slug === g.slug; })[0];
+        if (!lab) return;
+        holder.innerHTML = tagBlock(d, lab); src.parentNode.insertBefore(holder, src.nextSibling);
+      }
+    });
+  }
+
   // ---------- Markdown (the subset our docs use) ----------
 
   function esc(s) {
@@ -628,6 +714,7 @@
         (g.slug !== "official-links" ? ' · <a href="#official-links">Official download links</a>' : "") + "</p>" +
         out.html + neighbours(g);
       foldReference();
+      decorateLab(g);
       buildNav(g, out.headings);
       buildRail(g, out.headings);
       restoreTasks(g);

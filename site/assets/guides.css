@@ -254,3 +254,21 @@
 .guide-rail li.toc-sub a, .nav-toc li.toc-sub a { padding-left: 1.6rem; font-size: 0.84rem; }
 .guide-rail li.toc-top a { color: var(--text); font-weight: 600; margin-top: 0.3rem; }
 .guide-rail li.toc-top a.is-reading { color: var(--cyan); }
+
+/* Student lab objectives: tags from docs/labs/labs.json, titles from ui/learn/standards.js */
+.lab-tags, .lab-catalog { margin: 1rem 0 1.6rem; padding: 0.9rem 1rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--screen); }
+.lab-tags-head { margin: 0 0 0.6rem; font: 600 0.72rem/1.2 var(--font-mono); text-transform: uppercase; letter-spacing: 0.14em; color: var(--purple); }
+.lab-tag-row { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin: 0.35rem 0; }
+.lab-fw { min-width: 15rem; font: 600 0.8rem/1.3 var(--font-heading); color: var(--muted); }
+.lab-tag { display: inline-flex; gap: 0.35rem; align-items: baseline; padding: 0.18rem 0.55rem; border: 1px solid var(--line-strong); border-left: 3px solid var(--tag, var(--purple)); border-radius: 999px; font: 0.8rem/1.3 var(--font-mono); color: var(--text); background: var(--screen-2, #141327); }
+.lab-tag b { color: var(--tag, var(--purple)); font-weight: 600; }
+.lab-tag-title { font-family: var(--font-body); color: var(--muted); }
+.tag-apcsp { --tag: var(--cyan); } .tag-apnet { --tag: var(--purple); } .tag-apcyb { --tag: var(--magenta); }
+.tag-netplus { --tag: #7dd3fc; } .tag-ccna { --tag: #c4b5fd; } .tag-secplus { --tag: #f9a8d4; }
+.lab-filter { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.8rem; }
+.lab-filter-btn { padding: 0.25rem 0.7rem; border: 1px solid var(--line-strong); border-radius: 999px; background: transparent; color: var(--text); font: 600 0.8rem/1.3 var(--font-mono); cursor: pointer; }
+.lab-filter-btn[aria-pressed="true"] { background: var(--tag, var(--purple)); color: var(--night); border-color: transparent; }
+.lab-filter-q { flex: 1 1 14rem; padding: 0.3rem 0.6rem; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--room); color: var(--text); font: 0.85rem var(--font-body); }
+.lab-card { padding: 0.6rem 0 0.8rem; border-top: 1px solid var(--line); }
+.lab-card h3 { margin: 0.2rem 0; font-size: 1.05rem; }
+.lab-meta { margin: 0 0 0.3rem; color: var(--muted); font-size: 0.85rem; }

@@ -302,48 +302,51 @@
       </ol>
     </section>
 
-    <!-- Labs: three ways to start -->
+    <!-- Station builds: three ways to start -->
     <section id="labs" class="section wrap">
       <header class="section-head">
         <p class="eyebrow">Build it yourself</p>
-        <h2>Lab 0: Hello, Vela!</h2>
-        <p class="section-lede">Three ways to stand up your first Vela, each with a
-          complete step-by-step guide. Labs 0A and 0B start in TEST mode with
-          sample traffic on a closed lab network; Lab 0C watches one computer
-          from the inside in ANIMUS mode.</p>
+        <h2>Build a Vela station</h2>
+        <p class="section-lede">Administrators build each lab device once, from a
+          provisioning guide with a setup script and a READY check, then put
+          the devices together into a station. Three station builds, each with
+          a complete step-by-step guide. The Minerva and Reference stations start
+          in TEST mode with sample traffic on a closed lab network; the Animus
+          endpoint watches one computer from the inside in ANIMUS mode. Student
+          labs start on a station that is already running.</p>
       </header>
       <ul class="labs">
         <li class="screen screen-test reveal">
-          <div class="screen-bar"><span class="screen-title">lab 0a · minerva build</span><span class="mode-tag mode-tag-test">TEST</span></div>
+          <div class="screen-bar"><span class="screen-title">minerva station</span><span class="mode-tag mode-tag-test">TEST</span></div>
           <div class="screen-body">
             <h3>One box, whole stack</h3>
             <p>The fastest start. One Raspberry Pi runs the sensor,
               the event store and the dashboard. You view it from your PC.</p>
-            <p class="lab-link"><a href="/guides/#lab-0a">Open the Lab 0A guide →</a></p>
+            <p class="lab-link"><a href="/guides/#minerva-station">Open the Minerva station guide →</a></p>
           </div>
         </li>
         <li class="screen screen-test reveal">
-          <div class="screen-bar"><span class="screen-title">lab 0b · reference station</span><span class="mode-tag mode-tag-test">TEST</span></div>
+          <div class="screen-bar"><span class="screen-title">reference station</span><span class="mode-tag mode-tag-test">TEST</span></div>
           <div class="screen-body">
             <h3>One job per box</h3>
             <p>An endpoint, a sensor, a router-and-switch, the arx server and an
               admin console on a closed lab network, the way a real SOC is built.</p>
-            <p class="lab-link"><a href="/guides/#lab-0b">Open the Lab 0B guide →</a></p>
+            <p class="lab-link"><a href="/guides/#reference-station">Open the Reference station guide →</a></p>
           </div>
         </li>
         <li class="screen screen-animus reveal">
-          <div class="screen-bar"><span class="screen-title">lab 0c · animus</span><span class="mode-tag mode-tag-animus">ANIMUS</span></div>
+          <div class="screen-bar"><span class="screen-title">animus endpoint</span><span class="mode-tag mode-tag-animus">ANIMUS</span></div>
           <div class="screen-body">
             <h3>One computer watching itself</h3>
             <p>A Raspberry Pi plays a suspect endpoint. osquery watches it from
               the inside, and you investigate its new accounts, services,
               scheduled jobs and open ports from your admin console. No
               network capture.</p>
-            <p class="lab-link"><a href="/guides/#lab-0c">Open the Lab 0C guide →</a></p>
+            <p class="lab-link"><a href="/guides/#animus-endpoint">Open the Animus endpoint guide →</a></p>
           </div>
         </li>
       </ul>
-      <p class="roadmap-link"><a href="/guides/">All guides, including the parts lists and offline install USB →</a></p>
+      <p class="roadmap-link"><a href="/guides/#station-builds">Provision devices, build a station, student labs: all guides →</a></p>
     </section>
 
     <!-- Origin story -->
@@ -392,7 +395,7 @@
         <li><span class="rm-num">03</span><span class="rm-title">TEST sandbox</span><span class="rm-text">Scenario files, traffic replay and an offline packet viewer.</span><span class="rm-date">Mid Jan 2027</span><span class="rm-state">Prototype</span></li>
         <li><span class="rm-num">04–05</span><span class="rm-title">RED and PURPLE</span><span class="rm-text">A sealed attack sandbox, and a detection coverage report that shows what BLUE missed.</span><span class="rm-date">Late Jan 2027</span><span class="rm-state">Prototype</span></li>
         <li><span class="rm-num">06</span><span class="rm-title">Classroom</span><span class="rm-text">Many stations on one class wall, assignments and grading.</span><span class="rm-date">Feb 2027</span><span class="rm-state">Queued</span></li>
-        <li><span class="rm-num">Later</span><span class="rm-title">Animus</span><span class="rm-text">One computer watching itself: host monitoring with osquery and no network capture. Lab 0C guide published; first run on a real PC next.</span><span class="rm-date">Dec 2026</span><span class="rm-state">Prototype</span></li>
+        <li><span class="rm-num">Later</span><span class="rm-title">Animus</span><span class="rm-text">One computer watching itself: host monitoring with osquery and no network capture. Animus endpoint guide published; first run on a real Pi next.</span><span class="rm-date">Dec 2026</span><span class="rm-state">Prototype</span></li>
       </ol>
       <p class="roadmap-note muted small">Dates are estimates as of December 13, 2026, based on the pace so far, and are updated at the end of each phase.</p>
       <p class="roadmap-link"><a href="/guides/#roadmap">Full roadmap with every lab and milestone →</a> · <a href="https://github.com/parallax-labs-hq/vela">Follow progress on GitHub →</a></p>
