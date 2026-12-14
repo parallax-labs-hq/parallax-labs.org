@@ -49,7 +49,10 @@
     ["Netdisco", "https://netdisco.org/"],
     ["LibreNMS", "https://docs.librenms.org/Installation/Install-LibreNMS/"],
     ["GoFlow2", "https://github.com/netsampler/goflow2"],
-    ["Vector", "https://vector.dev/docs/setup/installation/"]
+    ["Vector", "https://vector.dev/docs/setup/installation/"],
+    ["Firefox", "https://www.mozilla.org/firefox/new/"],
+    ["Dell Command | Update", "https://www.dell.com/support/kbdoc/000177325/dell-command-update"],
+    ["winget", "https://learn.microsoft.com/windows/package-manager/winget/"]
   ];
 
   // The guides, in reading order. repo "" means a file served by this site.
@@ -77,6 +80,8 @@
     { label: "Admin guides", guides: [
       { slug: "existing-network", nav: "Vela on an existing network", repo: "parallax-labs-hq/vela", path: "docs/existing-network.md",
         blurb: "Deploy Vela on an established production network: authorization, data sources, sensor placement." },
+      { slug: "admin-console-windows", nav: "Provision adm-01 (Windows 11)", repo: "parallax-labs-hq/vela", path: "docs/admin-console-windows.md",
+        blurb: "Turn a Windows 11 Home or Pro laptop into the admin console: local account, updates, lab address, firewall, tools, plus setup and check scripts." },
       { slug: "pi-kit", nav: "Pi kits and PCs", repo: "parallax-labs-hq/vela", path: "docs/pi-kit.md",
         blurb: "What a Pi 2GB, 4GB or 8GB kit and a PC include. Labs count only Ethernet cables." },
       { slug: "lab-0a", nav: "Lab 0A: Hello, Vela! (Minerva build)", repo: "parallax-labs-hq/vela", path: "docs/lab-kits/lab-0a.md",
