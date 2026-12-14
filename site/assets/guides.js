@@ -50,6 +50,7 @@
     ["LibreNMS", "https://docs.librenms.org/Installation/Install-LibreNMS/"],
     ["GoFlow2", "https://github.com/netsampler/goflow2"],
     ["Vector", "https://vector.dev/docs/setup/installation/"],
+    ["Brave", "https://brave.com/download/"],
     ["Firefox", "https://www.mozilla.org/firefox/new/"],
     ["Dell Command | Update", "https://www.dell.com/support/kbdoc/000177325/dell-command-update"],
     ["winget", "https://learn.microsoft.com/windows/package-manager/winget/"]

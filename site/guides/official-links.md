@@ -22,7 +22,8 @@ Bookmark this page and skip search results.
 | OpenSSH client (`ssh` to the Pi; built into Windows 10/11) | [Install or turn on OpenSSH](https://learn.microsoft.com/en-us/windows-server/administration/openssh/openssh_install_firstuse) | |
 | Rufus (writes the Debian USB for `arx`) | [rufus.ie](https://rufus.ie/) | |
 | Visual Studio Code (optional editor) | [code.visualstudio.com](https://code.visualstudio.com/) | |
-| Firefox (second browser on adm-01) | [mozilla.org/firefox/new](https://www.mozilla.org/firefox/new/) | update: Firefox → Settings → General → Firefox updates |
+| Brave (Parallax Labs standard browser) | [brave.com/download](https://brave.com/download/) | [Brave Shields](https://brave.com/shields/) · update: Brave menu → Help → About Brave |
+| Firefox (alternative browser) | [mozilla.org/firefox/new](https://www.mozilla.org/firefox/new/) | update: Firefox → Settings → General → Firefox updates |
 | WinGet, the Windows package manager (App Installer) | Built in; update it from Microsoft Store → Downloads → Get updates | [WinGet docs](https://learn.microsoft.com/windows/package-manager/winget/) · [App Installer](https://learn.microsoft.com/windows/msix/app-installer/install-update-app-installer) |
 | Windows Update | Settings → Windows Update | [Install Windows updates](https://support.microsoft.com/windows/update-windows-3c5ae7fc-9fb6-9af1-1984-b5e0412c556a) |
 | PC maker update apps (BIOS, firmware, drivers) | [Dell Command Update](https://www.dell.com/support/kbdoc/000177325/dell-command-update) · [HP drivers](https://support.hp.com/drivers) · [Lenovo support](https://pcsupport.lenovo.com) | |
