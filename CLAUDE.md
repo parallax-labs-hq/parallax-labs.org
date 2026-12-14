@@ -11,33 +11,29 @@ Instructions for Claude (and any contributor) working in
 ## Publishing setup (Spacefast)
 
 - **Domain:** `parallax-labs.org`, registered at GreenGeeks (registrar only).
-- **DNS:** managed in Spacefast. Nameservers set to `ns1.spacefast.com` and
-  `ns2.spacefast.com` on 2026-12-10.
+- **DNS:** managed in Spacefast (nameservers `ns1.spacefast.com` and
+  `ns2.spacefast.com`; domain verified 2026-12-12).
 - **Spacefast team:** parallax's personal team. The domain has been added to the
   team.
 - **Space:** "Parallax Labs website", slug `parallax-labs-org`
   (approved 2026-12-11). Preview address:
-  <https://parallax-labs-org.space.fast/>. Private (team-only sign-in) and
-  hidden from search engines until the domain is attached.
+  <https://parallax-labs-org.space.fast/>.
+- **Status (2026-12-14):** live at <https://parallax-labs.org> (apex and
+  www), HTTPS active, Space **public** (parallax, 2026-12-12). **Search
+  indexing stays blocked** for now to limit traffic (parallax, 2026-12-13):
+  ask parallax before turning it on.
 - **Web files live in `site/`** (approved 2026-12-11). Spacefast publishes
   only that folder (build setting: output directory `site`), so repo docs
-  like this file stay off the website.
+  like this file stay off the website. **Reconnecting the repo in Spacefast
+  resets the output directory:** set it back to `site` before the next build.
 - **Workflow:** push to `main` → Spacefast auto-deploys. **Every push to
   `main` is a publish.** Check the page locally before pushing.
-
-### Setup steps (in order)
-
-1. Verify the nameservers took effect (Spacefast shows the domain as
-   verified/active, or `nslookup -type=NS parallax-labs.org` returns the
-   Spacefast nameservers). *Not done yet: still waiting on delegation.*
-2. ✅ Create the Space (done 2026-12-11, before DNS, so we had a preview).
-3. ✅ Connect this GitHub repo to the Space, deploying from `main` (done
-   2026-12-11; first build deployed commit `1085edd`).
-4. Attach `parallax-labs.org` (and later `vela.parallax-labs.org`) to the Space.
-5. Confirm HTTPS works, make the Space public, turn off "hide from search
-   engines", then record the setup here.
-
-Do not attach the domain before step 1 is confirmed.
+- **Guides** (`site/guides/`) load Markdown live from raw.githubusercontent.com
+  (vela, .github). Some network filters block the site and that host; an
+  offline single-file copy is built by `scripts/build-offline-guides.py`.
+  Rebuild it when guides change.
+- **Subdomains:** cadence.parallax-labs.org and equity-picks.parallax-labs.org
+  are hosted by those projects; this site only links to them.
 
 ## Content rules
 
