@@ -20,7 +20,7 @@ Bookmark this page and skip search results.
 | Raspberry Pi Imager | [raspberrypi.com/software](https://www.raspberrypi.com/software/) | [Getting started](https://www.raspberrypi.com/documentation/computers/getting-started.html) |
 | PowerShell 7 (optional; Windows PowerShell 5 works) | [Install PowerShell on Windows](https://learn.microsoft.com/en-us/powershell/scripting/install/installing-powershell-on-windows) | |
 | OpenSSH client (`ssh` to the Pi; built into Windows 10/11) | [Install or turn on OpenSSH](https://learn.microsoft.com/en-us/windows-server/administration/openssh/openssh_install_firstuse) | |
-| Rufus (writes the Debian USB for `arx`) | [rufus.ie](https://rufus.ie/) | |
+| Rufus (writes the Debian USB for vela-01, Arx build) | [rufus.ie](https://rufus.ie/) | |
 | Visual Studio Code (optional editor) | [code.visualstudio.com](https://code.visualstudio.com/) | |
 | Brave (Parallax Labs standard browser) | [brave.com/download](https://brave.com/download/) | [Brave Shields](https://brave.com/shields/) · update: Brave menu → Help → About Brave |
 | Firefox (alternative browser) | [mozilla.org/firefox/new](https://www.mozilla.org/firefox/new/) | update: Firefox → Settings → General → Firefox updates |
@@ -34,7 +34,7 @@ Bookmark this page and skip search results.
 | What | Download | Docs and updates |
 |---|---|---|
 | Raspberry Pi OS Lite (64-bit), for each Raspberry Pi | Pick it inside Raspberry Pi Imager, or [all images](https://www.raspberrypi.com/software/operating-systems/) | [Raspberry Pi OS docs, incl. updating](https://www.raspberrypi.com/documentation/computers/os.html) |
-| Debian 13 netinst, for arx | [Debian netinst](https://www.debian.org/distrib/netinst) · [all downloads](https://www.debian.org/download) | [Installation guide](https://www.debian.org/releases/stable/installmanual) · [security updates](https://www.debian.org/security/) |
+| Debian 13 netinst, for vela-01 (Arx build) | [Debian netinst](https://www.debian.org/distrib/netinst) · [all downloads](https://www.debian.org/download) | [Installation guide](https://www.debian.org/releases/stable/installmanual) · [security updates](https://www.debian.org/security/) |
 | Debian 13 DVD-1 image, for the offline install USB | [DVD images (amd64)](https://cdimage.debian.org/debian-cd/current/amd64/iso-dvd/) · [check an image](https://www.debian.org/CD/verify) | [Debian firmware](https://wiki.debian.org/Firmware) · [firmware packages](https://deb.debian.org/debian/dists/trixie/non-free-firmware/) |
 | Kali Linux (RED team machine, later phases) | [kali.org/get-kali](https://www.kali.org/get-kali/) | [Kali docs](https://www.kali.org/docs/) |
 
@@ -71,7 +71,7 @@ them by hand; the links are for reading the docs and checking for updates.
 
 | Tool | Where it comes from | Docs and updates |
 |---|---|---|
-| Docker Engine (on the Pi and `arx`) | [Docker on Debian](https://docs.docker.com/engine/install/debian/) · [Debian 13 packages](https://download.docker.com/linux/debian/dists/trixie/pool/stable/amd64/) · [static ARM builds](https://download.docker.com/linux/static/stable/aarch64/) | [Engine release notes](https://docs.docker.com/engine/release-notes/) |
+| Docker Engine (on the Pi and vela-01) | [Docker on Debian](https://docs.docker.com/engine/install/debian/) · [Debian 13 packages](https://download.docker.com/linux/debian/dists/trixie/pool/stable/amd64/) · [static ARM builds](https://download.docker.com/linux/static/stable/aarch64/) | [Engine release notes](https://docs.docker.com/engine/release-notes/) |
 | Suricata (IDS) | [suricata.io/download](https://suricata.io/download/) | [Suricata docs](https://docs.suricata.io/) |
 | ET Open rules | [rules.emergingthreats.net/open](https://rules.emergingthreats.net/open/) | [suricata-update docs](https://docs.suricata.io/en/latest/rule-management/suricata-update.html) |
 | Vector (log pipeline) | [Install Vector](https://vector.dev/docs/setup/installation/) | [Releases](https://vector.dev/releases/) |
@@ -95,7 +95,7 @@ them by hand; the links are for reading the docs and checking for updates.
 | OWASP Juice Shop (vulnerable target) | [Juice Shop project](https://owasp.org/www-project-juice-shop/) | |
 | DVWA (vulnerable target) | [DVWA on GitHub](https://github.com/digininja/DVWA) | |
 | Metasploitable 2 (vulnerable target) | [Rapid7 docs and download](https://docs.rapid7.com/metasploit/metasploitable-2/) | |
-| apt-cacher-ng (local package mirror on arx) | [apt-cacher-ng home](https://www.unix-ag.uni-kl.de/~bloch/acng/) | |
+| apt-cacher-ng (local package mirror on vela-01) | [apt-cacher-ng home](https://www.unix-ag.uni-kl.de/~bloch/acng/) | |
 
 Vulnerable targets run **only inside the TEST sandbox**, never on a network
 anyone else uses.

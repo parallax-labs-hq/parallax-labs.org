@@ -70,7 +70,7 @@
     { label: "Vela runbooks", guides: [
       { slug: "roadmap", nav: "Roadmap and dates", repo: "parallax-labs-hq/vela", path: "docs/roadmap.md",
         blurb: "Where every phase and lab stands, with estimated completion windows." },
-      { slug: "phase-1-bring-up", nav: "Bring up sen-N1 and arx", repo: "parallax-labs-hq/vela", path: "docs/runbooks/phase-1-bring-up.md",
+      { slug: "phase-1-bring-up", nav: "Bring up sen-N1 and vela-01", repo: "parallax-labs-hq/vela", path: "docs/runbooks/phase-1-bring-up.md",
         blurb: "From a blank Pi and a spare PC to Vela in TEST mode, then the benchmarks." },
       { slug: "reference-lab", nav: "Reference lab", repo: "parallax-labs-hq/vela", path: "docs/reference-lab.md",
         blurb: "The parts list another teacher can buy to rebuild the lab." },
@@ -88,8 +88,8 @@
         blurb: "Build the Raspberry Pi network sensor once: lab address, capture adapter, Vela in TEST mode, with setup and check scripts." },
       { slug: "provision-rsw-01", nav: "Provision rsw-01 (MikroTik)", repo: "parallax-labs-hq/vela", path: "docs/setup/provision-rsw-01.md",
         blurb: "Set up the RB5009 router-and-switch once for every station with a RouterOS setup script and check script." },
-      { slug: "provision-arx", nav: "Provision arx (server)", repo: "parallax-labs-hq/vela", path: "docs/setup/provision-arx.md",
-        blurb: "Build the Vela server once on Debian 13: lab address, data drive, Vela server role, with setup and check scripts." },
+      { slug: "provision-vela-01", nav: "Provision vela-01 (server)", repo: "parallax-labs-hq/vela", path: "docs/setup/provision-vela-01.md",
+        blurb: "Build the Vela server (Arx build) once on Debian 13: lab address, data drive, Vela server role, with setup and check scripts." },
       { slug: "provision-ap-01", nav: "Provision ap-01 (MikroTik Wi-Fi)", repo: "parallax-labs-hq/vela", path: "docs/setup/provision-ap-01.md",
         blurb: "Set up the cAP ax once as a plain lab access point: SSID vela-lab, client isolation, no DHCP, with RouterOS setup and check scripts." },
       { slug: "pi-kit", nav: "Pi kits and PCs", repo: "parallax-labs-hq/vela", path: "docs/pi-kit.md",
@@ -105,7 +105,7 @@
       { slug: "minerva-station", nav: "Build a Minerva station", repo: "parallax-labs-hq/vela", path: "docs/setup/minerva-station.md",
         blurb: "Fastest start: one Raspberry Pi runs the whole Vela stack (a Minerva build) in TEST mode, viewed from the admin console." },
       { slug: "reference-station", nav: "Build the reference station", repo: "parallax-labs-hq/vela", path: "docs/setup/reference-station.md",
-        blurb: "One job per box: endpoint, sensor, router-and-switch, arx and admin console on a closed lab network." },
+        blurb: "One job per box: endpoint, sensor, router-and-switch, vela-01 server and admin console on a closed lab network." },
       { slug: "animus-endpoint", nav: "Set up Animus on an endpoint", repo: "parallax-labs-hq/vela", path: "docs/setup/animus-endpoint.md",
         blurb: "Watch one machine from the inside in ANIMUS mode with osquery, investigated from the admin console. No network capture." }
     ] },
@@ -145,7 +145,7 @@
   var ALL = [];
   GROUPS.forEach(function (g) { g.guides.forEach(function (x) { x.group = g.label; ALL.push(x); }); });
   // Old links keep working after a guide is renamed.
-  var OLD_SLUGS = { statio: "reference-station", "lab-0a": "minerva-station", "lab-0b": "reference-station", "lab-0c": "animus-endpoint", "lab-kits": "station-builds" };
+  var OLD_SLUGS = { statio: "reference-station", "lab-0a": "minerva-station", "lab-0b": "reference-station", "lab-0c": "animus-endpoint", "lab-kits": "station-builds", "provision-arx": "provision-vela-01" };
   function bySlug(slug) { for (var i = 0; i < ALL.length; i++) if (ALL[i].slug === slug) return ALL[i]; return null; }
   function byRepoPath(repo, path) {
     for (var i = 0; i < ALL.length; i++) {
