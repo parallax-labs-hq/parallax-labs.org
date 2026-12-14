@@ -483,3 +483,34 @@ figure.screen figcaption { padding: 0.5rem 1.2rem 0.8rem; font: 0.75rem var(--fo
   .fold-bar { display: none; }
   .fold-gist { white-space: normal; }
 }
+
+/* px Hack: a practical recommendation from the field, the kind vendor
+   documentation leaves out. Always magenta: a full 1.5px outline, the
+   Parallax Labs mark and a mono "px Hack" label. Markdown writes it as a
+   blockquote that opens with **px Hack: Title.** (GitHub shows a bold-led
+   quote); the guides reader turns that into aside.px-hack. No glows. */
+.px-hack {
+  margin: 0 0 1.3em;
+  border: 1.5px solid var(--magenta);
+  border-radius: var(--radius);
+  background: var(--screen);
+  color: var(--text);
+}
+.px-hack-head {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 0.35rem 0.7rem;
+  padding: 0.55rem 1.1rem;
+  border-bottom: 1px solid rgba(244, 114, 208, 0.35);
+}
+.px-hack-mark { width: 1.25rem; height: 1.25rem; flex: none; color: var(--magenta); }
+.px-hack-label {
+  flex: none;
+  font: 600 0.88rem/1 var(--font-mono); letter-spacing: 0.14em;
+  color: var(--magenta);
+}
+.px-hack-title { font: 600 1em var(--font-heading); color: var(--text); }
+.px-hack-body { padding: 0.85rem 1.1rem 0.95rem; }
+.px-hack-body > :last-child { margin-bottom: 0; }
+.px-hack-body a { color: var(--magenta); }
+@media print {
+  .px-hack, .px-hack-mark, .px-hack-label { color: #000; border-color: #000; }
+}

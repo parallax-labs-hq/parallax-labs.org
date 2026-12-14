@@ -293,6 +293,20 @@
       return html;
     }
 
+    // px Hack: a blockquote whose first line opens with **px Hack: Title.**
+    // (GitHub shows a bold-led quote) becomes the magenta px Hack callout.
+    var RE_HACK = /^\*\*px Hack\b[:.]?\s*([^*]*?)\*\*\s*(.*)$/;
+    var PX_MARK = '<svg class="px-hack-mark" viewBox="0 0 32 32" aria-hidden="true" fill="currentColor">' +
+      '<path d="M4 26 L16 6 L28 26" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<circle cx="4" cy="26" r="3"/><circle cx="16" cy="6" r="3"/><circle cx="28" cy="26" r="3"/></svg>';
+    function pxHack(title, body) {
+      title = title.replace(/[.:]\s*$/, "").trim();
+      return '<aside class="px-hack" aria-label="px Hack' + (title ? ": " + esc(title) : "") + '">' +
+        '<div class="px-hack-head">' + PX_MARK + '<span class="px-hack-label">px Hack</span>' +
+        (title ? '<span class="px-hack-title">' + inline(title, true) + "</span>" : "") +
+        '</div><div class="px-hack-body">' + blocks(body) + "</div></aside>";
+    }
+
     // <details> + <summary><b>Title.</b> one-line gist</summary> + Markdown body + </details>
     // becomes a fold: one line when closed, the full note when opened.
     function fold(lines, i, out) {
@@ -398,6 +412,8 @@
             q.push(lines[i].replace(/^\s{0,3}>\s?/, ""));
             i++;
           }
+          var hack = q.length ? q[0].match(RE_HACK) : null;
+          if (hack) { q[0] = hack[2]; out.push(pxHack(hack[1], q)); continue; }
           out.push("<blockquote>" + blocks(q) + "</blockquote>");
           continue;
         }
