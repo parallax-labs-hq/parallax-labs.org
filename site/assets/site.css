@@ -410,3 +410,73 @@ figure.screen figcaption { padding: 0.5rem 1.2rem 0.8rem; font: 0.75rem var(--fo
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   .js .reveal { opacity: 1; transform: none; }
 }
+
+/* Fold: a note that collapses to one line and opens on click.
+   One component for the whole ecosystem (website, guides, Vela docs):
+   Markdown <details><summary><b>Title.</b> gist</summary> ... </details>
+   renders as details.fold; plain HTML pages can write the same markup.
+   Each fold has a solid left rail; a run of folds alternates cyan, purple,
+   magenta (brand order) so a stack of notes never reads as one block. No glows. */
+.fold {
+  --fold-accent: var(--cyan);
+  position: relative;
+  margin: 0 0 0.7rem;
+  background: var(--screen);
+  border: 1px solid var(--line);
+  border-left: 0;
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+.fold::before {
+  content: ""; position: absolute; left: 0; top: -1px; bottom: -1px; width: 3px;
+  background: var(--fold-accent);
+}
+.fold-group > details.fold:nth-of-type(3n+2) { --fold-accent: var(--purple); }
+.fold-group > details.fold:nth-of-type(3n) { --fold-accent: var(--magenta); }
+.fold > summary {
+  display: flex; align-items: baseline; gap: 0.75rem;
+  padding: 0.6rem 1rem 0.6rem 1.2rem;
+  cursor: pointer; list-style: none;
+  line-height: 1.45;
+}
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary::before {
+  content: "▸"; flex: none; width: 0.8em;
+  font: 600 0.9em var(--font-mono); color: var(--fold-accent);
+  transition: transform 0.15s ease;
+}
+.fold[open] > summary::before { transform: rotate(90deg); }
+.fold-title { flex: none; font: 600 1em var(--font-heading); color: var(--fold-accent); }
+.fold-gist {
+  flex: 1 1 auto; min-width: 0;
+  color: var(--muted); font-size: 0.92em;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.fold > summary:hover { background: var(--screen-2); }
+.fold > summary:hover .fold-gist { color: var(--text); }
+.fold > summary:focus-visible { outline: 2px solid var(--fold-accent); outline-offset: 2px; }
+.fold[open] > summary { border-bottom: 1px solid var(--line); }
+.fold[open] .fold-gist { white-space: normal; }
+.fold-body { padding: 0.9rem 1.2rem 1rem 1.2rem; color: var(--text); }
+.fold-body > :last-child { margin-bottom: 0; }
+
+/* A run of folds: a small toolbar, and side by side on wide screens while closed */
+.fold-group { margin: 0 0 1.3em; }
+.fold-bar {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 0.45rem;
+  font: 500 0.72rem var(--font-mono); text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted);
+}
+.fold-all {
+  font: 500 0.72rem var(--font-mono); text-transform: uppercase; letter-spacing: 0.12em;
+  color: var(--cyan); cursor: pointer;
+  background: transparent; border: 1px solid var(--line-strong); border-radius: 4px; padding: 0.2rem 0.6rem;
+}
+.fold-all:hover { border-color: var(--magenta); color: var(--magenta); }
+@media (min-width: 1600px) {
+  .fold-group { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 0.7rem; align-items: start; }
+  .fold-group > .fold-bar, .fold-group > .fold[open] { grid-column: 1 / -1; }
+}
+@media print {
+  .fold-bar { display: none; }
+  .fold-gist { white-space: normal; }
+}

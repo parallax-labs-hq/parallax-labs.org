@@ -234,12 +234,15 @@
     var RE_QUOTE = /^\s{0,3}>/;
     var RE_LIST = /^(\s*)([-*+]|\d+[.)])\s+/;
     var RE_TSEP = /^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$/;
+    // Fold: a <details> block in Markdown (GitHub renders it the same way).
+    var RE_FOLD = /^\s{0,3}<details(\s[^>]*)?>\s*$/i;
+    var RE_FOLD_END = /^\s{0,3}<\/details>\s*$/i;
 
     function indentOf(line) { return line.match(/^\s*/)[0].replace(/\t/g, "    ").length; }
     function isBlank(line) { return /^\s*$/.test(line); }
     function startsBlock(lines, i) {
       var l = lines[i];
-      return RE_FENCE.test(l) || RE_HEAD.test(l) || RE_HR.test(l) || RE_QUOTE.test(l) || RE_LIST.test(l) ||
+      return RE_FENCE.test(l) || RE_FOLD.test(l) || RE_HEAD.test(l) || RE_HR.test(l) || RE_QUOTE.test(l) || RE_LIST.test(l) ||
         (l.indexOf("|") >= 0 && i + 1 < lines.length && RE_TSEP.test(lines[i + 1]));
     }
     function cells(row) {
@@ -285,6 +288,62 @@
       return html;
     }
 
+    // <details> + <summary><b>Title.</b> one-line gist</summary> + Markdown body + </details>
+    // becomes a fold: one line when closed, the full note when opened.
+    function fold(lines, i, out) {
+      var open = /\sopen\b/i.test(lines[i].match(RE_FOLD)[1] || "");
+      var body = [], depth = 1;
+      i++;
+      while (i < lines.length) {
+        if (RE_FOLD.test(lines[i])) depth++;
+        else if (RE_FOLD_END.test(lines[i]) && --depth === 0) { i++; break; }
+        body.push(lines[i]);
+        i++;
+      }
+      var summary = "";
+      var j = 0;
+      while (j < body.length && isBlank(body[j])) j++;
+      if (j < body.length && /^\s*<summary>/i.test(body[j])) {
+        var sum = [];
+        for (; j < body.length; j++) {
+          sum.push(body[j]);
+          if (/<\/summary>/i.test(body[j])) { j++; break; }
+        }
+        summary = sum.join(" ").replace(/^\s*<summary>|<\/summary>[\s\S]*$/gi, "");
+        body = body.slice(j);
+      }
+      summary = summary.replace(/<\/?(b|strong)>/gi, "**").replace(/<[^>]+>/g, "").trim();
+      var t = summary.match(/^\*\*([\s\S]+?)\*\*\s*([\s\S]*)$/);
+      var title = inline(t ? t[1] : (summary || "Details"), true), gist = t ? inline(t[2], true) : "";
+      var id = slugify(title) || "note", base = id, n = 1;
+      while (usedIds[id]) id = base + "-" + (n++);
+      usedIds[id] = true;
+      out.push('<details class="fold" id="' + id + '"' + (open ? " open" : "") + "><summary>" +
+        '<span class="fold-title">' + title + "</span>" +
+        (gist ? '<span class="fold-gist">' + gist + "</span>" : "") +
+        '</summary><div class="fold-body">' + blocks(body) + "</div></details>");
+      return i;
+    }
+
+    // Two or more folds in a row share a toolbar (open all / close all) and,
+    // on wide screens, sit side by side while closed.
+    function groupFolds(out) {
+      var res = [], run = [];
+      function flush() {
+        if (run.length > 1) {
+          res.push('<div class="fold-group"><div class="fold-bar"><span>' + run.length +
+            ' notes</span><button type="button" class="fold-all" data-fold-all>Open all</button></div>' +
+            run.join("\n") + "</div>");
+        } else if (run.length) res.push(run[0]);
+        run = [];
+      }
+      out.forEach(function (h) {
+        if (h.indexOf('<details class="fold"') === 0) run.push(h); else { flush(); res.push(h); }
+      });
+      flush();
+      return res;
+    }
+
     function blocks(lines) {
       var out = [];
       var i = 0;
@@ -325,6 +384,9 @@
 
         if (RE_HR.test(line)) { out.push("<hr>"); i++; continue; }
 
+        if (RE_FOLD.test(line)) { i = fold(lines, i, out); continue; }
+        if (RE_FOLD_END.test(line)) { i++; continue; }
+
         if (RE_QUOTE.test(line)) {
           var q = [];
           while (i < lines.length && !isBlank(lines[i]) && (RE_QUOTE.test(lines[i]) || !startsBlock(lines, i))) {
@@ -359,7 +421,7 @@
         }
         out.push("<p>" + inline(para.join("\n")) + "</p>");
       }
-      return out.join("\n");
+      return groupFolds(out).join("\n");
     }
 
     function list(lines, i, out) {
@@ -500,6 +562,7 @@
 
   function scrollToAnchor(anchor) {
     var el = anchor && document.getElementById(anchor);
+    for (var f = el; f && f !== article; f = f.parentElement) if (f.tagName === "DETAILS") f.open = true;
     if (el) el.scrollIntoView(); else window.scrollTo(0, 0);
   }
 
@@ -603,6 +666,33 @@
     var box = e.target;
     if (!current || !box.hasAttribute("data-task")) return;
     try { localStorage.setItem(taskKey(current, box.getAttribute("data-task")), box.checked ? "1" : "0"); } catch (err) { /* storage blocked */ }
+  });
+
+  // Fold groups: one button opens or closes every note in the group.
+  function syncFoldBar(group) {
+    var all = group.querySelectorAll(":scope > details.fold");
+    var open = group.querySelectorAll(":scope > details.fold[open]").length;
+    var btn = group.querySelector("[data-fold-all]");
+    if (btn) btn.textContent = open === all.length ? "Close all" : "Open all";
+  }
+  article.addEventListener("toggle", function (e) {
+    var g = e.target.parentElement;
+    if (g && g.classList && g.classList.contains("fold-group")) syncFoldBar(g);
+  }, true);
+  article.addEventListener("click", function (e) {
+    var all = e.target.closest("[data-fold-all]");
+    if (!all) return;
+    var group = all.closest(".fold-group");
+    var openIt = all.textContent === "Open all";
+    group.querySelectorAll(":scope > details.fold").forEach(function (d) { d.open = openIt; });
+    syncFoldBar(group);
+  });
+  // Printing shows every fold opened.
+  window.addEventListener("beforeprint", function () {
+    article.querySelectorAll("details").forEach(function (d) { d.setAttribute("data-was", d.open ? "1" : ""); d.open = true; });
+  });
+  window.addEventListener("afterprint", function () {
+    article.querySelectorAll("details[data-was]").forEach(function (d) { d.open = d.getAttribute("data-was") === "1"; d.removeAttribute("data-was"); });
   });
 
   article.addEventListener("click", function (e) {
