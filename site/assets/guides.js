@@ -87,6 +87,8 @@
         blurb: "Build the Raspberry Pi network sensor once: lab address, capture adapter, Vela in TEST mode, with setup and check scripts." },
       { slug: "provision-rsw-01", nav: "Provision rsw-01 (MikroTik)", repo: "parallax-labs-hq/vela", path: "docs/setup/provision-rsw-01.md",
         blurb: "Set up the RB5009 router-and-switch once for every station with a RouterOS setup script and check script." },
+      { slug: "provision-arx", nav: "Provision arx (server)", repo: "parallax-labs-hq/vela", path: "docs/setup/provision-arx.md",
+        blurb: "Build the Vela server once on Debian 13: lab address, data drive, Vela server role, with setup and check scripts." },
       { slug: "pi-kit", nav: "Pi kits and PCs", repo: "parallax-labs-hq/vela", path: "docs/pi-kit.md",
         blurb: "What a Pi 2GB, 4GB or 8GB kit and a PC include. Guides count only Ethernet cables." },
       { slug: "offline-debian-usb", nav: "Offline Debian install USB", repo: "parallax-labs-hq/vela", path: "docs/offline-debian-usb.md",
