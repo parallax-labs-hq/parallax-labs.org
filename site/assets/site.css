@@ -150,11 +150,14 @@ figure.screen figcaption { padding: 0.5rem 1.2rem 0.8rem; font: 0.75rem var(--fo
 /* Brand rule: TEST is dashed with a banner, LIVE is solid with a pulsing dot */
 .screen-test { border: 1.5px dashed rgba(251, 191, 36, 0.6); }
 .screen-test .screen-bar { border-top-color: #fbbf24; }
+.screen-animus { border: 1.5px dotted rgba(167, 139, 250, 0.7); }
+.screen-animus .screen-bar { border-top-color: #a78bfa; }
 .screen-live { border: 1.5px solid rgba(34, 211, 238, 0.6); }
 .screen-live .screen-bar { border-top-color: var(--cyan); }
 .mode-tag { font: 600 0.72rem var(--font-mono); letter-spacing: 0.1em; padding: 0.15rem 0.5rem; border-radius: 3px; display: inline-flex; align-items: center; gap: 0.4rem; }
 .mode-tag-test { background: #fbbf24; color: #1a1306; }
 .mode-tag-live { background: transparent; color: var(--cyan); border: 1px solid var(--cyan); }
+.mode-tag-animus { background: transparent; color: var(--purple, #a78bfa); border: 1px dotted var(--purple, #a78bfa); }
 .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--cyan); animation: pulse 1.6s ease-in-out infinite; }
 @keyframes pulse { 50% { opacity: 0.25; } }
 

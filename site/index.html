@@ -115,7 +115,7 @@
         <ul class="stat-row reveal" aria-label="At a glance">
           <li class="screen stat"><span class="stat-label">License</span><span class="stat-value">MIT</span><span class="stat-note">open source</span></li>
           <li class="screen stat"><span class="stat-label">Teams</span><span class="stat-value">3</span><span class="stat-note">BLUE · PURPLE · RED</span></li>
-          <li class="screen stat"><span class="stat-label">Modes</span><span class="stat-value">2</span><span class="stat-note">TEST · LIVE · ANIMUS planned</span></li>
+          <li class="screen stat"><span class="stat-label">Modes</span><span class="stat-value">3</span><span class="stat-note">TEST · LIVE · ANIMUS</span></li>
           <li class="screen stat"><span class="stat-label">Real data</span><span class="stat-value">0</span><span class="stat-note">no student or network data</span></li>
         </ul>
       </div>
@@ -308,8 +308,9 @@
         <p class="eyebrow">Build it yourself</p>
         <h2>Lab 0: Hello, Vela!</h2>
         <p class="section-lede">Three ways to stand up your first Vela, each with a
-          complete step-by-step guide. Every lab starts in TEST mode with sample
-          traffic, on a closed lab network.</p>
+          complete step-by-step guide. Labs 0A and 0B start in TEST mode with
+          sample traffic on a closed lab network; Lab 0C watches one computer
+          from the inside in ANIMUS mode.</p>
       </header>
       <ul class="labs">
         <li class="screen screen-test reveal">
@@ -330,13 +331,15 @@
             <p class="lab-link"><a href="/guides/#lab-0b">Open the Lab 0B guide →</a></p>
           </div>
         </li>
-        <li class="screen reveal lab-planned">
-          <div class="screen-bar"><span class="screen-title">lab 0c · animus</span><span class="rm-state">Planned</span></div>
+        <li class="screen screen-animus reveal">
+          <div class="screen-bar"><span class="screen-title">lab 0c · animus</span><span class="mode-tag mode-tag-animus">ANIMUS</span></div>
           <div class="screen-body">
             <h3>One computer watching itself</h3>
-            <p>Host monitoring of a single machine you own, with no network
-              capture. Not available yet.</p>
-            <p class="lab-link"><a href="/guides/#lab-0c">Read the plan →</a></p>
+            <p>A Raspberry Pi plays a suspect endpoint. osquery watches it from
+              the inside, and you investigate its new accounts, services,
+              scheduled jobs and open ports from your admin console. No
+              network capture.</p>
+            <p class="lab-link"><a href="/guides/#lab-0c">Open the Lab 0C guide →</a></p>
           </div>
         </li>
       </ul>
@@ -389,7 +392,7 @@
         <li><span class="rm-num">03</span><span class="rm-title">TEST sandbox</span><span class="rm-text">Scenario files, traffic replay and an offline packet viewer.</span><span class="rm-date">Mid Jan 2027</span><span class="rm-state">Prototype</span></li>
         <li><span class="rm-num">04–05</span><span class="rm-title">RED and PURPLE</span><span class="rm-text">A sealed attack sandbox, and a detection coverage report that shows what BLUE missed.</span><span class="rm-date">Late Jan 2027</span><span class="rm-state">Prototype</span></li>
         <li><span class="rm-num">06</span><span class="rm-title">Classroom</span><span class="rm-text">Many stations on one class wall, assignments and grading.</span><span class="rm-date">Feb 2027</span><span class="rm-state">Queued</span></li>
-        <li><span class="rm-num">Later</span><span class="rm-title">Animus</span><span class="rm-text">One computer watching itself: host monitoring with no network capture.</span><span class="rm-date">Early 2027</span><span class="rm-state">Planned</span></li>
+        <li><span class="rm-num">Later</span><span class="rm-title">Animus</span><span class="rm-text">One computer watching itself: host monitoring with osquery and no network capture. Lab 0C guide published; first run on a real PC next.</span><span class="rm-date">Dec 2026</span><span class="rm-state">Prototype</span></li>
       </ol>
       <p class="roadmap-note muted small">Dates are estimates as of December 13, 2026, based on the pace so far, and are updated at the end of each phase.</p>
       <p class="roadmap-link"><a href="/guides/#roadmap">Full roadmap with every lab and milestone →</a> · <a href="https://github.com/parallax-labs-hq/vela">Follow progress on GitHub →</a></p>
