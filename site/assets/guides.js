@@ -132,30 +132,66 @@
         blurb: "Students open a working station and read a practice attack like an analyst. Draft outline." }
     ] },
     { label: "AP Networking labs", guides: [
-      { slug: "apnet-01-sluggish-endpoint", nav: "Lab 1: The sluggish endpoint (draft)", repo: "parallax-labs-hq/vela", path: "docs/labs/apnet/lab-01-sluggish-endpoint.md",
-        blurb: "Scenario 1A on real gear: find what makes an endpoint slow, prove it with measurements, fix it and teach the process." },
-      { slug: "apnet-02-lock-down-the-endpoint", nav: "Lab 2: Lock down the endpoint (draft)", repo: "parallax-labs-hq/vela", path: "docs/labs/apnet/lab-02-lock-down-the-endpoint.md",
-        blurb: "Find every open door on an endpoint, close what it doesn't need, and prove it with a requested scan." },
-      { slug: "apnet-03-map-the-shared-network", nav: "Lab 3: Map the shared network (draft)", repo: "parallax-labs-hq/vela", path: "docs/labs/apnet/lab-03-map-the-shared-network.md",
-        blurb: "Build the network's documentation from the router's own tables, and find the device nobody listed." },
-      { slug: "apnet-04-computer-lab-disconnected", nav: "Lab 4: Computer lab disconnected (draft)", repo: "parallax-labs-hq/vela", path: "docs/labs/apnet/lab-04-computer-lab-disconnected.md",
-        blurb: "Scenario 2A on real gear: restore a lab with planted faults and write the incident report." },
-      { slug: "apnet-05-upgrade-the-wifi", nav: "Lab 5: Upgrade the Wi-Fi (draft)", repo: "parallax-labs-hq/vela", path: "docs/labs/apnet/lab-05-upgrade-the-wifi.md",
-        blurb: "Measure, tune and limit the lab Wi-Fi, then recommend an upgrade with numbers behind it." },
-      { slug: "apnet-06-guard-the-network", nav: "Lab 6: Guard the network (draft)", repo: "parallax-labs-hq/vela", path: "docs/labs/apnet/lab-06-guard-the-network.md",
-        blurb: "Firewall a guest network away from the office and the router, and watch a visitor's attempts fail in Vela." },
-      { slug: "apnet-07-plan-and-segment", nav: "Lab 7: Plan and segment (draft)", repo: "parallax-labs-hq/vela", path: "docs/labs/apnet/lab-07-plan-and-segment.md",
-        blurb: "Size subnets, add a switch, and split the lab into VLANs joined by the router." },
-      { slug: "apnet-08-filter-between-zones", nav: "Lab 8: Filter between zones (draft)", repo: "parallax-labs-hq/vela", path: "docs/labs/apnet/lab-08-filter-between-zones.md",
-        blurb: "Diagnose an inherited firewall with rule counters and rebuild the policy between zones." },
-      { slug: "apnet-09-read-the-wire", nav: "Lab 9: Read the wire (draft)", repo: "parallax-labs-hq/vela", path: "docs/labs/apnet/lab-09-read-the-wire.md",
-        blurb: "Make traffic on purpose and take it apart layer by layer with the CLI and a packet capture." },
-      { slug: "apnet-10-paths-and-failures", nav: "Lab 10: Paths and failures (draft)", repo: "parallax-labs-hq/vela", path: "docs/labs/apnet/lab-10-paths-and-failures.md",
-        blurb: "Route between two sites over two links, break the main one, and measure how long recovery takes." },
-      { slug: "apnet-11-store-downtime-live", nav: "Lab 11: Store downtime, live (draft)", repo: "parallax-labs-hq/vela", path: "docs/labs/apnet/lab-11-store-downtime-live.md",
-        blurb: "Scenario 4A as it happens: investigate a live incident on the store server and report the CIA impact." },
-      { slug: "apnet-12-game-day-network", nav: "Lab 12: Game Day network (capstone draft)", repo: "parallax-labs-hq/vela", path: "docs/labs/apnet/lab-12-game-day-network.md",
-        blurb: "Capstone: plan, build and run a segmented esports event network that uses every box, then run it as the NOC on game day." }
+      { slug: "apnet-labs", nav: "AP Networking labs: the year", repo: "parallax-labs-hq/vela", path: "docs/labs/apnet/README.md",
+        blurb: "Twenty-nine labs and projects that cover the whole course for a self-run team: the day budget, crews, range control and how to build the bench." },
+      { slug: "apnet-1-0-team-launch", nav: "Lab 1.0: Team launch (draft)", repo: "parallax-labs-hq/vela", path: "docs/labs/apnet/lab-1-0-team-launch.md",
+        blurb: "Form the team, write the charter and data rule, tour the bench, sign in." },
+      { slug: "apnet-1-1-sluggish-endpoint", nav: "Lab 1.1: The sluggish endpoint (draft)", repo: "parallax-labs-hq/vela", path: "docs/labs/apnet/lab-1-1-sluggish-endpoint.md",
+        blurb: "Find and fix what makes ep-01 slow, with evidence; again with and without AI." },
+      { slug: "apnet-1-2-get-the-most-from-the-connection", nav: "Lab 1.2: Get the most from the connection (draft)", repo: "parallax-labs-hq/vela", path: "docs/labs/apnet/lab-1-2-get-the-most-from-the-connection.md",
+        blurb: "Join the real Wi-Fi beside a lookalike, measure bandwidth and signal, advise users." },
+      { slug: "apnet-1-3-what-could-go-wrong", nav: "Lab 1.3: What could go wrong (draft)", repo: "parallax-labs-hq/vela", path: "docs/labs/apnet/lab-1-3-what-could-go-wrong.md",
+        blurb: "Try four classic weak spots on the practice store, choose controls with and without AI." },
+      { slug: "apnet-1-4-lock-down-the-endpoint", nav: "Lab 1.4: Lock down the endpoint (draft)", repo: "parallax-labs-hq/vela", path: "docs/labs/apnet/lab-1-4-lock-down-the-endpoint.md",
+        blurb: "Close what ep-01 exposes, stop a password-guessing attack, secure an access point." },
+      { slug: "apnet-p1-help-desk-shift", nav: "Project 1: Help desk shift (draft)", repo: "parallax-labs-hq/vela", path: "docs/labs/apnet/project-1-help-desk-shift.md",
+        blurb: "Run the help desk for a week, crews swapped, and write a tested recovery walkthrough." },
+      { slug: "apnet-2-1-missed-connection", nav: "Lab 2.1: Missed connection (draft)", repo: "parallax-labs-hq/vela", path: "docs/labs/apnet/lab-2-1-missed-connection.md",
+        blurb: "Fix a small office network from lights, ping and address settings, APIPA included." },
+      { slug: "apnet-2-2-map-the-shared-network", nav: "Lab 2.2: Map the shared network (draft)", repo: "parallax-labs-hq/vela", path: "docs/labs/apnet/lab-2-2-map-the-shared-network.md",
+        blurb: "Read MAC and IPv4 addresses, map every device from the router tables, document with AI safely." },
+      { slug: "apnet-2-3a-upgrade-the-wifi", nav: "Lab 2.3a: Upgrade the Wi-Fi (draft)", repo: "parallax-labs-hq/vela", path: "docs/labs/apnet/lab-2-3a-upgrade-the-wifi.md",
+        blurb: "Measure and tune the Wi-Fi, then choose endpoints and media for placement cards." },
+      { slug: "apnet-2-3b-addresses-for-everyone", nav: "Lab 2.3b: Addresses for everyone (draft)", repo: "parallax-labs-hq/vela", path: "docs/labs/apnet/lab-2-3b-addresses-for-everyone.md",
+        blurb: "Watch DHCP work, set a static address, cause and prevent a conflict, plan addresses." },
+      { slug: "apnet-2-4-media-server", nav: "Lab 2.4: The media server (draft)", repo: "parallax-labs-hq/vela", path: "docs/labs/apnet/lab-2-4-media-server.md",
+        blurb: "Prompt for and critique an AI home design, then build and verify a media server." },
+      { slug: "apnet-2-5-find-the-weak-spots", nav: "Lab 2.5: Find the weak spots (draft)", repo: "parallax-labs-hq/vela", path: "docs/labs/apnet/lab-2-5-find-the-weak-spots.md",
+        blurb: "Audit a home router like an attacker, show lateral movement, close the gaps." },
+      { slug: "apnet-2-6-guard-the-network", nav: "Lab 2.6: Guard the network (draft)", repo: "parallax-labs-hq/vela", path: "docs/labs/apnet/lab-2-6-guard-the-network.md",
+        blurb: "Add a guest network and firewall rules, group devices, test each other's guard." },
+      { slug: "apnet-p2-computer-lab-disconnected", nav: "Project 2: Computer lab disconnected (draft)", repo: "parallax-labs-hq/vela", path: "docs/labs/apnet/project-2-computer-lab-disconnected.md",
+        blurb: "Restore a lab with planted faults, design an incident for the other crew, report." },
+      { slug: "apnet-3-1-plan-the-network", nav: "Lab 3.1: Plan the network (draft)", repo: "parallax-labs-hq/vela", path: "docs/labs/apnet/lab-3-1-plan-the-network.md",
+        blurb: "Interview the client, measure real gear, plan devices, ports, Wi-Fi and an AI service." },
+      { slug: "apnet-3-2-switches-loops-topologies", nav: "Lab 3.2: Switches, loops and topologies (draft)", repo: "parallax-labs-hq/vela", path: "docs/labs/apnet/lab-3-2-switches-loops-topologies.md",
+        blurb: "Follow a packet, watch a switch learn, make and stop a loop, check an AI config." },
+      { slug: "apnet-3-3-cable-and-build-a-lan", nav: "Lab 3.3: Cable and build a LAN (draft)", repo: "parallax-labs-hq/vela", path: "docs/labs/apnet/lab-3-3-cable-and-build-a-lan.md",
+        blurb: "Crimp and test cables, build a LAN with inside and guest Wi-Fi on practice gear." },
+      { slug: "apnet-3-4-segment-and-subnet", nav: "Lab 3.4: Segment and subnet (draft)", repo: "parallax-labs-hq/vela", path: "docs/labs/apnet/lab-3-4-segment-and-subnet.md",
+        blurb: "Plan, build and verify VLANs and subnets, then right-size one and close gaps." },
+      { slug: "apnet-3-5-filter-between-zones", nav: "Lab 3.5: Filter between zones (draft)", repo: "parallax-labs-hq/vela", path: "docs/labs/apnet/lab-3-5-filter-between-zones.md",
+        blurb: "Fix rule order, build a screened subnet, prove statefulness, stop MAC flooding." },
+      { slug: "apnet-3-6-swap-and-fix", nav: "Lab 3.6: Swap and fix (draft)", repo: "parallax-labs-hq/vela", path: "docs/labs/apnet/lab-3-6-swap-and-fix.md",
+        blurb: "Document the zoned network, then crews plant and fix pool, gateway, rule, Wi-Fi and power faults." },
+      { slug: "apnet-p3-game-day-network", nav: "Project 3: Game Day network (capstone draft)", repo: "parallax-labs-hq/vela", path: "docs/labs/apnet/project-3-game-day-network.md",
+        blurb: "Plan, build and run an event network that uses every box; two game days." },
+      { slug: "apnet-4-1-when-networks-fail", nav: "Lab 4.1: When networks fail (draft)", repo: "parallax-labs-hq/vela", path: "docs/labs/apnet/lab-4-1-when-networks-fail.md",
+        blurb: "Investigate three live events as C, I or A, and cost the same outage for three sectors." },
+      { slug: "apnet-4-2-read-the-wire", nav: "Lab 4.2: Read the wire (draft)", repo: "parallax-labs-hq/vela", path: "docs/labs/apnet/lab-4-2-read-the-wire.md",
+        blurb: "Follow protocols through the layers, then pick a troubleshooting approach per fault." },
+      { slug: "apnet-4-3-command-line-operator", nav: "Lab 4.3: Command line operator (draft)", repo: "parallax-labs-hq/vela", path: "docs/labs/apnet/lab-4-3-command-line-operator.md",
+        blurb: "Command line scavenger hunt, SFTP get and put, and why plain FTP leaks." },
+      { slug: "apnet-4-4-paths-and-failures", nav: "Lab 4.4: Paths and failures (draft)", repo: "parallax-labs-hq/vela", path: "docs/labs/apnet/lab-4-4-paths-and-failures.md",
+        blurb: "Route between two sites, measure failover, add NAT, switch to OSPF." },
+      { slug: "apnet-4-5-watch-the-network", nav: "Lab 4.5: Watch the network (draft)", repo: "parallax-labs-hq/vela", path: "docs/labs/apnet/lab-4-5-watch-the-network.md",
+        blurb: "Read IDS logs on a day of attacks and glitches, walk for physical gaps, write a VLAN procedure." },
+      { slug: "apnet-4-6-built-to-last", nav: "Lab 4.6: Built to last (draft)", repo: "parallax-labs-hq/vela", path: "docs/labs/apnet/lab-4-6-built-to-last.md",
+        blurb: "Add IPv6 beside IPv4, rebuild a router from backup on the clock, alert before the call." },
+      { slug: "apnet-4-7-network-jobs-and-ai", nav: "Lab 4.7: Network jobs and AI (draft)", repo: "parallax-labs-hq/vela", path: "docs/labs/apnet/lab-4-7-network-jobs-and-ai.md",
+        blurb: "Research one network job and how AI is changing it, against your year on the bench." },
+      { slug: "apnet-p4-store-downtime-live", nav: "Project 4: Store downtime, live (draft)", repo: "parallax-labs-hq/vela", path: "docs/labs/apnet/project-4-store-downtime-live.md",
+        blurb: "Investigate a live store incident, then red and blue, four on four." }
     ] },
     { label: "AP Cybersecurity labs", guides: [
       { slug: "apcyb-labs", nav: "AP Cybersecurity labs (all)", repo: "parallax-labs-hq/vela", path: "docs/labs/apcyb/README.md",
@@ -277,7 +313,8 @@
   var ALL = [];
   GROUPS.forEach(function (g) { g.guides.forEach(function (x) { x.group = g.label; ALL.push(x); }); });
   // Old links keep working after a guide is renamed.
-  var OLD_SLUGS = { statio: "reference-station", "lab-0a": "minerva-station", "lab-0b": "reference-station", "lab-0c": "animus-endpoint", "lab-kits": "station-builds", "provision-arx": "provision-vela-01" };
+  var OLD_SLUGS = { statio: "reference-station", "lab-0a": "minerva-station", "lab-0b": "reference-station", "lab-0c": "animus-endpoint", "lab-kits": "station-builds", "provision-arx": "provision-vela-01",
+    "apnet-01-sluggish-endpoint": "apnet-1-1-sluggish-endpoint", "apnet-02-lock-down-the-endpoint": "apnet-1-4-lock-down-the-endpoint", "apnet-03-map-the-shared-network": "apnet-2-2-map-the-shared-network", "apnet-04-computer-lab-disconnected": "apnet-p2-computer-lab-disconnected", "apnet-05-upgrade-the-wifi": "apnet-2-3a-upgrade-the-wifi", "apnet-06-guard-the-network": "apnet-2-6-guard-the-network", "apnet-07-plan-and-segment": "apnet-3-4-segment-and-subnet", "apnet-08-filter-between-zones": "apnet-3-5-filter-between-zones", "apnet-09-read-the-wire": "apnet-4-2-read-the-wire", "apnet-10-paths-and-failures": "apnet-4-4-paths-and-failures", "apnet-11-store-downtime-live": "apnet-p4-store-downtime-live", "apnet-12-game-day-network": "apnet-p3-game-day-network" };
   function bySlug(slug) { for (var i = 0; i < ALL.length; i++) if (ALL[i].slug === slug) return ALL[i]; return null; }
   function byRepoPath(repo, path) {
     for (var i = 0; i < ALL.length; i++) {
@@ -388,7 +425,7 @@
       '<span><b>AI Education</b> · ' + esc(c.name) + " course lab</span></a>";
   }
   function decorateLab(g) {
-    var lab0 = /^(lab|apnet|apcyb)-\d/.test(g.slug), cat = g.slug === "student-labs";
+    var lab0 = /^(lab|apnet|apcyb)-p?\d/.test(g.slug), cat = g.slug === "student-labs";
     if (!lab0 && !cat) return;
     loadLabs().then(function (d) {
       if (!d || current !== g) return;
