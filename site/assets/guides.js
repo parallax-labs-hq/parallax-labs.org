@@ -164,6 +164,22 @@
   function srcRepo(g) { return g.sourceRepo || g.repo; }
   function srcPath(g) { return g.sourcePath || g.path; }
   function rawUrl(g) { return g.repo ? RAW + g.repo + "/main/" + g.path : "/" + g.path; }
+  // GitHub's API serves a pushed guide at once; raw.githubusercontent.com can
+  // serve the old copy for up to 5 minutes. The API allows 60 requests an
+  // hour per address, so raw is the fallback (shared school networks).
+  function fetchGuide(g) {
+    var getRaw = function () {
+      return fetch(rawUrl(g), { cache: "no-cache" }).then(function (r) {
+        if (!r.ok) throw new Error(r.status + " " + r.statusText);
+        return r.text();
+      });
+    };
+    if (!g.repo) return getRaw();
+    return fetch("https://api.github.com/repos/" + g.repo + "/contents/" + g.path + "?ref=main",
+      { cache: "no-cache", headers: { Accept: "application/vnd.github.raw" } })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+      .catch(getRaw);
+  }
   function blobUrl(g) { return BLOB + srcRepo(g) + "/blob/main/" + srcPath(g); }
 
   // ---------- Student lab tags (docs/labs/labs.json + ui/learn/standards.js) ----------
@@ -709,10 +725,7 @@
     buildRail(null);
     article.innerHTML = '<p class="loading">Loading ' + esc(g.nav) + "…</p>";
     var p = cache[g.slug] ? Promise.resolve(cache[g.slug]) :
-      fetch(rawUrl(g), { cache: "no-cache" }).then(function (r) {
-        if (!r.ok) throw new Error(r.status + " " + r.statusText);
-        return r.text();
-      });
+      fetchGuide(g);
     p.then(function (text) {
       if (current !== g) return;
       cache[g.slug] = text;
