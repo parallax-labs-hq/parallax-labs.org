@@ -118,6 +118,7 @@ code { font-family: var(--font-mono); font-size: 0.9em; color: var(--cyan); }
 .button-primary { background: var(--lean-gradient); color: #12081a; }
 .button-primary:hover { color: #12081a; }
 .button-ghost { border: 1px solid var(--line-strong); color: var(--text); background: rgba(12, 11, 26, 0.6); }
+.course-actions { margin: 1.2rem 0 0.6rem; }
 .button-ghost:hover { border-color: var(--magenta); color: var(--text); }
 
 /* Screens: every panel is a monitor on the wall */
