@@ -77,6 +77,9 @@ them by hand; the links are for reading the docs and checking for updates.
 | Vector (log pipeline) | [Install Vector](https://vector.dev/docs/setup/installation/) | [Releases](https://vector.dev/releases/) |
 | SQLite (vela-store) | [sqlite.org/download](https://www.sqlite.org/download.html) | [SQLite docs](https://www.sqlite.org/docs.html) |
 | tcpreplay (TEST traffic) | [tcpreplay](https://tcpreplay.appneta.com/) | |
+| iperf3 (speed tests; server on ep-10, client on endpoints and ops-01) | [Debian package](https://packages.debian.org/trixie/iperf3) | [iperf3 docs](https://software.es.net/iperf/) |
+| Brave on ops-01 (Linux) | [Brave's official Debian repository](https://brave.com/linux/) | Updates with the system (sudo vela-setup) |
+| WinBox 4 for Linux (ops-01) | [Download WinBox](https://mikrotik.com/download/winbox) | [WinBox manual](https://manual.mikrotik.com/docs/management-tools/winbox/) |
 
 ## Later phases (planned tools)
 
