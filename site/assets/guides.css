@@ -106,6 +106,37 @@
 .code-block pre { margin: 0; padding: 0.9rem 1rem; overflow-x: auto; }
 .code-block code { background: none; padding: 0; color: #d7f6fb; font-size: 0.86rem; line-height: 1.6; overflow-wrap: normal; }
 
+/* Options that fill in a command: fields above the code box */
+.guide .cmd-builder { margin: 0 0 1.3em; }
+.guide .cmd-builder .code-block { margin: 0; border-top-left-radius: 0; border-top-right-radius: 0; }
+.cmd-options {
+  border: 1px solid var(--line); border-bottom: 0; border-radius: var(--radius) var(--radius) 0 0;
+  background: var(--screen-2); padding: 0.7rem 1rem 0.5rem;
+}
+.cmd-hint { margin: 0 0 0.6rem; font-size: 0.85rem; color: var(--muted); }
+.cmd-opt {
+  display: grid; grid-template-columns: minmax(9rem, max-content) minmax(10rem, 18rem) minmax(0, 1fr);
+  gap: 0.35rem 1rem; align-items: center; padding: 0.4rem 0; border-top: 1px solid var(--line);
+}
+.cmd-flag { display: flex; align-items: center; gap: 0.45rem; cursor: pointer; white-space: nowrap; }
+.cmd-flag input { width: 1rem; height: 1rem; accent-color: var(--cyan); margin: 0; }
+.cmd-flag code { font-size: 0.86rem; }
+.cmd-val {
+  width: 100%; font: 0.86rem var(--font-mono); color: var(--text);
+  background: var(--screen); border: 1px solid var(--line-strong); border-radius: 4px; padding: 0.3rem 0.5rem;
+}
+.cmd-val::placeholder { color: var(--muted); opacity: 0.7; }
+.cmd-val:focus { outline: none; border-color: var(--cyan); box-shadow: 0 0 0 1px var(--cyan); }
+.cmd-switch { font: 0.8rem var(--font-mono); color: var(--muted); }
+.cmd-note { font-size: 0.88rem; color: var(--muted); line-height: 1.45; }
+.cmd-req { font-style: normal; color: var(--text); }
+.code-bar > span:last-child { display: flex; gap: 0.4rem; }
+.cmd-fill { color: var(--cyan); text-decoration: underline dotted; text-underline-offset: 3px; }
+@media (max-width: 760px) {
+  .cmd-opt { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); }
+  .cmd-note { grid-column: 1 / -1; }
+}
+
 /* Tables scroll sideways on small screens */
 .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); }
 .guide table { width: 100%; border-collapse: collapse; font-size: 0.95rem; line-height: 1.5; }

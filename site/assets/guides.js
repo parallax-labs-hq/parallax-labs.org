@@ -494,6 +494,55 @@
       return res;
     }
 
+    function readFence(lines, i) {
+      var m = lines[i].match(RE_FENCE), fence = m[2], ind = m[1].length, code = [];
+      i++;
+      while (i < lines.length && !(lines[i].trim().indexOf(fence) === 0 && lines[i].trim().replace(/[`~]/g, "") === "")) {
+        code.push(lines[i].slice(Math.min(ind, indentOf(lines[i]))));
+        i++;
+      }
+      return { lang: m[3], code: code, next: i + 1 };
+    }
+    function codeBlock(lang, text, extra) {
+      return '<div class="code-block"><div class="code-bar"><span>' + esc(lang || "text") + "</span><span>" + (extra || "") +
+        '<button type="button" class="copy" data-copy>Copy</button></span></div><pre><code>' + esc(text) + "</code></pre></div>";
+    }
+    function plainCell(c) { return c.replace(/[*`_]/g, "").trim().toLowerCase(); }
+
+    // Options table + command: each row is an option the command can take.
+    //   | Option | Fill in | What it does |
+    //   | **--asset** | Diabolus | ... |          a value: a text field
+    //   | **--metasploit** | on or off | ... |    a switch: a check box
+    //   | **--name** | sen-RT1 (required) | ... | always in the command
+    // GitHub shows the plain table and the command as written.
+    function optionForm(rows, lang, cmd) {
+      var first = cmd.split("\n")[0], toks = first.trim().split(/\s+/);
+      var html = '<div class="cmd-builder" data-cmd-builder data-base="' + esc(cmd) + '">' +
+        '<div class="cmd-options" role="group" aria-label="Options for the command below">' +
+        '<p class="cmd-hint">Fill in the options you need. The command below updates as you type, and Copy copies the filled-in version.</p>';
+      rows.forEach(function (r) {
+        var flag = (r[0] || "").replace(/[*`]/g, "").trim();
+        if (!flag) return;
+        var ex = (r[1] || "").replace(/[*`]/g, "").trim();
+        var req = /\(required\)/i.test(ex);
+        ex = ex.replace(/\(required\)/i, "").trim();
+        var sw = /^on or off$/i.test(ex);
+        var at = toks.indexOf(flag), inBase = at >= 0;
+        var baseVal = inBase && !sw ? (toks[at + 1] || "") : "";
+        // ALL-CAPS words in the command (LAB-PORT) are placeholders to replace, not values.
+        var isPlaceholder = /^[A-Z][A-Z0-9-]+$/.test(baseVal);
+        html += '<div class="cmd-opt' + (sw ? " is-switch" : "") + '" data-opt="' + esc(flag) + '"' + (sw ? " data-switch" : "") +
+          (inBase ? ' data-in-base' : "") + ' data-default="' + esc(baseVal || ex) + '">' +
+          '<label class="cmd-flag"><input type="checkbox" data-opt-on' + (inBase || req ? " checked" : "") + (req ? " disabled" : "") +
+          "> <code>" + esc(flag) + "</code></label>" +
+          (sw ? '<span class="cmd-switch">' + (req ? "always on" : "on or off") + "</span>"
+              : '<input type="text" class="cmd-val" data-opt-val spellcheck="false" autocomplete="off" placeholder="' + esc(ex || baseVal) +
+                '" value="' + esc(isPlaceholder ? "" : baseVal) + '" aria-label="Value for ' + esc(flag) + '">') +
+          '<span class="cmd-note">' + inline(r[2] || "") + (req ? ' <em class="cmd-req">Required.</em>' : "") + "</span></div>";
+      });
+      return html + "</div>" + codeBlock(lang, cmd, '<button type="button" class="copy cmd-reset" data-cmd-reset>Reset</button>') + "</div>";
+    }
+
     function blocks(lines) {
       var out = [];
       var i = 0;
@@ -502,18 +551,11 @@
         var m;
         if (isBlank(line)) { i++; continue; }
 
-        if ((m = line.match(RE_FENCE))) {
-          var fence = m[2], lang = m[3], ind = m[1].length, code = [];
-          i++;
-          while (i < lines.length && !(lines[i].trim().indexOf(fence) === 0 && lines[i].trim().replace(/[`~]/g, "") === "")) {
-            code.push(lines[i].slice(Math.min(ind, indentOf(lines[i]))));
-            i++;
-          }
-          i++;
-          if (lang === "flow") { out.push(flow(code)); continue; }
-          out.push('<div class="code-block"><div class="code-bar"><span>' + esc(lang || "text") +
-            '</span><button type="button" class="copy" data-copy>Copy</button></div><pre><code>' +
-            esc(code.join("\n")) + "</code></pre></div>");
+        if (RE_FENCE.test(line)) {
+          var f = readFence(lines, i);
+          i = f.next;
+          if (f.lang === "flow") { out.push(flow(f.code)); continue; }
+          out.push(codeBlock(f.lang, f.code.join("\n")));
           continue;
         }
 
@@ -554,6 +596,18 @@
           i += 2;
           while (i < lines.length && !isBlank(lines[i]) && lines[i].indexOf("|") >= 0) { rows.push(cells(lines[i])); i++; }
           // Long labels in the first column wrap; short names (sen-N1, adm-01) stay on one line.
+          // An options table ("Option | Fill in | What it does") right before a code
+          // block becomes fields that fill in that command (see optionForm).
+          if (plainCell(head[0]) === "option" && plainCell(head[1] || "") === "fill in") {
+            var k = i;
+            while (k < lines.length && isBlank(lines[k])) k++;
+            if (k < lines.length && RE_FENCE.test(lines[k])) {
+              var cf = readFence(lines, k);
+              i = cf.next;
+              out.push(optionForm(rows, cf.lang, cf.code.join("\n")));
+              continue;
+            }
+          }
           var longFirst = rows.concat([head]).some(function (r) { return (r[0] || "").replace(/[*`]/g, "").length > 36; });
           var t = '<div class="table-wrap"><table' + (longFirst ? ' class="wrap-first"' : "") + '><thead><tr>' +
             head.map(function (c) { return "<th>" + inline(c) + "</th>"; }).join("") + "</tr></thead><tbody>";
@@ -845,7 +899,65 @@
     article.querySelectorAll("details[data-was]").forEach(function (d) { d.open = d.getAttribute("data-was") === "1"; d.removeAttribute("data-was"); });
   });
 
+  // ---------- Options that fill in a command ----------
+  function quoteVal(v) { return /[\s"'$;&|<>]/.test(v) ? '"' + v.replace(/(["\\$`])/g, "\\$1") + '"' : v; }
+  function fillCommand(box) {
+    var lines = box.getAttribute("data-base").split("\n");
+    var toks = lines[0].trim().split(/\s+/), opts = {}, order = [];
+    box.querySelectorAll("[data-opt]").forEach(function (row) {
+      var o = {
+        flag: row.getAttribute("data-opt"), sw: row.hasAttribute("data-switch"),
+        on: row.querySelector("[data-opt-on]").checked, input: row.querySelector("[data-opt-val]"),
+        def: row.getAttribute("data-default")
+      };
+      o.val = o.input ? o.input.value.trim() : "";
+      opts[o.flag] = o; order.push(o);
+    });
+    var html = [], used = {};
+    function emit(o) {
+      html.push(esc(o.flag));
+      if (o.sw) return;
+      html.push(o.val ? '<span class="cmd-fill">' + esc(quoteVal(o.val)) + "</span>" : esc(o.def));
+    }
+    for (var t = 0; t < toks.length; t++) {
+      var o = Object.prototype.hasOwnProperty.call(opts, toks[t]) ? opts[toks[t]] : null;
+      if (!o) { html.push(esc(toks[t])); continue; }
+      used[o.flag] = true;
+      if (!o.sw) t++;
+      if (o.on) emit(o);
+    }
+    order.forEach(function (o) { if (!used[o.flag] && o.on) emit(o); });
+    lines[0] = html.join(" ");
+    box.querySelector(".code-block code").innerHTML = [lines[0]].concat(lines.slice(1).map(esc)).join("\n");
+  }
+  article.addEventListener("input", function (e) {
+    var box = e.target.closest("[data-cmd-builder]");
+    if (!box) return;
+    var row = e.target.closest("[data-opt]"), on = row && row.querySelector("[data-opt-on]");
+    if (e.target.hasAttribute("data-opt-val") && on && !on.disabled) {
+      // Typing a value turns its option on; clearing one the guide did not start with turns it off.
+      if (e.target.value.trim()) on.checked = true;
+      else if (!row.hasAttribute("data-in-base")) on.checked = false;
+    }
+    fillCommand(box);
+  });
+  article.addEventListener("change", function (e) {
+    var box = e.target.closest("[data-cmd-builder]");
+    if (box) fillCommand(box);
+  });
+
   article.addEventListener("click", function (e) {
+    var reset = e.target.closest("[data-cmd-reset]");
+    if (reset) {
+      var rb = reset.closest("[data-cmd-builder]");
+      rb.querySelectorAll("[data-opt]").forEach(function (row) {
+        var on = row.querySelector("[data-opt-on]"), val = row.querySelector("[data-opt-val]");
+        if (val) val.value = val.defaultValue;
+        on.checked = on.defaultChecked;
+      });
+      fillCommand(rb);
+      return;
+    }
     var btn = e.target.closest("[data-copy]");
     if (!btn) return;
     var code = btn.closest(".code-block").querySelector("code").textContent;
