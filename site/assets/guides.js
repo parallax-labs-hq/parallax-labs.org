@@ -97,6 +97,8 @@
         blurb: "Build the Vela server (Arx build) once on Debian 13: lab address, data drive, Vela server role, with setup and check scripts." },
       { slug: "provision-sen-rt1", nav: "Provision sen-RT1 (red team)", repo: "parallax-labs-hq/vela", path: "docs/setup/provision-sen-rt1.md",
         blurb: "Build the red-team workstation once on Debian 13 with Xfce: attack tools, optional Metasploit, and a guard that lets it reach the lab network only." },
+      { slug: "provision-ep-10", nav: "Provision ep-10 (practice target)", repo: "parallax-labs-hq/vela", path: "docs/setup/provision-ep-10.md",
+        blurb: "Build the practice target once on Debian 13: Juice Shop as Parallax Supply Co. and DVWA, reachable on the lab port only, plus a normal Vela endpoint." },
       { slug: "provision-ap-01", nav: "Provision ap-01 (MikroTik Wi-Fi)", repo: "parallax-labs-hq/vela", path: "docs/setup/provision-ap-01.md",
         blurb: "Set up the cAP ax once as a plain lab access point: SSID vela-lab, client isolation, no DHCP, with RouterOS setup and check scripts." },
       { slug: "pi-kit", nav: "Pi kits and PCs", repo: "parallax-labs-hq/vela", path: "docs/pi-kit.md",
