@@ -89,7 +89,14 @@ them by hand; the links are for reading the docs and checking for updates.
 | OpenSearch | [opensearch.org/downloads](https://opensearch.org/downloads/) | [OpenSearch docs](https://docs.opensearch.org/) |
 | Arkime | [arkime.com/downloads](https://arkime.com/downloads) | [Arkime docs](https://arkime.com/learn) |
 | Nmap | [nmap.org/download](https://nmap.org/download) | [Nmap docs](https://nmap.org/docs.html) |
-| Metasploit | [Metasploit docs and install](https://docs.metasploit.com/) | |
+| Metasploit Framework (optional on sen-RT1) | [Nightly installers](https://docs.metasploit.com/docs/using-metasploit/getting-started/nightly-installers.html) | [Metasploit docs](https://docs.metasploit.com/) |
+| Hydra (sen-RT1) | [thc-hydra on GitHub](https://github.com/vanhauser-thc/thc-hydra) | |
+| John the Ripper (sen-RT1) | [openwall.com/john](https://www.openwall.com/john/) | |
+| hashcat (sen-RT1) | [hashcat.net](https://hashcat.net/hashcat/) | [hashcat wiki](https://hashcat.net/wiki/) |
+| sqlmap (sen-RT1) | [sqlmap.org](https://sqlmap.org/) | |
+| OWASP ZAP (web testing proxy) | [zaproxy.org/download](https://www.zaproxy.org/download/) | [ZAP docs](https://www.zaproxy.org/docs/) |
+| Burp Suite Community Edition (web testing proxy) | [PortSwigger download](https://portswigger.net/burp/communitydownload) | |
+| nftables (sen-RT1 red-team guard) | [nftables wiki](https://wiki.nftables.org/) | |
 | CTFd (CTF board) | [CTFd on GitHub](https://github.com/CTFd/CTFd) | [CTFd docs](https://docs.ctfd.io/) |
 | Cowrie (honeypot) | [Cowrie on GitHub](https://github.com/cowrie/cowrie) | [Cowrie docs](https://docs.cowrie.org/) |
 | OWASP Juice Shop (vulnerable target) | [Juice Shop project](https://owasp.org/www-project-juice-shop/) | |
