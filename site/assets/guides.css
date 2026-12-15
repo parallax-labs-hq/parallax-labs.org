@@ -303,3 +303,7 @@
 .lab-card { padding: 0.6rem 0 0.8rem; border-top: 1px solid var(--line); }
 .lab-card h3 { margin: 0.2rem 0; font-size: 1.05rem; }
 .lab-meta { margin: 0 0 0.3rem; color: var(--muted); font-size: 0.85rem; }
+.lab-course { display: inline-flex; align-items: center; gap: 0.6rem; margin: 1rem 0 0; padding: 0.45rem 0.8rem 0.45rem 0.5rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--screen); color: inherit; text-decoration: none; font: 500 0.85rem/1.2 var(--font-mono); }
+.lab-course img { display: block; border-radius: 6px; }
+.lab-course b { color: var(--cyan, inherit); font-weight: 600; }
+.lab-course:hover { border-color: var(--purple); }

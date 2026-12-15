@@ -124,6 +124,10 @@
       { slug: "lab-01-hello-vela", nav: "Lab 1: Hello, Vela! (outline)", repo: "parallax-labs-hq/vela", path: "docs/labs/lab-01-hello-vela.md",
         blurb: "Students open a working station and read a practice attack like an analyst. Draft outline." }
     ] },
+    { label: "AP Networking labs", guides: [
+      { slug: "apnet-12-game-day-network", nav: "Lab 12: Game Day network (capstone draft)", repo: "parallax-labs-hq/vela", path: "docs/labs/apnet/lab-12-game-day-network.md",
+        blurb: "Capstone: plan, build and run a segmented esports event network that uses every box, then run it as the NOC on game day." }
+    ] },
     { label: "Admin guides", guides: [
       { slug: "existing-network", nav: "Vela on an existing network", repo: "parallax-labs-hq/vela", path: "docs/existing-network.md",
         blurb: "Deploy Vela on an established production network: authorization, data sources, sensor placement." },
@@ -253,8 +257,19 @@
       draw();
     } };
   }
+  // Course labs are educational material: they carry the AI Education mark
+  // (parallax, 2026-12-15). Vela's own pages keep the Parallax Labs mark.
+  var COURSES = {
+    apnet: { name: "AP Networking", href: "/ai-edu/ap-networking-course/" },
+    apcyb: { name: "AP Cybersecurity", href: "/ai-edu/ap-cybersecurity-course/" }
+  };
+  function courseMark(lab) {
+    var c = COURSES[lab.course]; if (!c) return "";
+    return '<a class="lab-course" href="' + esc(c.href) + '"><img src="/ai-edu/logo.svg" alt="" width="28" height="28">' +
+      '<span><b>AI Education</b> · ' + esc(c.name) + " course lab</span></a>";
+  }
   function decorateLab(g) {
-    var lab0 = /^lab-\d/.test(g.slug), cat = g.slug === "student-labs";
+    var lab0 = /^(lab|apnet|apcyb)-\d/.test(g.slug), cat = g.slug === "student-labs";
     if (!lab0 && !cat) return;
     loadLabs().then(function (d) {
       if (!d || current !== g) return;
@@ -265,7 +280,7 @@
       } else {
         var lab = d.labs.filter(function (l) { return l.slug === g.slug; })[0];
         if (!lab) return;
-        holder.innerHTML = tagBlock(d, lab); src.parentNode.insertBefore(holder, src.nextSibling);
+        holder.innerHTML = courseMark(lab) + tagBlock(d, lab); src.parentNode.insertBefore(holder, src.nextSibling);
       }
     });
   }
