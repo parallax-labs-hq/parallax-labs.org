@@ -20,7 +20,7 @@ export const addCard = mutation(
     if (LANES.indexOf(lane) < 0) throw new HttpError(422, "invalid_input", "Pick a column.", "/lane");
     const card = await db.system.cards.create({
       title: t, lane: lane, area: area.trim() || "General", who: "parallax",
-      note: note.trim(), link: link.trim(), feedback: "", mark: "", sort: 0, updated: stamp(),
+      note: note.trim(), link: link.trim(), feedback: "", mark: "", sort: 0, priority: "low", pinned: 0, updated: stamp(),
     });
     return { id: card.id };
   },

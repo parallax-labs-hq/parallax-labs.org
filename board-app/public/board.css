@@ -50,3 +50,14 @@ textarea { width:100%; box-sizing:border-box; }
 @media (max-width:700px) { .board { grid-template-columns:1fr; } }
 @media (min-width:2200px) { .card h3 { font-size:1.1rem; } .note { font-size:.95rem; } }
 .card h3 a.nolink { pointer-events:none; text-decoration:none; }
+.card.prio-high { border-left:4px solid #f87171; box-shadow:0 0 0 1px rgba(248,113,113,.45); }
+.card.prio-medium { border-left:4px solid #fbbf24; }
+.prio-high .prio-tag { color:#12081a; background:#f87171; border-color:#f87171; font-weight:700; }
+.prio-medium .prio-tag { color:#12081a; background:#fbbf24; border-color:#fbbf24; }
+.pin-tag { color:var(--cyan); border-color:var(--cyan); }
+.card.is-pinned { background:linear-gradient(180deg,rgba(34,211,238,.08),var(--screen2) 60%); }
+.mini.pin.is-on { background:var(--cyan); border-color:var(--cyan); color:var(--night); }
+.chip-high { color:#f87171; border-color:rgba(248,113,113,.5); }
+.chip-high.is-on { background:#f87171; border-color:#f87171; color:var(--night); }
+.legend { color:var(--muted); font-size:.85rem; margin:-.4rem 0 .8rem; }
+.legend b.h { color:#f87171; } .legend b.m { color:#fbbf24; }

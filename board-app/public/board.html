@@ -18,10 +18,10 @@
         </svg>
         <span>Parallax Labs</span>
       </a>
-      <span class="draft">DRAFT</span>
     </header>
     <h1>Review board</h1>
     <p class="lede">Shared with Claude: drag a card or use its menu to move it, mark review cards, and leave a note on any card. Claude reads and updates the same board.</p>
+    <p class="legend">Priority: <b class="h">High</b> = Claude is blocked until you act. <b class="m">Medium</b> = slowing progress, other work goes on. Low = default. Pinned and higher-priority cards sit at the top of each column.</p>
     <div class="board-bar">
       <div class="board-filter" role="group" aria-label="Filter by area" data-filter></div>
       <form class="board-add" data-add>
@@ -30,6 +30,9 @@
         <select name="lane" aria-label="Column">
           <option value="todo">To do</option><option value="doing">Doing</option>
           <option value="review">Review</option><option value="done">Done</option>
+        </select>
+        <select name="priority" aria-label="Priority">
+          <option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option>
         </select>
         <button class="btn" type="submit">Add card</button>
       </form>
