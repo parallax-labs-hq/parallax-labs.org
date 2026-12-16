@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Review board · Parallax Labs</title>
+  <link rel="stylesheet" href="/board.css">
+  <script src="/board.js" defer></script>
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <a class="brand" href="https://parallax-labs.org/">
+        <svg viewBox="0 0 32 32" aria-hidden="true" width="26" height="26">
+          <path d="M4 26 L16 6 L28 26" fill="none" stroke="#a78bfa" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="4" cy="26" r="3" fill="#22d3ee"/><circle cx="16" cy="6" r="3" fill="#a78bfa"/><circle cx="28" cy="26" r="3" fill="#f472d0"/>
+        </svg>
+        <span>Parallax Labs</span>
+      </a>
+      <span class="draft">DRAFT</span>
+    </header>
+    <h1>Review board</h1>
+    <p class="lede">Shared with Claude: drag a card or use its menu to move it, mark review cards, and leave a note on any card. Claude reads and updates the same board.</p>
+    <div class="board-bar">
+      <div class="board-filter" role="group" aria-label="Filter by area" data-filter></div>
+      <form class="board-add" data-add>
+        <input name="title" placeholder="New card title" aria-label="New card title" required>
+        <input name="area" placeholder="Area (Vela, Labs...)" aria-label="Area">
+        <select name="lane" aria-label="Column">
+          <option value="todo">To do</option><option value="doing">Doing</option>
+          <option value="review">Review</option><option value="done">Done</option>
+        </select>
+        <button class="btn" type="submit">Add card</button>
+      </form>
+    </div>
+    <p class="board-error" role="alert" data-error></p>
+    <div class="board" data-board><p class="note">Loading the board…</p></div>
+  </main>
+</body>
+</html>
