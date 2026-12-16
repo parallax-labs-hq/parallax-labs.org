@@ -515,3 +515,9 @@ figure.screen figcaption { padding: 0.5rem 1.2rem 0.8rem; font: 0.75rem var(--fo
 @media print {
   .px-hack, .px-hack-mark, .px-hack-label { color: #000; border-color: #000; }
 }
+
+/* Review board link: the small board icon right of the header clock */
+.header-board { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border: 1px solid var(--line); border-radius: var(--radius); color: var(--muted); flex: none; transition: color 0.15s, border-color 0.15s; }
+.header-board svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+.header-board:hover, .header-board[aria-current="page"] { color: var(--cyan); border-color: var(--cyan); }
+.header-status + .header-board { margin-left: -0.7rem; }
