@@ -21,6 +21,9 @@ Bookmark this page and skip search results.
 | PowerShell 7 (optional; Windows PowerShell 5 works) | [Install PowerShell on Windows](https://learn.microsoft.com/en-us/powershell/scripting/install/installing-powershell-on-windows) | |
 | OpenSSH client (`ssh` to the Pi; built into Windows 10/11) | [Install or turn on OpenSSH](https://learn.microsoft.com/en-us/windows-server/administration/openssh/openssh_install_firstuse) | |
 | Rufus (writes the Debian USB for vela-01, Arx build) | [rufus.ie](https://rufus.ie/) | |
+| WSL, Windows Subsystem for Linux (builds the auto-install USB image) | [learn.microsoft.com/windows/wsl/install](https://learn.microsoft.com/windows/wsl/install) | |
+| xorriso (edits the Debian install image for the auto-install USB) | [gnu.org/software/xorriso](https://www.gnu.org/software/xorriso/) | |
+| Debian automated install (preseeding) | [debian.org/releases/trixie/amd64/apb.en.html](https://www.debian.org/releases/trixie/amd64/apb.en.html) | |
 | Visual Studio Code (optional editor) | [code.visualstudio.com](https://code.visualstudio.com/) | |
 | Brave (Parallax Labs standard browser) | [brave.com/download](https://brave.com/download/) | [Brave Shields](https://brave.com/shields/) · update: Brave menu → Help → About Brave |
 | Firefox (alternative browser) | [mozilla.org/firefox/new](https://www.mozilla.org/firefox/new/) | update: Firefox → Settings → General → Firefox updates |
