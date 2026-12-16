@@ -139,8 +139,8 @@
         blurb: "Students open a working range and read a practice attack like an analyst. Draft outline." }
     ] },
     { label: "Lab world", guides: [
-      { slug: "kestrel-bay", nav: "Kestrel Bay: the world of the labs (draft)", repo: "parallax-labs-hq/vela", path: "docs/labs/kestrel-bay.md",
-        blurb: "Draft for picks: the made-up city, companies, schools, teachers and attackers every lab shares." }
+      { slug: "kestrel-bay", nav: "Kestrel Bay: the world of the labs", repo: "parallax-labs-hq/vela", path: "docs/labs/kestrel-bay.md",
+        blurb: "The made-up city, companies, schools, regulars and attackers every lab shares." }
     ] },
     { label: "AP Networking projects", guides: [
       { slug: "apnet-labs", nav: "AP Networking projects: the year", repo: "parallax-labs-hq/vela", path: "docs/labs/apnet/README.md",
