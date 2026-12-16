@@ -38,7 +38,7 @@ Bookmark this page and skip search results.
 | Debian 13 DVD-1 image, for the offline install USB | [DVD images (amd64)](https://cdimage.debian.org/debian-cd/current/amd64/iso-dvd/) · [check an image](https://www.debian.org/CD/verify) | [Debian firmware](https://wiki.debian.org/Firmware) · [firmware packages](https://deb.debian.org/debian/dists/trixie/non-free-firmware/) |
 | Kali Linux (RED team machine, later phases) | [kali.org/get-kali](https://www.kali.org/get-kali/) | [Kali docs](https://www.kali.org/docs/) |
 
-## Raspberry Pi hardware (station parts)
+## Raspberry Pi hardware (sensor and endpoint parts)
 
 | Part | Product page | Docs |
 |---|---|---|

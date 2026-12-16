@@ -38,7 +38,7 @@ var D = %s;
     if (Object.prototype.hasOwnProperty.call(D, key)) return Promise.resolve(new Response(D[key], { status: 200, headers: { "Content-Type": "text/plain" } }));
     return real ? real(u, o) : Promise.reject(new Error("offline"));
   };
-  if (!location.hash) location.hash = "#station-builds";
+  if (!location.hash) location.hash = "#range-builds";
 })();
 </script>''' % json.dumps(D).replace('</','<\\/')
 sitejs=open(S+'/assets/site.js').read()
@@ -51,6 +51,6 @@ out=out.replace('<script src="/assets/guides.js" defer></script>','')
 out=re.sub(r'<link rel="icon"[^>]*>','',out)
 out=out.replace('</body>',shim+'\n<script>\n'+sitejs.replace('</','<\\/')+'\n</script>\n<script>\n'+js.replace('</script','<\\/script')+'\n</script>\n</body>')
 out=re.sub(r'href="/(?!/)',r'href="https://parallax-labs.org/',out)
-out=out.replace('<title>Guides · Parallax Labs</title>','<title>Parallax Labs guides (offline)</title>\n  <meta name="claude:search" content="Offline single-page copy of the Parallax Labs guides: device provisioning guides, station builds, student labs and admin guides for the Vela SOC teaching platform. Pick a guide from the side menu and read it step by step. Dark dashboard-style pages with copyable code blocks, expandable notes and magenta px Hack tips.">')
+out=out.replace('<title>Guides · Parallax Labs</title>','<title>Parallax Labs guides (offline)</title>\n  <meta name="claude:search" content="Offline single-page copy of the Parallax Labs guides: device provisioning guides, range builds, student labs and admin guides for the Vela SOC teaching platform. Pick a guide from the side menu and read it step by step. Dark dashboard-style pages with copyable code blocks, expandable notes and magenta px Hack tips.">')
 open(os.environ.get('OUT','offline-guides.html'),'w').write(out)
 print(len(out), len(D), 'guides')

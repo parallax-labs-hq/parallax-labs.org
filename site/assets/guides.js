@@ -89,13 +89,13 @@
       { slug: "admin-console-windows", nav: "Provision adm-01 (Windows 11)", repo: "parallax-labs-hq/vela", path: "docs/setup/provision-adm-01.md",
         blurb: "Turn a Windows 11 Home or Pro laptop into the admin console: local account, updates, lab address, firewall, tools, plus setup and check scripts." },
       { slug: "provision-ep-01", nav: "Provision ep-01 (Pi endpoint)", repo: "parallax-labs-hq/vela", path: "docs/setup/provision-ep-01.md",
-        blurb: "Build the Raspberry Pi endpoint once for every station: name, lab address, tools and Animus, with setup and check scripts." },
+        blurb: "Build the Raspberry Pi endpoint once for every range: name, lab address, tools and Animus, with setup and check scripts." },
       { slug: "provision-sen-n1", nav: "Provision sen-N1 (Pi sensor)", repo: "parallax-labs-hq/vela", path: "docs/setup/provision-sen-n1.md",
         blurb: "Build the Raspberry Pi network sensor once: lab address, capture adapter, Vela in TEST mode, with setup and check scripts." },
       { slug: "provision-rsw-01", nav: "Provision rsw-01 (MikroTik)", repo: "parallax-labs-hq/vela", path: "docs/setup/provision-rsw-01.md",
-        blurb: "Set up the RB5009 router-and-switch once for every station with a RouterOS setup script and check script." },
+        blurb: "Set up the RB5009 router-and-switch once for every range with a RouterOS setup script and check script." },
       { slug: "provision-sw-01", nav: "Provision sw-01 (MikroTik switch)", repo: "parallax-labs-hq/vela", path: "docs/setup/provision-sw-01.md",
-        blurb: "Turn a hEX S into the station's plain second switch at 10.44.0.2 on rsw-01 ether8, with RouterOS setup and check scripts." },
+        blurb: "Turn a hEX S into the range's plain second switch at 10.44.0.2 on rsw-01 ether8, with RouterOS setup and check scripts." },
       { slug: "provision-rtr-02", nav: "Provision rtr-02 (branch router)", repo: "parallax-labs-hq/vela", path: "docs/setup/provision-rtr-02.md",
         blurb: "Set up a hEX S as the branch router: branch network 10.44.10.1, two link addresses and no routes, with RouterOS setup and check scripts." },
       { slug: "provision-vela-01", nav: "Provision vela-01 (server)", repo: "parallax-labs-hq/vela", path: "docs/setup/provision-vela-01.md",
@@ -115,21 +115,21 @@
       { slug: "closed-lab-updates", nav: "Getting software into a closed lab", repo: "parallax-labs-hq/vela", path: "docs/closed-lab-updates.md",
         blurb: "Update paths for a closed lab: temporary Wi-Fi, USB offline bundle, firmware through adm-01, local mirror." }
     ] },
-    { label: "Build a station", guides: [
-      { slug: "station-builds", nav: "Station builds", repo: "parallax-labs-hq/vela", path: "docs/station-builds.md",
-        blurb: "How a station is built and grown: provisioning, builds, expansions and the lab address plan." },
-      { slug: "minerva-station", nav: "Build a Minerva station", repo: "parallax-labs-hq/vela", path: "docs/setup/minerva-station.md",
+    { label: "Build a range", guides: [
+      { slug: "range-builds", nav: "Range builds", repo: "parallax-labs-hq/vela", path: "docs/range-builds.md",
+        blurb: "How a range is built and grown: provisioning, builds, expansions and the lab address plan." },
+      { slug: "minerva-range", nav: "Build a Minerva range", repo: "parallax-labs-hq/vela", path: "docs/setup/minerva-range.md",
         blurb: "Fastest start: one Raspberry Pi runs the whole Vela stack (a Minerva build) in TEST mode, viewed from the admin console." },
-      { slug: "reference-station", nav: "Build the reference station", repo: "parallax-labs-hq/vela", path: "docs/setup/reference-station.md",
+      { slug: "reference-range", nav: "Build the reference range", repo: "parallax-labs-hq/vela", path: "docs/setup/reference-range.md",
         blurb: "One job per box: endpoint, sensor, router-and-switch, vela-01 server and admin console on a closed lab network." },
       { slug: "animus-endpoint", nav: "Set up Animus on an endpoint", repo: "parallax-labs-hq/vela", path: "docs/setup/animus-endpoint.md",
         blurb: "Watch one machine from the inside in ANIMUS mode with osquery, investigated from the admin console. No network capture." }
     ] },
     { label: "Student labs", guides: [
       { slug: "student-labs", nav: "Student labs", repo: "parallax-labs-hq/vela", path: "docs/student-labs.md",
-        blurb: "Labs are for students, on a station that is already running. The progression and the rules every lab follows." },
+        blurb: "Labs are for students, on a range that is already running. The progression and the rules every lab follows." },
       { slug: "lab-01-hello-vela", nav: "Lab 1: Hello, Vela! (outline)", repo: "parallax-labs-hq/vela", path: "docs/labs/lab-01-hello-vela.md",
-        blurb: "Students open a working station and read a practice attack like an analyst. Draft outline." }
+        blurb: "Students open a working range and read a practice attack like an analyst. Draft outline." }
     ] },
     { label: "AP Networking projects", guides: [
       { slug: "apnet-labs", nav: "AP Networking projects: the year", repo: "parallax-labs-hq/vela", path: "docs/labs/apnet/README.md",
@@ -257,11 +257,11 @@
       { slug: "apcyb-p15-catch-and-respond", nav: "Project 15: Catch and respond (draft)", repo: "parallax-labs-hq/vela", path: "docs/labs/apcyb/project-15-catch-and-respond.md",
         blurb: "Set honeypots and hash checks and time them against the red cell, hunt a week of web logs, then run the response to a store breach end to end." },
       { slug: "apcyb-p16-red-vs-blue", nav: "Project 16: Red vs Blue: Defend Snapgram (draft)", repo: "parallax-labs-hq/vela", path: "docs/labs/apcyb/project-16-red-vs-blue.md",
-        blurb: "Capstone: harden and defend a whole station against a time-boxed red team and score detection coverage." }
+        blurb: "Capstone: harden and defend a whole range against a time-boxed red team and score detection coverage." }
     ] },
     { label: "AP Cybersecurity review labs (archived)", folded: true, guides: [
       { slug: "apcyb-01-rules-of-engagement", nav: "Lab 1: Rules of engagement (review)", repo: "parallax-labs-hq/vela", path: "docs/labs/apcyb/archive/lab-01-rules-of-engagement.md",
-        blurb: "Archived review lab, now part of Project 1. Course launch as a project: form the team, assign roles, learn the law and ethics of security work, sign the lab agreement and tour a running station." },
+        blurb: "Archived review lab, now part of Project 1. Course launch as a project: form the team, assign roles, learn the law and ethics of security work, sign the lab agreement and tour a running range." },
       { slug: "apcyb-02-phish-in-the-queue", nav: "Lab 2: Phish in the queue (review)", repo: "parallax-labs-hq/vela", path: "docs/labs/apcyb/archive/lab-02-phish-in-the-queue.md",
         blurb: "Archived review lab, now part of Project 2. Triage reported messages, then find in Vela which endpoint followed the lure." },
       { slug: "apcyb-03-whos-guessing", nav: "Lab 3: Who's guessing? (review)", repo: "parallax-labs-hq/vela", path: "docs/labs/apcyb/archive/lab-03-whos-guessing.md",
@@ -275,7 +275,7 @@
       { slug: "apcyb-07-anatomy-of-an-attack", nav: "Lab 7: Anatomy of an attack (review)", repo: "parallax-labs-hq/vela", path: "docs/labs/apcyb/archive/lab-07-anatomy-of-an-attack.md",
         blurb: "Archived review lab, now part of Project 3. Replay a full attack in Vela and map every step to the phases of a cyberattack and the tactics behind it." },
       { slug: "apcyb-08-risk-register", nav: "Lab 8: Risk register (review)", repo: "parallax-labs-hq/vela", path: "docs/labs/apcyb/archive/lab-08-risk-register.md",
-        blurb: "Archived review lab, now part of Project 3. Inventory the station's assets, rate risks, choose strategies and layer controls in defense in depth." },
+        blurb: "Archived review lab, now part of Project 3. Inventory the range's assets, rate risks, choose strategies and layer controls in defense in depth." },
       { slug: "apcyb-09-tailgate-drill", nav: "Lab 9: Tailgate drill (review)", repo: "parallax-labs-hq/vela", path: "docs/labs/apcyb/archive/lab-09-tailgate-drill.md",
         blurb: "Archived review lab, now part of Project 4. Run a consented physical-security drill in the lab room and score which controls caught each attempt." },
       { slug: "apcyb-10-the-drop-box", nav: "Lab 10: The drop box (review)", repo: "parallax-labs-hq/vela", path: "docs/labs/apcyb/archive/lab-10-the-drop-box.md",
@@ -305,7 +305,7 @@
       { slug: "apcyb-22-signature-or-anomaly", nav: "Lab 22: Signature or anomaly (review)", repo: "parallax-labs-hq/vela", path: "docs/labs/apcyb/archive/lab-22-signature-or-anomaly.md",
         blurb: "Archived review lab, now part of Project 7. Write a signature rule and an anomaly threshold for the same attack and compare what each catches and misses." },
       { slug: "apcyb-23-device-inventory", nav: "Lab 23: Device inventory (review)", repo: "parallax-labs-hq/vela", path: "docs/labs/apcyb/archive/lab-23-device-inventory.md",
-        blurb: "Archived review lab, now part of Project 8. Find and classify every device on the station and rate each one's risk by criticality and data." },
+        blurb: "Archived review lab, now part of Project 8. Find and classify every device on the range and rate each one's risk by criticality and data." },
       { slug: "apcyb-24-malware-zoo", nav: "Lab 24: Malware zoo (review)", repo: "parallax-labs-hq/vela", path: "docs/labs/apcyb/archive/lab-24-malware-zoo.md",
         blurb: "Archived review lab, now part of Project 8. Classify malware by behavior with harmless stand-ins and catch the antivirus test file with scheduled scans." },
       { slug: "apcyb-25-connected-tractor", nav: "Lab 25: The connected tractor (review)", repo: "parallax-labs-hq/vela", path: "docs/labs/apcyb/archive/lab-25-connected-tractor.md",
@@ -345,7 +345,7 @@
       { slug: "apcyb-42-log-hunt", nav: "Lab 42: Log hunt (review)", repo: "parallax-labs-hq/vela", path: "docs/labs/apcyb/archive/lab-42-log-hunt.md",
         blurb: "Archived review lab, now part of Project 15. Hunt a week of made-up web logs for injection, traversal and overflow attempts and write the detections." },
       { slug: "apcyb-43-red-vs-blue", nav: "Lab 43: Red vs Blue: Defend Snapgram (review)", repo: "parallax-labs-hq/vela", path: "docs/labs/apcyb/archive/lab-43-red-vs-blue.md",
-        blurb: "Archived review lab, now part of Project 16. Capstone: harden and defend a whole station against a time-boxed red team and score detection coverage." }
+        blurb: "Archived review lab, now part of Project 16. Capstone: harden and defend a whole range against a time-boxed red team and score detection coverage." }
     ] },
     { label: "Admin guides", guides: [
       { slug: "existing-network", nav: "Vela on an existing network", repo: "parallax-labs-hq/vela", path: "docs/existing-network.md",
@@ -355,7 +355,7 @@
     ] },
     { label: "Decisions", guides: [
       { slug: "0001-hardware-topology", nav: "0001 Hardware and topology", repo: "parallax-labs-hq/vela", path: "docs/decisions/0001-hardware-topology.md",
-        blurb: "Station hardware and network topology." },
+        blurb: "Sensor hardware and network topology (dated record; its \"station\" is today's sensor kit)." },
       { slug: "0002-detego-pipeline", nav: "0002 Detego pipeline", repo: "parallax-labs-hq/vela", path: "docs/decisions/0002-detego-pipeline.md",
         blurb: "Suricata, Vector and a small SQLite store." }
     ] },
@@ -377,7 +377,7 @@
   var ALL = [];
   GROUPS.forEach(function (g) { g.guides.forEach(function (x) { x.group = g.label; ALL.push(x); }); });
   // Old links keep working after a guide is renamed.
-  var OLD_SLUGS = { statio: "reference-station", "lab-0a": "minerva-station", "lab-0b": "reference-station", "lab-0c": "animus-endpoint", "lab-kits": "station-builds", "provision-arx": "provision-vela-01",
+  var OLD_SLUGS = { "minerva-station": "minerva-range", "reference-station": "reference-range", "station-builds": "range-builds", statio: "reference-range", "lab-0a": "minerva-range", "lab-0b": "reference-range", "lab-0c": "animus-endpoint", "lab-kits": "range-builds", "provision-arx": "provision-vela-01",
     "apnet-01-sluggish-endpoint": "apnet-1-1-sluggish-endpoint", "apnet-02-lock-down-the-endpoint": "apnet-1-4-lock-down-the-endpoint", "apnet-03-map-the-shared-network": "apnet-2-2-map-the-shared-network", "apnet-04-computer-lab-disconnected": "apnet-p2-computer-lab-disconnected", "apnet-05-upgrade-the-wifi": "apnet-2-3a-upgrade-the-wifi", "apnet-06-guard-the-network": "apnet-2-6-guard-the-network", "apnet-07-plan-and-segment": "apnet-3-4-segment-and-subnet", "apnet-08-filter-between-zones": "apnet-3-5-filter-between-zones", "apnet-09-read-the-wire": "apnet-4-2-read-the-wire", "apnet-10-paths-and-failures": "apnet-4-4-paths-and-failures", "apnet-11-store-downtime-live": "apnet-p4-store-downtime-live", "apnet-12-game-day-network": "apnet-p3-game-day-network" };
   function bySlug(slug) { for (var i = 0; i < ALL.length; i++) if (ALL[i].slug === slug) return ALL[i]; return null; }
   function byRepoPath(repo, path) {
