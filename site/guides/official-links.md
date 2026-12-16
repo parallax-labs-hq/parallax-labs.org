@@ -23,6 +23,7 @@ Bookmark this page and skip search results.
 | Rufus (writes the Debian USB for vela-01, Arx build) | [rufus.ie](https://rufus.ie/) | |
 | WSL, Windows Subsystem for Linux (builds the auto-install USB image) | [learn.microsoft.com/windows/wsl/install](https://learn.microsoft.com/windows/wsl/install) | |
 | xorriso (edits the Debian install image for the auto-install USB) | [gnu.org/software/xorriso](https://www.gnu.org/software/xorriso/) | |
+| dnsmasq (lab DNS on srv-01) | [thekelleys.org.uk/dnsmasq](https://thekelleys.org.uk/dnsmasq/doc.html) | |
 | Debian automated install (preseeding) | [debian.org/releases/trixie/amd64/apb.en.html](https://www.debian.org/releases/trixie/amd64/apb.en.html) | |
 | Visual Studio Code (optional editor) | [code.visualstudio.com](https://code.visualstudio.com/) | |
 | Brave (Parallax Labs standard browser) | [brave.com/download](https://brave.com/download/) | [Brave Shields](https://brave.com/shields/) · update: Brave menu → Help → About Brave |
