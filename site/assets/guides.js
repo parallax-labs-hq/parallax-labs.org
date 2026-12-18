@@ -74,7 +74,10 @@
         blurb: "Get the latest files before you follow any guide." },
       { slug: "official-links", nav: "Official links", repo: "", path: "guides/official-links.md",
         sourceRepo: "parallax-labs-hq/parallax-labs.org", sourcePath: "site/guides/official-links.md",
-        blurb: "Every download, manual and update page, straight from the vendor." }
+        blurb: "Every download, manual and update page, straight from the vendor." },
+      { slug: "move-to-parallax-gmail", nav: "Move accounts to the Parallax Gmail (draft)", repo: "", path: "guides/move-to-parallax-gmail.md",
+        sourceRepo: "parallax-labs-hq/parallax-labs.org", sourcePath: "site/guides/move-to-parallax-gmail.md",
+        blurb: "Draft: move Spacefast, Google Cloud, Cadence, GitHub and the domain from the personal account to the Parallax Gmail." }
     ] },
     { label: "Vela runbooks", guides: [
       { slug: "roadmap", nav: "Roadmap and dates", repo: "parallax-labs-hq/vela", path: "docs/roadmap.md",
