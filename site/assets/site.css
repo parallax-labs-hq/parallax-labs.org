@@ -528,3 +528,11 @@ figure.screen figcaption { padding: 0.5rem 1.2rem 0.8rem; font: 0.75rem var(--fo
 .pathway li.pw-feeder a { position: relative; margin-right: 0.8rem; border-style: dashed; }
 .pathway li.pw-feeder a::before { content: ""; position: absolute; left: -1px; right: -1px; top: -1px; height: 2px; background: var(--gradient); }
 .pathway li.pw-feeder + li a { border-left: 1px solid var(--line-strong); }
+
+/* Policy pages (privacy) */
+.policy { max-width: 46rem; }
+.policy h2 { font-size: 1.3rem; margin: 2.2rem 0 .6rem; }
+.policy h2:first-child { margin-top: 0; }
+.policy p, .policy li { color: #d9d4ea; line-height: 1.65; }
+.policy ul { padding-left: 1.3rem; margin: .4rem 0 1rem; }
+.policy li { margin: .3rem 0; }
