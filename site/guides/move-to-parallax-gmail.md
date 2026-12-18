@@ -20,11 +20,10 @@ every section is done and checked. Removing it is the last, separate step.
 | Service | Signed in with today | What moves | Section |
 |---|---|---|---|
 | Google Cloud project "Parallax Labs HQ" (Cadence sign-in) | Old account (the Parallax Gmail has no projects) | Project owner, consent screen emails | [1](#1-google-cloud-project-parallax-labs-hq) |
-| Cadence admin at cadence.parallax-labs.org | Old account (checked 2026-12-18) | Admin email, board ownership | [2](#2-cadence-admin) |
-| GitHub account and the parallax-labs-hq organization | Check | Primary and billing email | [3](#3-github) |
-| GreenGeeks (registrar for parallax-labs.org) | Check | Domain contact email | [4](#4-greengeeks-domain-registrar) |
-| Midjourney | Check | Cannot be moved, see the section | [5](#5-midjourney) |
-| Spacefast (gold plan), claude.ai and Claude's connectors | Old account | **Stays** (decided 2026-12-18) | [6](#6-staying-on-the-personal-account) |
+| GitHub account and the parallax-labs-hq organization | Check | Primary and billing email | [2](#2-github) |
+| GreenGeeks (registrar for parallax-labs.org) | Check | Domain contact email | [3](#3-greengeeks-domain-registrar) |
+| Midjourney | Check | Cannot be moved, see the section | [4](#4-midjourney) |
+| Spacefast (gold plan), Cadence admin, claude.ai and Claude's connectors | Old account | **Stays** (decided 2026-12-18) | [5](#5-staying-on-the-personal-account) |
 
 ---
 
@@ -64,8 +63,8 @@ app). It is on the old account, so add the Parallax Gmail as an owner.
 2. Click **Save**.
 3. Open [Google Auth Platform → Audience](https://console.cloud.google.com/auth/audience).
    While the app is in **Testing**, under **Test users** click **Add users**,
-   enter the Parallax Gmail, and click **Save**. Leave the old account in
-   the list until section 2 is done.
+   enter the Parallax Gmail, and click **Save**. Keep the old account in
+   the list: it is still the Cadence admin.
 
 Nothing about the sign-in client changes, so the client ID saved in Cadence
 keeps working.
@@ -73,30 +72,7 @@ keeps working.
 Docs: [Manage project members](https://support.google.com/googleapi/answer/6158846),
 [Manage OAuth app branding](https://support.google.com/cloud/answer/15549049).
 
-## 2. Cadence admin
-
-Cadence makes one email the admin (the CADENCE_ADMIN_EMAIL setting). It is
-the old account today, and every board is owned by it.
-
-1. Do section 1 first, so the Parallax Gmail can sign in.
-2. In Spacefast (signed in as usual), open the **Cadence** Space → **Variables**.
-
-   | Variable | New value |
-   |---|---|
-   | CADENCE_ADMIN_EMAIL | the Parallax Gmail address |
-   | CADENCE_MEMBERS | add the old account's address to the list (comma separated) so it can still sign in during the switch |
-
-   Claude can also open a masked form in chat for these, so the values
-   never appear in chat.
-3. Tell Claude "Cadence admin changed". Claude rebuilds Cadence so the new
-   values load.
-4. Open [cadence.parallax-labs.org](https://cadence.parallax-labs.org) in a
-   private window and sign in with the **Parallax Gmail** once.
-5. Tell Claude "signed in to Cadence". Claude makes the new account owner of
-   every board and keeps the old account as a manager until you say to
-   remove it.
-
-## 3. GitHub
+## 2. GitHub
 
 Commits already use the GitHub noreply address, so only the account and
 organization emails change.
@@ -121,7 +97,7 @@ organization emails change.
 
 2. Click **Update profile** (or **Update** on the billing page).
 
-## 4. GreenGeeks (domain registrar)
+## 3. GreenGeeks (domain registrar)
 
 GreenGeeks only registers parallax-labs.org; DNS and hosting are on
 Spacefast, so nothing here can take the site down if you follow the steps.
@@ -152,7 +128,7 @@ change the account email to the Parallax Gmail.
 Docs: [Update domain contact information](https://www.greengeeks.com/support/article/getting-started-updating-domain-contact-information/),
 [Update account contact information](https://www.greengeeks.com/support/article/getting-started-updating-greengeeks-account-contact-information/).
 
-## 5. Midjourney
+## 4. Midjourney
 
 Midjourney cannot move a subscription or image history to another account.
 The art Parallax uses is already saved in the project art library, so
@@ -165,12 +141,14 @@ nothing is lost either way. Pick one:
 
 Docs: [Transferring your subscription](https://docs.midjourney.com/hc/en-us/articles/31541557571981-Transferring-Your-Subscription).
 
-## 6. Staying on the personal account
+## 5. Staying on the personal account
 
 These stay on the old account on purpose (decided 2026-12-18):
 
 - **Spacefast.** The team is on the gold plan, which belongs to that
   account. It keeps hosting parallax-labs.org, Cadence and the domain's DNS.
+- **Cadence admin.** The old account stays the admin and owner of every
+  board at cadence.parallax-labs.org.
 - **claude.ai** and **Claude's Spacefast connector.** Claude and Spacefast
   stay together on the same account.
 
@@ -182,9 +160,9 @@ Nothing to do here.
 
 Only after every section above is done and checked for a few days:
 
-- Google Cloud: remove the old account in **IAM** and from **Test users**.
-- Cadence: tell Claude to remove the old account from the boards, then delete
-  it from CADENCE_MEMBERS.
+- Google Cloud: remove the old account in **IAM** if you want the Parallax
+  Gmail to be the only owner. Keep it in **Test users** while it is the
+  Cadence admin.
 
 Each removal is ask-first: Claude does not remove the old account anywhere
 without your OK in chat.
