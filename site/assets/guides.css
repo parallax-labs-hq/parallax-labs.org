@@ -307,3 +307,12 @@
 .lab-course img { display: block; border-radius: 6px; }
 .lab-course b { color: var(--cyan, inherit); font-weight: 600; }
 .lab-course:hover { border-color: var(--purple); }
+
+/* Comic layout for student guides (comic.js / comic.css): course colors and a wider
+   column so the art panels sit beside the text instead of squeezing it. */
+.guide.cx-apcyb { --cx-accent: #f831f7; }
+.guide.cx-apnet { --cx-accent: #8b5cf6; }
+.guide.comic { max-width: calc(44rem + var(--cx-w) + var(--cx-gap)); }
+@media (min-width: 1600px) { .guide.comic { max-width: calc(58rem + var(--cx-w) + var(--cx-gap)); } }
+@media (min-width: 2200px) { .guide.comic { max-width: calc(68rem + var(--cx-w) + var(--cx-gap)); } }
+@media (min-width: 3000px) { .guide.comic { max-width: calc(74rem + var(--cx-w) + var(--cx-gap)); } }

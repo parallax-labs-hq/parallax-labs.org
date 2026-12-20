@@ -1025,6 +1025,26 @@
     if (el) el.scrollIntoView(); else window.scrollTo(0, 0);
   }
 
+  // Student guides (AP Cybersecurity and AP Networking campaigns and review labs) get a
+  // comic page layout with art panels from the art library (comic.js, shared with the
+  // course sites). Lists of guides (the year, the review list) stay plain.
+  var panelPools = {};
+  function comicCourse(g) {
+    var m = /^(apcyb|apnet)-/.exec(g.slug || "");
+    return m && !/-(labs|review-labs)$/.test(g.slug) && window.PxComic ? m[1] : null;
+  }
+  function loadPanels(course) {
+    if (!course) return Promise.resolve(null);
+    if (!panelPools[course]) {
+      var base = "/assets/art/panels/" + course + "/";
+      panelPools[course] = fetch(base + "panels.json").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function (list) { return list.map(function (p) { return { src: base + p.file, family: p.family, fx: p.fx, fy: p.fy }; }); })
+        .catch(function () { panelPools[course] = null; return null; });
+    }
+    return panelPools[course];
+  }
+  var COMIC_KICKER = { apcyb: "AP Cybersecurity", apnet: "AP Networking" };
+
   function show(g, anchor) {
     if (current !== g) tocFolded = false;
     current = g;
@@ -1033,11 +1053,19 @@
     article.innerHTML = '<p class="loading">Loading ' + esc(g.nav) + "…</p>";
     var p = cache[g.slug] ? Promise.resolve(cache[g.slug]) :
       fetchGuide(g);
-    p.then(function (text) {
+    var course = comicCourse(g);
+    Promise.all([p, loadPanels(course)]).then(function (res) {
+      var text = res[0], pool = res[1];
       if (current !== g) return;
       cache[g.slug] = text;
       g.title = null;
       var out = makeRenderer(g).render(text);
+      article.classList.toggle("comic", !!pool);
+      article.classList.remove("cx-apcyb", "cx-apnet");
+      if (pool) {
+        article.classList.add("cx-" + course);
+        out.html = window.PxComic.layout(out.html, { pool: pool, seed: g.slug, kicker: COMIC_KICKER[course] + " · " + g.nav.replace(/\s*\((draft|review|capstone draft)\)$/, ""), closer: "End of mission file" });
+      }
       document.title = (g.title ? g.title.replace(/<[^>]+>/g, "") : g.nav) + " · Parallax Labs guides";
       article.innerHTML = '<p class="eyebrow">' + esc(g.group) + "</p>" +
         "<h1>" + (g.title || esc(g.nav)) + "</h1>" +

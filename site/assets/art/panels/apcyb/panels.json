@@ -1,0 +1,290 @@
+[
+ {
+  "file": "analyst-desk-pink-01.webp",
+  "family": "analyst-desk",
+  "fx": 0.5,
+  "fy": 0.5
+ },
+ {
+  "file": "analyst-desk-pink-02.webp",
+  "family": "analyst-desk",
+  "fx": 0.5,
+  "fy": 0.5
+ },
+ {
+  "file": "analyst-desk-pink-03.webp",
+  "family": "analyst-desk",
+  "fx": 0.5,
+  "fy": 0.5
+ },
+ {
+  "file": "analyst-desk-pink-04.webp",
+  "family": "analyst-desk",
+  "fx": 0.5,
+  "fy": 0.5
+ },
+ {
+  "file": "analyst-desk-pink-05.webp",
+  "family": "analyst-desk",
+  "fx": 0.5,
+  "fy": 0.5
+ },
+ {
+  "file": "analyst-desk-pink-06.webp",
+  "family": "analyst-desk",
+  "fx": 0.5,
+  "fy": 0.5
+ },
+ {
+  "file": "briefing-room-authorized-pink-01.webp",
+  "family": "briefing-room-authorized",
+  "fx": 0.5,
+  "fy": 0.5
+ },
+ {
+  "file": "briefing-room-authorized-pink-02.webp",
+  "family": "briefing-room-authorized",
+  "fx": 0.5,
+  "fy": 0.5
+ },
+ {
+  "file": "briefing-room-authorized-pink-03.webp",
+  "family": "briefing-room-authorized",
+  "fx": 0.5,
+  "fy": 0.5
+ },
+ {
+  "file": "briefing-room-authorized-pink-04.webp",
+  "family": "briefing-room-authorized",
+  "fx": 0.5,
+  "fy": 0.5
+ },
+ {
+  "file": "briefing-room-authorized-pink-05.webp",
+  "family": "briefing-room-authorized",
+  "fx": 0.5,
+  "fy": 0.5
+ },
+ {
+  "file": "briefing-room-authorized-pink-07.webp",
+  "family": "briefing-room-authorized",
+  "fx": 0.5,
+  "fy": 0.5
+ },
+ {
+  "file": "exam-hall-back-row-pink-01.webp",
+  "family": "exam-hall-back-row",
+  "fx": 0.5,
+  "fy": 0.5
+ },
+ {
+  "file": "exam-hall-back-row-pink-02.webp",
+  "family": "exam-hall-back-row",
+  "fx": 0.5,
+  "fy": 0.5
+ },
+ {
+  "file": "hooded-figure-red-monitor-wall-01.webp",
+  "family": "hooded-figure",
+  "fx": 0.5,
+  "fy": 0.5
+ },
+ {
+  "file": "hooded-figure-red-monitor-wall-02.webp",
+  "family": "hooded-figure",
+  "fx": 0.5,
+  "fy": 0.5
+ },
+ {
+  "file": "laptop-neon-alley-purple-yellow-01.webp",
+  "family": "laptop-neon-alley",
+  "fx": 0.5,
+  "fy": 0.5
+ },
+ {
+  "file": "laptop-neon-alley-purple-yellow-02.webp",
+  "family": "laptop-neon-alley",
+  "fx": 0.5,
+  "fy": 0.5
+ },
+ {
+  "file": "lockpick-vault-pink-03.webp",
+  "family": "lockpick-vault",
+  "fx": 0.5,
+  "fy": 0.5
+ },
+ {
+  "file": "lockpick-vault-pink-04.webp",
+  "family": "lockpick-vault",
+  "fx": 0.5,
+  "fy": 0.5
+ },
+ {
+  "file": "lockpick-vault-pink-05.webp",
+  "family": "lockpick-vault",
+  "fx": 0.5,
+  "fy": 0.5
+ },
+ {
+  "file": "lockpick-vault-pink-06.webp",
+  "family": "lockpick-vault",
+  "fx": 0.5,
+  "fy": 0.5
+ },
+ {
+  "file": "red-team-tool-case-pink-01.webp",
+  "family": "red-team-tool-case",
+  "fx": 0.5,
+  "fy": 0.5
+ },
+ {
+  "file": "red-team-tool-case-pink-02.webp",
+  "family": "red-team-tool-case",
+  "fx": 0.5,
+  "fy": 0.5
+ },
+ {
+  "file": "red-team-tool-case-pink-03.webp",
+  "family": "red-team-tool-case",
+  "fx": 0.5,
+  "fy": 0.5
+ },
+ {
+  "file": "red-team-tool-case-pink-04.webp",
+  "family": "red-team-tool-case",
+  "fx": 0.5,
+  "fy": 0.5
+ },
+ {
+  "file": "red-team-tool-case-pink-05.webp",
+  "family": "red-team-tool-case",
+  "fx": 0.5,
+  "fy": 0.5
+ },
+ {
+  "file": "red-team-war-room-pink-01.webp",
+  "family": "red-team-war-room",
+  "fx": 0.5,
+  "fy": 0.5
+ },
+ {
+  "file": "red-team-war-room-pink-02.webp",
+  "family": "red-team-war-room",
+  "fx": 0.5,
+  "fy": 0.5
+ },
+ {
+  "file": "red-team-war-room-pink-07.webp",
+  "family": "red-team-war-room",
+  "fx": 0.5,
+  "fy": 0.5
+ },
+ {
+  "file": "red-team-war-room-pink-08.webp",
+  "family": "red-team-war-room",
+  "fx": 0.5,
+  "fy": 0.5
+ },
+ {
+  "file": "server-racks-rain-red-cyan.webp",
+  "family": "server-racks-rain",
+  "fx": 0.5,
+  "fy": 0.5
+ },
+ {
+  "file": "soc-wall-crowd-pink-02.webp",
+  "family": "soc-wall",
+  "fx": 0.5,
+  "fy": 0.5
+ },
+ {
+  "file": "soc-wall-crowd-pink-03.webp",
+  "family": "soc-wall",
+  "fx": 0.5,
+  "fy": 0.5
+ },
+ {
+  "file": "soc-wall-crowd-pink-04.webp",
+  "family": "soc-wall",
+  "fx": 0.5,
+  "fy": 0.5
+ },
+ {
+  "file": "soc-wall-light-bar-pink-05.webp",
+  "family": "soc-wall",
+  "fx": 0.5,
+  "fy": 0.5
+ },
+ {
+  "file": "soc-wall-night-pink-01.webp",
+  "family": "soc-wall",
+  "fx": 0.5,
+  "fy": 0.5
+ },
+ {
+  "file": "vault-defender-pink-01.webp",
+  "family": "vault-defender",
+  "fx": 0.5,
+  "fy": 0.5
+ },
+ {
+  "file": "vault-defender-pink-02.webp",
+  "family": "vault-defender",
+  "fx": 0.5,
+  "fy": 0.5
+ },
+ {
+  "file": "vault-defender-pink-03.webp",
+  "family": "vault-defender",
+  "fx": 0.5,
+  "fy": 0.5
+ },
+ {
+  "file": "vault-defender-pink-04.webp",
+  "family": "vault-defender",
+  "fx": 0.5,
+  "fy": 0.5
+ },
+ {
+  "file": "vault-defender-pink-05.webp",
+  "family": "vault-defender",
+  "fx": 0.5,
+  "fy": 0.5
+ },
+ {
+  "file": "vault-defender-pink-06.webp",
+  "family": "vault-defender",
+  "fx": 0.5,
+  "fy": 0.5
+ },
+ {
+  "file": "vault-defender-pink-07.webp",
+  "family": "vault-defender",
+  "fx": 0.5,
+  "fy": 0.5
+ },
+ {
+  "file": "vault-defender-pink-08.webp",
+  "family": "vault-defender",
+  "fx": 0.5,
+  "fy": 0.5
+ },
+ {
+  "file": "vault-defender-pink-09.webp",
+  "family": "vault-defender",
+  "fx": 0.5,
+  "fy": 0.5
+ },
+ {
+  "file": "vault-defender-pink-10.webp",
+  "family": "vault-defender",
+  "fx": 0.5,
+  "fy": 0.5
+ },
+ {
+  "file": "neon-city-canyon-purple-pink.webp",
+  "family": "neon-city-canyon",
+  "fx": 0.5,
+  "fy": 0.5
+ }
+]
