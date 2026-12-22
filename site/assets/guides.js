@@ -131,8 +131,8 @@
     { label: "Build a range", guides: [
       { slug: "range-builds", nav: "Range builds", repo: "parallax-labs-hq/vela", path: "docs/range-builds.md",
         blurb: "How a range is built and grown: provisioning, builds, expansions and the lab address plan." },
-      { slug: "minerva-range", nav: "Build a Minerva range", repo: "parallax-labs-hq/vela", path: "docs/setup/minerva-range.md",
-        blurb: "Fastest start: one Raspberry Pi runs the whole Vela stack (a Minerva build) in TEST mode, viewed from the admin console." },
+      { slug: "capitolium-range", nav: "Build a Capitolium range", repo: "parallax-labs-hq/vela", path: "docs/setup/capitolium-range.md",
+        blurb: "Fastest start: one Raspberry Pi runs the whole Vela stack (a Capitolium build) in TEST mode, viewed from the admin console." },
       { slug: "reference-range", nav: "Build the reference range", repo: "parallax-labs-hq/vela", path: "docs/setup/reference-range.md",
         blurb: "One job per box: endpoint, sensor, router-and-switch, vela-01 server and admin console on a closed lab network." },
       { slug: "animus-endpoint", nav: "Set up Animus on an endpoint", repo: "parallax-labs-hq/vela", path: "docs/setup/animus-endpoint.md",
@@ -394,7 +394,7 @@
   var ALL = [];
   GROUPS.forEach(function (g) { g.guides.forEach(function (x) { x.group = g.label; ALL.push(x); }); });
   // Old links keep working after a guide is renamed.
-  var OLD_SLUGS = { "minerva-station": "minerva-range", "reference-station": "reference-range", "station-builds": "range-builds", statio: "reference-range", "lab-0a": "minerva-range", "lab-0b": "reference-range", "lab-0c": "animus-endpoint", "lab-kits": "range-builds", "provision-arx": "provision-vela-01",
+  var OLD_SLUGS = { "minerva-range": "capitolium-range", "minerva-station": "capitolium-range", "reference-station": "reference-range", "station-builds": "range-builds", statio: "reference-range", "lab-0a": "capitolium-range", "lab-0b": "reference-range", "lab-0c": "animus-endpoint", "lab-kits": "range-builds", "provision-arx": "provision-vela-01",
     "apnet-01-sluggish-endpoint": "apnet-1-1-sluggish-endpoint", "apnet-02-lock-down-the-endpoint": "apnet-1-4-lock-down-the-endpoint", "apnet-03-map-the-shared-network": "apnet-2-2-map-the-shared-network", "apnet-04-computer-lab-disconnected": "apnet-p2-computer-lab-disconnected", "apnet-05-upgrade-the-wifi": "apnet-2-3a-upgrade-the-wifi", "apnet-06-guard-the-network": "apnet-2-6-guard-the-network", "apnet-07-plan-and-segment": "apnet-3-4-segment-and-subnet", "apnet-08-filter-between-zones": "apnet-3-5-filter-between-zones", "apnet-09-read-the-wire": "apnet-4-2-read-the-wire", "apnet-10-paths-and-failures": "apnet-4-4-paths-and-failures", "apnet-11-store-downtime-live": "apnet-p4-store-downtime-live", "apnet-12-game-day-network": "apnet-p3-game-day-network" };
   function bySlug(slug) { for (var i = 0; i < ALL.length; i++) if (ALL[i].slug === slug) return ALL[i]; return null; }
   function byRepoPath(repo, path) {
