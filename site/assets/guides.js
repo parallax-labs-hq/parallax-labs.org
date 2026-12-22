@@ -375,8 +375,8 @@
         blurb: "Sensor hardware and network topology (dated record; its \"station\" is today's sensor kit)." },
       { slug: "0002-detego-pipeline", nav: "0002 Detego pipeline", repo: "parallax-labs-hq/vela", path: "docs/decisions/0002-detego-pipeline.md",
         blurb: "Suricata, Vector and a small SQLite store." },
-      { slug: "0006-red-sandbox", nav: "0006 RED sandbox (draft)", repo: "parallax-labs-hq/vela", path: "docs/decisions/0006-red-sandbox.md",
-        blurb: "Proposed: how the red-team sandbox stays sealed, and which attack tools it allows first." }
+      { slug: "0006-red-sandbox", nav: "0006 RED sandbox", repo: "parallax-labs-hq/vela", path: "docs/decisions/0006-red-sandbox.md",
+        blurb: "How the red-team sandbox stays sealed, and which attack tools it allows first." }
     ] },
     { label: "Handoffs", guides: [
       { slug: "handoff-phase-1", nav: "Phase 1", repo: "parallax-labs-hq/vela", path: "handoffs/phase-1.md",
