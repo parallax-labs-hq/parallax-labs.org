@@ -1080,6 +1080,7 @@
       buildNav(g, out.headings);
       buildRail(g, out.headings);
       restoreTasks(g);
+      restoreForms(g);
       scrollToAnchor(anchor);
       watchHeadings();
     }).catch(function (err) {
@@ -1183,6 +1184,37 @@
   });
 
   // ---------- Options that fill in a command ----------
+  // What was typed is remembered on this device, per guide and command, so
+  // the page still has it after a restart (adm-01's guide restarts the PC
+  // between its setup and check steps).
+  function formKey(g, box) {
+    var all = article.querySelectorAll("[data-cmd-builder]");
+    return "parallax-guides:" + g.slug + ":cmd:" + Array.prototype.indexOf.call(all, box);
+  }
+  function saveForm(box) {
+    if (!current) return;
+    var data = {};
+    box.querySelectorAll("[data-opt]").forEach(function (row) {
+      var on = row.querySelector("[data-opt-on]"), val = row.querySelector("[data-opt-val]");
+      data[row.getAttribute("data-opt")] = { on: on.checked, val: val ? val.value : null };
+    });
+    try { localStorage.setItem(formKey(current, box), JSON.stringify(data)); } catch (e) { /* storage blocked */ }
+  }
+  function restoreForms(g) {
+    article.querySelectorAll("[data-cmd-builder]").forEach(function (box) {
+      var data = null;
+      try { data = JSON.parse(localStorage.getItem(formKey(g, box)) || "null"); } catch (e) { /* storage blocked */ }
+      if (!data) return;
+      box.querySelectorAll("[data-opt]").forEach(function (row) {
+        var d = data[row.getAttribute("data-opt")];
+        if (!d) return;
+        var on = row.querySelector("[data-opt-on]"), val = row.querySelector("[data-opt-val]");
+        if (!on.disabled) on.checked = !!d.on;
+        if (val && d.val !== null) val.value = d.val;
+      });
+      fillCommand(box);
+    });
+  }
   function quoteVal(v) { return /[\s"'$;&|<>]/.test(v) ? '"' + v.replace(/(["\\$`])/g, "\\$1") + '"' : v; }
   function fillCommand(box) {
     var lines = box.getAttribute("data-base").split("\n");
@@ -1223,10 +1255,11 @@
       else if (!row.hasAttribute("data-in-base")) on.checked = false;
     }
     fillCommand(box);
+    saveForm(box);
   });
   article.addEventListener("change", function (e) {
     var box = e.target.closest("[data-cmd-builder]");
-    if (box) fillCommand(box);
+    if (box) { fillCommand(box); saveForm(box); }
   });
 
   article.addEventListener("click", function (e) {
@@ -1239,6 +1272,7 @@
         on.checked = on.defaultChecked;
       });
       fillCommand(rb);
+      try { localStorage.removeItem(formKey(current, rb)); } catch (err) { /* storage blocked */ }
       return;
     }
     var btn = e.target.closest("[data-copy]");
