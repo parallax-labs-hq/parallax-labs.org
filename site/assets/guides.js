@@ -403,7 +403,10 @@
     "auto-install-usb/step-5-first-start-the-device-sets-itself-up": "provision-vela-01/install-with-the-auto-install-usb",
     "auto-install-usb/step-6-finish-in-the-devices-guide": "provision-vela-01/install-with-the-auto-install-usb",
     "auto-install-device": "provision-vela-01/install-with-the-auto-install-usb",
-    "auto-install-usb/step-1-set-up-debian-on-windows-once-per-windows-pc": "auto-install-usb/step-1-debian-inside-windows-check-install-only-if-missing" };
+    "auto-install-usb/step-1-set-up-debian-on-windows-once-per-windows-pc": "auto-install-usb/step-1-set-up-debian",
+    "auto-install-usb/step-1-debian-inside-windows-check-install-only-if-missing": "auto-install-usb/step-1-set-up-debian",
+    "auto-install-usb/step-2-build-the-image-on-the-windows-pc": "auto-install-usb/step-2-build-the-image",
+    "auto-install-usb/step-3-write-the-image-to-the-usb-drive-windows": "auto-install-usb/step-3-write-the-image-to-the-usb-drive" };
   function bySlug(slug) { for (var i = 0; i < ALL.length; i++) if (ALL[i].slug === slug) return ALL[i]; return null; }
   function byRepoPath(repo, path) {
     for (var i = 0; i < ALL.length; i++) {
