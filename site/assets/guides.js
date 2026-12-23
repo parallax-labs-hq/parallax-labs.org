@@ -121,8 +121,10 @@
         blurb: "Set up the cAP ax once as a plain lab access point: SSID vela-lab, client isolation, no DHCP, with RouterOS setup and check scripts." },
       { slug: "pi-kit", nav: "Pi kits and PCs", repo: "parallax-labs-hq/vela", path: "docs/pi-kit.md",
         blurb: "What a Pi 2GB, 4GB or 8GB kit and a PC include. Guides count only Ethernet cables." },
-      { slug: "auto-install-usb", nav: "Auto-install USB (draft)", repo: "parallax-labs-hq/vela", path: "docs/setup/auto-install-usb.md",
-        blurb: "Draft: one USB drive that installs Debian 13 and provisions any PC lab role by itself. Pick the role in the boot menu, confirm the disk once." },
+      { slug: "auto-install-usb", nav: "Auto-install USB: build the drive (draft)", repo: "parallax-labs-hq/vela", path: "docs/setup/auto-install-usb.md",
+        blurb: "Draft: on your Windows PC, build the one USB drive that installs Debian 13 and provisions any PC lab role by itself." },
+      { slug: "auto-install-device", nav: "Install a device with the auto-install USB (draft)", repo: "parallax-labs-hq/vela", path: "docs/setup/auto-install-device.md",
+        blurb: "Draft: boot a PC from the auto-install USB, pick its role, confirm the disk once, and it sets itself up." },
       { slug: "offline-debian-usb", nav: "Offline Debian install USB", repo: "parallax-labs-hq/vela", path: "docs/offline-debian-usb.md",
         blurb: "One USB drive that installs Debian 13 with no network, plus every Wi-Fi firmware package and Docker." },
       { slug: "closed-lab-updates", nav: "Getting software into a closed lab", repo: "parallax-labs-hq/vela", path: "docs/closed-lab-updates.md",
@@ -398,6 +400,11 @@
   // Old links keep working after a guide is renamed.
   var OLD_SLUGS = { "minerva-range": "capitolium-range", "minerva-station": "capitolium-range", "reference-station": "reference-range", "station-builds": "range-builds", statio: "reference-range", "lab-0a": "capitolium-range", "lab-0b": "reference-range", "lab-0c": "animus-endpoint", "lab-kits": "range-builds", "provision-arx": "provision-vela-01",
     "apnet-01-sluggish-endpoint": "apnet-1-1-sluggish-endpoint", "apnet-02-lock-down-the-endpoint": "apnet-1-4-lock-down-the-endpoint", "apnet-03-map-the-shared-network": "apnet-2-2-map-the-shared-network", "apnet-04-computer-lab-disconnected": "apnet-p2-computer-lab-disconnected", "apnet-05-upgrade-the-wifi": "apnet-2-3a-upgrade-the-wifi", "apnet-06-guard-the-network": "apnet-2-6-guard-the-network", "apnet-07-plan-and-segment": "apnet-3-4-segment-and-subnet", "apnet-08-filter-between-zones": "apnet-3-5-filter-between-zones", "apnet-09-read-the-wire": "apnet-4-2-read-the-wire", "apnet-10-paths-and-failures": "apnet-4-4-paths-and-failures", "apnet-11-store-downtime-live": "apnet-p4-store-downtime-live", "apnet-12-game-day-network": "apnet-p3-game-day-network" };
+  // Old links to sections that moved to another guide.
+  var OLD_ANCHORS = { "auto-install-usb/step-4-install-a-device": "auto-install-device/step-1-install-a-device",
+    "auto-install-usb/step-5-first-start-the-device-sets-itself-up": "auto-install-device/step-2-first-start-the-device-sets-itself-up",
+    "auto-install-usb/step-6-finish-in-the-devices-guide": "auto-install-device/step-3-finish-in-the-devices-guide",
+    "auto-install-usb/step-1-set-up-debian-on-windows-once-per-windows-pc": "auto-install-usb/step-1-debian-inside-windows-check-install-only-if-missing" };
   function bySlug(slug) { for (var i = 0; i < ALL.length; i++) if (ALL[i].slug === slug) return ALL[i]; return null; }
   function byRepoPath(repo, path) {
     for (var i = 0; i < ALL.length; i++) {
@@ -1095,6 +1102,7 @@
 
   function route() {
     var h = decodeURIComponent(location.hash.replace(/^#/, ""));
+    if (OLD_ANCHORS[h]) { location.replace("#" + OLD_ANCHORS[h]); return; }
     var slash = h.indexOf("/");
     var slug = slash >= 0 ? h.slice(0, slash) : h;
     var anchor = slash >= 0 ? h.slice(slash + 1) : "";
