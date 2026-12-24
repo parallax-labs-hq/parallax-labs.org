@@ -105,6 +105,8 @@
         blurb: "Build the Vela server (Arx build) once on Debian 13: lab address, data drive, Vela server role, with setup and check scripts." },
       { slug: "backup-restore-vela-01", nav: "Back up and restore vela-01", repo: "parallax-labs-hq/vela", path: "docs/setup/backup-restore-vela-01.md",
         blurb: "Nightly backups of the Vela server, and how a standby server takes over in minutes from the latest one." },
+      { slug: "network-map-cables", nav: "Real cables on the Network Map (draft)", repo: "parallax-labs-hq/vela", path: "docs/setup/network-map-cables.md",
+        blurb: "Draft: let Vela read the switches' port tables, so the Network Map shows which device is on which port." },
       { slug: "gear-tests", nav: "Real-gear test sheet (draft)", repo: "parallax-labs-hq/vela", path: "docs/setup/gear-tests.md",
         blurb: "Draft: one session on the px cart to test backup and restore, the sen-H1 honeypot and the sw-02 flood tank, with a report line for each." },
       { slug: "provision-ops-01", nav: "Provision ops-01 (team seat)", repo: "parallax-labs-hq/vela", path: "docs/setup/provision-ops-01.md",
