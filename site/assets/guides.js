@@ -85,6 +85,8 @@
         blurb: "The parts list another teacher can buy to rebuild the lab." },
       { slug: "classroom-use", nav: "Classroom use", repo: "parallax-labs-hq/vela", path: "docs/classroom-use.md",
         blurb: "Authorization and acceptable use, with the sign-off checklist." },
+      { slug: "challenge-control", nav: "Challenge admin panels (draft)", repo: "parallax-labs-hq/vela", path: "docs/decisions/0008-challenge-control.md",
+        blurb: "Proposed design: one admin panel each for Juice Shop, DVWA, CTFd and our own command-line game." },
       { slug: "names-to-confirm", nav: "Names to confirm", repo: "parallax-labs-hq/vela", path: "docs/names-to-confirm.md",
         blurb: "Names picked on build night that still need your yes." }
     ] },

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Challenges view (draft mockup) · Vela</title>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"Space Grotesk";src:url(/assets/fonts/space-grotesk.woff2) format("woff2");font-weight:300 700}
+@font-face{font-family:"Atkinson Hyperlegible";src:url(/assets/fonts/atkinson-hyperlegible-regular.woff2) format("woff2")}
+@font-face{font-family:"Atkinson Hyperlegible";src:url(/assets/fonts/atkinson-hyperlegible-bold.woff2) format("woff2");font-weight:700}
+@font-face{font-family:"JetBrains Mono";src:url(/assets/fonts/jetbrains-mono.woff2) format("woff2");font-weight:100 800}
+:root{--cyan:#22d3ee;--purple:#a78bfa;--mag:#f472d0;--night:#0f1020;--panel:#15172b;--edge:#2a2d4a;--ink:#e6e7f2;--dim:#a9abc6;--amber:#fbbf24;--ok:#5eead4;
+--head:"Space Grotesk",system-ui,sans-serif;--body:"Atkinson Hyperlegible",system-ui,sans-serif;--mono:"JetBrains Mono",Consolas,monospace}
+*{box-sizing:border-box}html{color-scheme:dark}
+body{margin:0;background:var(--night);color:var(--ink);font:16px/1.45 var(--body)}
+a{color:var(--cyan)}
+button,select,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;padding:10px 18px;border-bottom:2px dashed var(--amber)}
+.word{font:700 22px var(--head);letter-spacing:.18em;background:linear-gradient(90deg,var(--cyan),var(--purple),var(--mag));-webkit-background-clip:text;background-clip:text;color:transparent}
+.top h1{font:600 18px var(--head);margin:0}
+.draft{font:700 12px var(--mono);background:var(--amber);color:#1a1400;padding:4px 10px;border-radius:4px}
+.who{margin-left:auto;color:var(--dim);font-size:14px}
+.intro{padding:12px 18px 0;margin:0;color:var(--dim);max-width:110ch}
+.grid{display:grid;gap:14px;padding:14px 18px;grid-template-columns:1fr}
+@media(min-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.w2{grid-column:span 2}}
+@media(min-width:1900px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.wx{grid-column:span 2}}
+.p{background:var(--panel);border:1px solid var(--edge);border-radius:10px;display:flex;flex-direction:column;min-width:0}
+.p>header{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;padding:12px 14px 10px;border-bottom:1px solid var(--edge)}
+.p h2{font:600 18px var(--head);margin:0}
+.sub{color:var(--dim);font-size:14px}
+.up{margin-left:auto;font-size:14px;color:var(--ok);white-space:nowrap}.up.view{color:var(--dim)}
+.b{padding:12px 14px;flex:1;overflow-x:auto}
+.act{display:flex;flex-wrap:wrap;gap:8px;padding:10px 14px;border-top:1px solid var(--edge);align-items:center;min-height:57px}
+.btn{background:#1d2040;border:1px solid #454a78;border-radius:7px;padding:6px 12px;cursor:pointer;font-size:14px;white-space:nowrap}
+.btn:hover{border-color:var(--cyan)}.btn.main{background:var(--cyan);border-color:var(--cyan);color:#07202a;font-weight:700}
+.btn.warn{border-color:var(--amber);color:var(--amber)}
+.btn.small{padding:3px 9px}
+.tiles{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+.tile{border:1px solid var(--edge);border-radius:8px;padding:10px;background:#111327}
+.tile b{font-family:var(--head)}.tile .row{display:flex;justify-content:space-between;gap:6px;align-items:baseline}
+.bar{height:6px;border-radius:3px;background:#2a2d4a;margin:8px 0;overflow:hidden}.bar i{display:block;height:100%;background:var(--purple)}
+.last{font-size:14px;color:var(--dim);min-height:2.9em}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{font-weight:400;color:var(--dim);text-align:left;font-size:14px}
+th,td{padding:5px 8px 5px 0;border-bottom:1px solid #22254040}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.lv{display:grid;grid-template-columns:92px repeat(12,minmax(16px,1fr)) auto;gap:4px;align-items:center;min-width:520px;margin-bottom:5px;font-size:14px}
+.lv i{height:18px;border-radius:3px;background:#24274a;display:block}.lv i.d{background:var(--cyan)}.lv i.now{background:none;border:2px solid var(--amber)}
+.lv span.h{color:var(--dim);text-align:center;font-size:12px}
+.lib{display:grid;gap:14px}@media(min-width:760px){.lib{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}}
+.list{display:flex;flex-direction:column;gap:6px;max-height:440px;overflow:auto}
+.item{display:flex;gap:8px;align-items:baseline;text-align:left;background:#111327;border:1px solid var(--edge);border-radius:7px;padding:8px 10px;cursor:pointer;width:100%}
+.item[aria-current=true]{border-color:var(--cyan)}.item span:first-child{flex:1}
+.item small{color:var(--dim);font-size:13px;white-space:nowrap}
+form{display:grid;gap:9px;align-content:start}label{display:grid;gap:3px;font-size:14px;color:var(--dim)}
+input,select,textarea{background:#0f1020;border:1px solid #454a78;border-radius:6px;padding:7px 9px;color:var(--ink);width:100%;font-size:15px}
+textarea{min-height:74px;resize:vertical}.two{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.note{font-size:14px;color:var(--dim);margin:0}
+pre{font:13px/1.5 var(--mono);background:#0b0c19;border:1px solid var(--edge);border-radius:6px;padding:10px;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+ul{margin:0;padding:0;list-style:none}li{padding:5px 0;border-bottom:1px solid #22254080;font-size:15px}
+li time{color:var(--dim);font:13px var(--mono);margin-right:10px}
+footer.site{padding:6px 18px 24px;color:var(--dim);font-size:14px}
+</style>
+</head>
+<body>
+<div class="top">
+  <span class="word">VELA</span><h1>Challenges</h1>
+  <span class="draft">DRAFT MOCKUP · MADE-UP DATA</span>
+  <span class="who">Signed in as an admin</span>
+</div>
+<p class="intro">Every button works on made-up data only. Nothing here is connected to a real machine. Read the <a href="/guides/#challenge-control">design and its reasons</a>.</p>
+
+<main class="grid">
+  <section class="p w2" aria-labelledby="h-js">
+    <header><h2 id="h-js">Juice Shop</h2><span class="sub">WorstBuy store, one copy per team, on ep-10</span><span class="up" id="js-up"></span></header>
+    <div class="b"><div class="tiles" id="js"></div></div>
+    <div class="act" id="js-act"></div>
+  </section>
+
+  <section class="p w2" aria-labelledby="h-ft">
+    <header><h2 id="h-ft">Ferry Terminal</h2><span class="sub">Our command-line game, on ep-10</span><span class="up">Running</span></header>
+    <div class="b" id="ft"></div>
+    <div class="act" id="ft-act"></div>
+  </section>
+
+  <section class="p w2" aria-labelledby="h-ed">
+    <header><h2 id="h-ed">Challenge editor</h2><span class="sub">One editor for every tool</span><span class="up view" id="ed-n"></span></header>
+    <div class="b lib"><div><div class="list" id="list"></div></div><form id="form"></form></div>
+    <div class="act"><button class="btn main" id="save">Save challenge</button><button class="btn" id="new">New challenge</button><button class="btn" id="hide"></button><span class="sub" id="ed-msg" role="status"></span></div>
+  </section>
+
+  <section class="p" aria-labelledby="h-ct">
+    <header><h2 id="h-ct">CTFd</h2><span class="sub">Scoreboard, on vela-01</span><span class="up">Running</span></header>
+    <div class="b"><table><thead><tr><th>Team</th><th class="n">Solved</th><th class="n">Points</th></tr></thead><tbody id="ct"></tbody></table></div>
+    <div class="act" id="ct-act"></div>
+  </section>
+
+  <section class="p" aria-labelledby="h-dv">
+    <header><h2 id="h-dv">DVWA</h2><span class="sub">Shared by the class, on ep-10</span><span class="up">Running</span></header>
+    <div class="b"><form onsubmit="return false"><label>Security level each student starts on
+      <select id="dv-l"><option>Low</option><option>Medium</option><option>High</option><option>Impossible</option></select></label>
+      <p class="note">DVWA can't report who solved what. Students answer a question in CTFd instead.</p></form></div>
+    <div class="act" id="dv-act"></div>
+  </section>
+
+  <section class="p wx" aria-labelledby="h-rd">
+    <header><h2 id="h-rd">RED missions</h2><span class="sub">Sealed sandbox</span><span class="up view">View only</span></header>
+    <div class="b"><p class="note">Missions start at the range console, never from here. The sandbox stays sealed.</p>
+      <ul><li>Find the machines</li><li>Find the open doors</li><li>Guess an SSH password</li><li>Five more</li></ul></div>
+  </section>
+
+  <section class="p wx" aria-labelledby="h-lg">
+    <header><h2 id="h-lg">What happened</h2><span class="sub">Every admin action is logged</span></header>
+    <div class="b"><ul id="log" aria-live="polite"></ul></div>
+  </section>
+</main>
+<footer class="site">Parallax Labs · an independent project. For authorized educational networks only. Built with <a href="https://www.anthropic.com/claude">Claude</a> (Anthropic) as an AI assistant. Artwork made with <a href="https://www.midjourney.com/">Midjourney</a>.</footer>
+
+<script>
+(function(){
+"use strict";
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return "&#"+c.charCodeAt(0)+";"})}
+var log=[["10:42","Team 3 solved Login Admin"],["10:31","Hint opened to everyone: View Basket"],["10:05","Juice Shop started for 6 teams"]];
+function say(t){var d=new Date();log.unshift([("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2),t]);drawLog()}
+function drawLog(){$("log").innerHTML=log.slice(0,8).map(function(l){return "<li><time>"+l[0]+"</time>"+esc(l[1])+"</li>"}).join("")}
+
+// A button that asks once, in place, before it does anything a class would notice.
+function ask(box,question,yes,redraw){
+  box.innerHTML='<span class="sub">'+esc(question)+'</span><button class="btn warn">Yes, reset</button><button class="btn">Cancel</button>';
+  var b=box.querySelectorAll("button");b[0].onclick=function(){yes();redraw()};b[1].onclick=redraw;b[1].focus();
+}
+
+// Juice Shop
+var GOAL=8, teams=[["Team 1",5,"View Basket",1],["Team 2",3,"Zero Stars",1],["Team 3",6,"Login Admin",1],["Team 4",1,"Score Board",1],["Team 5",4,"DOM XSS",1],["Team 6",0,"",0]].map(function(t){return{n:t[0],s:t[1],l:t[2],on:!!t[3],saved:null}});
+function drawJs(){
+  $("js").innerHTML=teams.map(function(t,i){return '<div class="tile"><div class="row"><b>'+t.n+'</b><span class="sub">'+(t.on?t.s+" of "+GOAL:"Stopped")+'</span></div><div class="bar"><i style="width:'+(t.on?t.s/GOAL*100:0)+'%"></i></div><div class="last">'+(!t.on?"Not started yet":t.l?"Last solved: "+t.l:"Clean store, nothing solved")+'</div><div class="act" style="padding:0;border:0;min-height:0">'+(t.on?'<button class="btn small" data-r="'+i+'">Reset</button>':'<button class="btn small" data-s="'+i+'">Start</button>')+(t.saved?'<button class="btn small" data-u="'+i+'">Undo</button>':"")+"</div></div>"}).join("");
+  $("js-up").textContent=teams.filter(function(t){return t.on}).length+" of "+teams.length+" running";
+}
+function reset(t){t.saved={s:t.s,l:t.l};t.s=0;t.l=""}
+$("js").onclick=function(e){var b=e.target.closest("button");if(!b)return;var d=b.dataset,t=teams[d.r||d.s||d.u];
+  if(d.r){reset(t);say("Reset the store for "+t.n+", progress saved")}
+  if(d.s){t.on=true;say("Started a store for "+t.n)}
+  if(d.u){t.s=t.saved.s;t.l=t.saved.l;t.saved=null;say("Put back "+t.n+"'s progress")}
+  drawJs()};
+function jsAct(){var a=$("js-act");a.innerHTML='<button class="btn">Reset every team</button><button class="btn">Add a team</button><span class="sub">24 of 118 challenges can\'t be used on this setup</span>';
+  var b=a.querySelectorAll("button");
+  b[0].onclick=function(){ask(a,"Reset the store for all "+teams.length+" teams? Progress is saved first.",function(){teams.forEach(function(t){if(t.on)reset(t)});drawJs();say("Reset the store for every team, progress saved")},jsAct)};
+  b[1].onclick=function(){teams.push({n:"Team "+(teams.length+1),s:0,l:"",on:true,saved:null});drawJs();say("Added Team "+teams.length)}}
+
+// Ferry Terminal
+var seats=[7,4,9,2,5,12,3,6].map(function(n,i){return{n:"student-0"+(i+1),d:n}});
+function drawFt(){var h='<div class="lv"><span class="sub">Level</span>';for(var i=1;i<13;i++)h+='<span class="h">'+i+"</span>";h+="<span></span></div>";
+  $("ft").innerHTML=h+seats.map(function(s,k){var r='<div class="lv"><span>'+s.n+"</span>";for(var i=0;i<12;i++)r+='<i class="'+(i<s.d?"d":i===s.d?"now":"")+'" title="Level '+(i+1)+(i<s.d?", solved":i===s.d?", working on it":", not reached")+'"></i>';return r+'<button class="btn small" data-k="'+k+'" aria-label="Reset '+s.n+'">Reset</button></div>'}).join("")+'<p class="note">Filled: solved. Outlined: working on it now.</p>'}
+$("ft").onclick=function(e){var b=e.target.closest("button");if(!b)return;var s=seats[b.dataset.k];s.d=0;drawFt();say("Reset "+s.n+" to level 1 with new answers")};
+function ftAct(){var a=$("ft-act");a.innerHTML='<button class="btn">Reset every seat</button><button class="btn">Open a hint to everyone</button>';var b=a.querySelectorAll("button");
+  b[0].onclick=function(){ask(a,"Send all 8 seats back to level 1?",function(){seats.forEach(function(s){s.d=0});drawFt();say("Reset every seat in Ferry Terminal")},ftAct)};
+  b[1].onclick=function(){say("Hint opened to everyone: Ferry Terminal, level 5")}}
+
+// CTFd
+var sc=[["Team 3",11,540],["Team 1",9,430],["Team 5",8,360],["Team 2",6,250],["Team 4",3,110],["Team 6",0,0]];
+function drawCt(){$("ct").innerHTML=sc.map(function(r){return "<tr><td>"+r[0]+'</td><td class="n">'+r[1]+'</td><td class="n">'+r[2]+"</td></tr>"}).join("")}
+function ctAct(){var a=$("ct-act");a.innerHTML='<button class="btn">Reset scores</button><button class="btn">Freeze</button>';var b=a.querySelectorAll("button");
+  b[0].onclick=function(){ask(a,"Clear every score?",function(){sc.forEach(function(r){r[1]=r[2]=0});drawCt();say("Cleared the scoreboard")},ctAct)};
+  b[1].onclick=function(){var f=this.textContent==="Freeze";this.textContent=f?"Unfreeze":"Freeze";say(f?"Froze the scoreboard":"Unfroze the scoreboard")}}
+
+// DVWA
+function dvAct(){var a=$("dv-act");a.innerHTML='<button class="btn">Reset the database</button>';a.firstChild.onclick=function(){ask(a,"Reset DVWA for the whole class?",function(){say("Reset the DVWA database")},dvAct)}}
+$("dv-l").onchange=function(){say("DVWA starts on "+this.value)};
+
+// Editor
+var TOOLS={juice:"Juice Shop",dvwa:"DVWA",ferry:"Ferry Terminal",ctfd:"CTFd question"};
+var FLAWS={juice:["Score Board","Zero Stars","DOM XSS","Login Admin","View Basket","Admin Section","Five-Star Feedback","Confidential Document"],dvwa:["SQL Injection","Command Injection","Reflected XSS","Brute Force"]};
+var ch=[
+ {t:"The manager's login",tool:"juice",flaw:"Login Admin",pts:50,story:"WorstBuy's manager swears nobody can sign in as them. Prove them wrong.",hint:"What does the sign-in box do with a single quote?",on:true},
+ {t:"Someone else's cart",tool:"juice",flaw:"View Basket",pts:50,story:"A customer says a stranger saw what they were buying.",hint:"Look at what the browser stores for you.",on:true},
+ {t:"The night boat's log",tool:"ferry",flaw:"",pts:20,story:"The last crew hid the log before they left. Find it.",hint:"Some files don't show up in a plain ls.",on:true},
+ {t:"Ask the database",tool:"dvwa",flaw:"SQL Injection",pts:40,story:"How many staff accounts does the old app give away?",hint:"Try a condition that is always true.",on:false},
+ {t:"Which layer broke?",tool:"ctfd",flaw:"",pts:10,story:"The link light is on but ping fails. Name the lowest layer that could be at fault.",hint:"Work from the bottom up.",on:true}];
+var cur=0;
+function drawList(){$("list").innerHTML=ch.map(function(c,i){return '<button class="item" data-i="'+i+'" aria-current="'+(i===cur)+'"><span>'+esc(c.t)+"</span><small>"+TOOLS[c.tool]+" · "+esc(c.pts)+" pts"+(c.on?"":" · hidden")+"</small></button>"}).join("");$("ed-n").textContent=ch.length+" challenges";$("hide").textContent=ch[cur].on?"Hide from students":"Show to students"}
+function what(tool){return {juice:"Juice Shop's flaws are built in. Pick one and make it yours.",dvwa:"DVWA's flaws are built in. Pick one and make it yours.",ferry:"You write the whole level. Vela makes a different answer for every seat.",ctfd:"You write the whole question."}[tool]}
+function drawForm(c){c=c||ch[cur];
+  $("form").innerHTML='<label>Title<input id="f-t" maxlength="80"></label><div class="two"><label>Tool<select id="f-tool">'+Object.keys(TOOLS).map(function(k){return '<option value="'+k+'"'+(k===c.tool?" selected":"")+">"+TOOLS[k]+"</option>"}).join("")+'</select></label><label>Points<input id="f-p" type="number" min="0" max="500"></label></div><p class="note">'+what(c.tool)+"</p>"+(FLAWS[c.tool]?'<label>Built-in challenge<select id="f-f">'+FLAWS[c.tool].map(function(f){return "<option"+(f===c.flaw?" selected":"")+">"+f+"</option>"}).join("")+"</select></label>":"")+'<label>Story<textarea id="f-s"></textarea></label><label>Hint<input id="f-h"></label>';
+  $("f-t").value=c.t;$("f-p").value=c.pts;$("f-s").value=c.story;$("f-h").value=c.hint;
+  $("f-tool").onchange=function(){var r=read();r.flaw="";drawForm(r)}}
+function read(){return{t:$("f-t").value.trim()||"Untitled challenge",tool:$("f-tool").value,flaw:$("f-f")?$("f-f").value:"",pts:Math.max(0,+$("f-p").value||0),story:$("f-s").value,hint:$("f-h").value,on:ch[cur].on}}
+$("list").onclick=function(e){var b=e.target.closest("button");if(!b)return;cur=+b.dataset.i;$("ed-msg").textContent="";drawList();drawForm()};
+$("form").onsubmit=function(e){e.preventDefault()};
+$("save").onclick=function(){ch[cur]=read();drawList();$("ed-msg").textContent="Saved";say("Saved challenge: "+ch[cur].t)};
+$("new").onclick=function(){ch.push({t:"New challenge",tool:"ferry",flaw:"",pts:10,story:"",hint:"",on:false});cur=ch.length-1;$("ed-msg").textContent="Hidden until you show it";drawList();drawForm();$("f-t").select()};
+$("hide").onclick=function(){ch[cur].on=!ch[cur].on;drawList();say((ch[cur].on?"Showed: ":"Hid: ")+ch[cur].t)};
+
+drawJs();jsAct();drawFt();ftAct();drawCt();ctAct();dvAct();drawList();drawForm();drawLog();
+})();
+</script>
+</body>
+</html>
