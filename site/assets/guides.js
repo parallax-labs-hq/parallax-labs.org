@@ -247,6 +247,8 @@
     { label: "AP Cybersecurity campaigns", guides: [
       { slug: "apcyb-labs", nav: "AP Cybersecurity campaigns (all)", repo: "parallax-labs-hq/vela", path: "docs/labs/apcyb/README.md",
         blurb: "Sixteen campaigns that cover the whole course: the list, team roles, the range and the tools still to build." },
+      { slug: "apcyb-juice-shop-warm-up", nav: "Store warm-up: a first week with Juice Shop (draft)", repo: "parallax-labs-hq/vela", path: "docs/labs/apcyb/juice-shop-warm-up.md",
+        blurb: "Draft: five class periods with the practice store for a team new to it: jobs, daily plan, evidence sheets, debrief and instructor tips." },
       { slug: "apcyb-p01-open-the-soc", nav: "Campaign 1: Open the SOC (draft)", repo: "parallax-labs-hq/vela", path: "docs/labs/apcyb/project-01-open-the-soc.md",
         blurb: "Launch the team's security operations center: rules and roles, who attacks and why, and triage at machine speed with an AI helper." },
       { slug: "apcyb-p02-snapgrams-bad-week", nav: "Campaign 2: Snapgram's bad week (draft)", repo: "parallax-labs-hq/vela", path: "docs/labs/apcyb/project-02-snapgrams-bad-week.md",
